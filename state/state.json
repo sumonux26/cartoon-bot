@@ -7,11 +7,13 @@
    "stage": "render",
    "created": "2026-12-13T06:49:26.987141+00:00",
    "model": "gemini-3.8-flash",
-   "uploads": {},
-   "tries": 1,
+   "uploads": {
+    "youtube": "-WyIeKrLYz4"
+   },
+   "tries": 2,
    "done": "2026-12-13T07:14:19.663902+00:00",
    "errors": [],
-   "fails": 1
+   "fails": 2
   }
  },
  "used_topics": [
