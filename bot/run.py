@@ -130,6 +130,8 @@ def desc_for(ep, yt=None):
     return d + f"\n\n{ch} — নিয়মিত নতুন শিক্ষামূলক মজার কার্টুন।"
 
 def stage_render_upload(st, eid):
+    if not (upload.yt_enabled() or upload.fb_enabled()):
+        log('no YouTube/Facebook connected yet; episode kept ready, will render and post once connected'); return
     d = os.path.join(STATE_DIR, 'episodes', eid)
     ep = json.load(open(os.path.join(d, 'script.json')))
     meta = st['episodes'][eid]
@@ -172,6 +174,7 @@ def stage_short(st):
     cnt = st.get('shorts_today') or {}
     if cnt.get('day') != today: cnt = {'day': today, 'n': 0}
     if not q or cnt['n'] >= CFG.get('max_shorts_per_day', 3): return False
+    if not (upload.yt_enabled() or upload.fb_enabled()): return False
     item = q[0]; eid = item['eid']
     d = os.path.join(STATE_DIR, 'episodes', eid); vd = os.path.join(d, 'voice')
     ep = json.load(open(os.path.join(d, 'script.json')))
@@ -207,9 +210,20 @@ def due(st):
     last = datetime.datetime.fromisoformat(st['last_published'])
     return (now() - last).total_seconds() >= CFG.get('hours_between_episodes', 48) * 3600 - 1800
 
+def recover(st):
+    if not (upload.yt_enabled() or upload.fb_enabled()) or st.get('current'): return
+    for eid, m in sorted(st['episodes'].items()):
+        vd = os.path.join(STATE_DIR, 'episodes', eid, 'voice')
+        if m.get('stage') == 'done' and not m.get('uploads') and not m.get('errors') and os.path.isdir(vd):
+            log('re-posting episode that finished before uploads were connected:', eid)
+            m['stage'] = 'render'; m['tries'] = 0; st['current'] = eid
+            st['short_queue'] = [x for x in st.get('short_queue', []) if x['eid'] != eid]
+            save(st); return
+
 def main():
     st = load()
     try:
+        recover(st)
         window = in_window()
         if not st.get('current') and (due(st) or '--force' in sys.argv):
             stage_script(st)
