@@ -161,8 +161,9 @@ def stage_render_upload(st, eid):
     meta['stage'] = 'done'; meta['done'] = now().isoformat(); meta['errors'] = errors
     titles = ep.get('short_titles') or []
     q = st.setdefault('short_queue', [])
-    for k, c in enumerate(chunks_for(ep, vd)):
+    for k, c in enumerate([] if meta.get('shorts_queued') else chunks_for(ep, vd)):
         q.append({'eid': eid, 'clip': c, 'title': (titles[k] if k < len(titles) else (ep.get('short_title') if k == 0 else f"{ep['title']} — {k + 1}"))})
+    meta['shorts_queued'] = True
     st['current'] = None; st['last_published'] = now().isoformat()
     save(st)
     log('episode published', eid, 'shorts queued:', len(q))
@@ -218,6 +219,15 @@ def recover(st):
             log('re-posting episode that finished before uploads were connected:', eid)
             m['stage'] = 'render'; m['tries'] = 0; st['current'] = eid
             st['short_queue'] = [x for x in st.get('short_queue', []) if x['eid'] != eid]
+            save(st); return
+    if not upload.fb_enabled(): return
+    for eid, m in sorted(st['episodes'].items()):
+        vd = os.path.join(STATE_DIR, 'episodes', eid, 'voice')
+        up = m.get('uploads') or {}
+        if m.get('stage') == 'done' and up.get('youtube') and not up.get('facebook') and m.get('fb_retry', 0) < 3 and os.path.isdir(vd):
+            log('retrying Facebook for', eid)
+            m['fb_retry'] = m.get('fb_retry', 0) + 1; m['shorts_queued'] = True
+            m['stage'] = 'render'; m['tries'] = 0; st['current'] = eid
             save(st); return
 
 def main():

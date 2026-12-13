@@ -14,6 +14,11 @@ else:
     last = datetime.datetime.fromisoformat(st['last_published'])
     if (datetime.datetime.now(datetime.timezone.utc) - last).total_seconds() >= cfg.get('hours_between_episodes', 48) * 3600 - 1800:
         work = True
+fb_on = True  # FB secrets are not visible here; run.py checks them
+for m in (st.get('episodes') or {}).values():
+    up = m.get('uploads') or {}
+    if fb_on and m.get('stage') == 'done' and up.get('youtube') and not up.get('facebook') and m.get('fb_retry', 0) < 3:
+        work = True
 cnt = st.get('shorts_today') or {}
 n_today = cnt.get('n', 0) if cnt.get('day') == bd.date().isoformat() else 0
 if window and st.get('short_queue') and n_today < cfg.get('max_shorts_per_day', 3):
