@@ -1,0 +1,154 @@
+"""Gemini API (free tier only): episode script writing + text-to-speech.
+Raises QuotaExhausted when every free model is out of quota, so the pipeline can stop and resume on the next run."""
+import os, json, time, base64, re, random
+import requests
+
+API = 'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent'
+TEXT_MODELS = os.environ.get('GEMINI_TEXT_MODELS', 'gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash,gemini-2.5-flash,gemini-3.1-flash-lite,gemini-2.5-flash-lite').split(',')
+TTS_MODELS = os.environ.get('GEMINI_TTS_MODELS', 'gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts,gemini-3.1-flash-tts-preview,gemini-2.5-flash-preview-tts').split(',')
+
+class QuotaExhausted(Exception):
+    pass
+
+_dead = set()  # models that hit quota / don't exist in this run
+
+def _key():
+    k = os.environ.get('GEMINI_API_KEY')
+    if not k: raise RuntimeError('GEMINI_API_KEY missing')
+    return k
+
+def _post(model, body, timeout=180):
+    """returns json or raises; marks model dead on 429/404"""
+    for attempt in range(4):
+        try:
+            r = requests.post(API.format(m=model), params={'key': _key()}, json=body, timeout=timeout)
+        except requests.RequestException as e:
+            time.sleep(5 * (attempt + 1)); continue
+        if r.status_code == 200:
+            return r.json()
+        txt = r.text[:400]
+        if r.status_code == 429:
+            # per-minute limit -> wait a bit; per-day limit -> model dead
+            if 'PerDay' in txt or 'per day' in txt.lower() or 'daily' in txt.lower() or attempt >= 2:
+                _dead.add(model); raise QuotaExhausted(f'{model}: {txt}')
+            time.sleep(35); continue
+        if r.status_code in (404, 403) or (r.status_code == 400 and ('not found' in txt.lower() or 'not supported' in txt.lower())):
+            _dead.add(model); raise LookupError(f'{model}: {r.status_code} {txt}')
+        if r.status_code >= 500:
+            time.sleep(10 * (attempt + 1)); continue
+        raise RuntimeError(f'{model}: {r.status_code} {txt}')
+    raise RuntimeError(f'{model}: repeated failures')
+
+def _try_models(models, body_fn):
+    last = None
+    for m in models:
+        m = m.strip()
+        if not m or m in _dead: continue
+        try:
+            return m, _post(m, body_fn(m))
+        except (QuotaExhausted, LookupError) as e:
+            last = e; continue
+    raise QuotaExhausted(f'all models exhausted: {last}')
+
+# ------------------------------------------------------------------ script
+CHAR_BIBLE = """
+চরিত্র (সবসময় এই তিনজন, ঢাকায় একসাথে মেসে থাকে, ভালো বন্ধু):
+- bhola (ভোলা): সবুজ ব্যাঙ, লুঙ্গি-শার্ট, কাঁধে লাল গামছা, গোল চশমা, হাতে সবসময় স্মার্টফোন। সরল, বোকা-সোকা, সহজে সব বিশ্বাস করে, ভয় পেলে অস্থির হয়, কিন্তু ভালো মনের। মজার মুদ্রাদোষ: খুশি হলে বলে "ঘ্যাঙর ঘ্যাং!"
+- mini (মিনি): কমলা বিড়াল, সালোয়ার-কামিজ, গোলাপি ওড়না, হাতে চায়ের গ্লাস। ঠান্ডা মাথা, চালাক, যাচাই করে কথা বলে, সমস্যার সমাধান দেয়। একটু খুনসুটি করে।
+- tommy (টমি): সাদা দেশি কুকুর, উল্টো ক্যাপ, লাল টি-শার্ট, কার্গো শর্টস। গরম মেজাজ, হুট করে রেগে যায় আর চিৎকার করে, পরে লজ্জা পায়। খেতে ভালোবাসে।
+"""
+LOC_BIBLE = """
+লোকেশন (শুধু এগুলো ব্যবহার করবে): tea_stall (মামার চায়ের দোকান, রাস্তার পাশে), mess_room (তাদের মেসের ঘর), bazaar (কাঁচাবাজার), atm_booth (রাস্তার পাশে ব্যাংকের এটিএম বুথ), rooftop (মেসের ছাদ, সন্ধ্যা)।
+"""
+RULES = """
+নিয়ম:
+- ভাষা: ঢাকার চলিত, স্বাভাবিক, মজার বাংলা। ছোট ছোট সংলাপ, প্রতিটা সংলাপ সর্বোচ্চ ১২০ অক্ষর।
+- গল্প: সত্যিকারের বাংলাদেশি জীবনের সমস্যা নিয়ে শিক্ষামূলক কমেডি। ভোলা সাধারণত ভুল করে/ফাঁদে পড়ে, টমি রেগে যায়, মিনি যাচাই করে সমাধান দেয়। শেষে একটা পরিষ্কার শিক্ষা।
+- কোনো বাস্তব ব্যক্তি, রাজনৈতিক দল, ধর্মীয় বিতর্ক, আসল ব্র্যান্ড/ব্যাংকের নাম, ফোন নম্বর বা লিংক ব্যবহার করবে না। কাউকে অপমান করবে না।
+- মোট ৩ থেকে ৫টি দৃশ্য, ভিন্ন ভিন্ন লোকেশনে (গল্পের প্রয়োজনে)। মোট ৩৫ থেকে ৫০টি সংলাপ (প্রায় ৪-৫ মিনিট)।
+- প্রতিটি দৃশ্যে present = যারা শুরু থেকেই আছে; enter = যারা হেঁটে ঢুকবে (শুধু bhola বা tommy হেঁটে ঢুকতে পারে)। কথা বলা প্রত্যেকে present বা enter এ থাকবে।
+- order = বাম থেকে ডানে দাঁড়ানোর ক্রম।
+- emotion অবশ্যই এর একটি: calm, happy, laugh, surprised, panic, angry, sad, confused
+- action চরিত্র অনুযায়ী অবশ্যই এর একটি:
+  bhola: none, explain, point, phone, scratch, shrug
+  mini: none, explain, stop, show_phone, sip, point
+  tommy: none, explain, angry, shrug, point, relief
+- short_scene = যে দৃশ্যটা আলাদা করে ৬০ সেকেন্ডের কম YouTube Shorts / Reel হিসেবে সবচেয়ে মজার ও বোধগম্য (০ থেকে গোনা)। সেই দৃশ্যে সর্বোচ্চ ৮টি সংলাপ রাখো।
+"""
+SCHEMA = """
+শুধু এই JSON দাও:
+{"title": "ভিডিওর শিরোনাম (আকর্ষণীয়, ৬০ অক্ষরের মধ্যে)",
+ "short_title": "শর্টসের শিরোনাম",
+ "short_titles": ["এই পর্ব থেকে বানানো ৬টি আলাদা শর্টসের জন্য ৬টি আলাদা কৌতূহল জাগানো শিরোনাম"],
+ "thumb_text": "থাম্বনেইলে বড় করে লেখা ২-৪ শব্দ",
+ "lesson": "শেষ কার্ডের শিক্ষা, এক লাইনে",
+ "description": "ইউটিউব/ফেসবুক বিবরণ, ২-৪ লাইন, শেষে ৫টি বাংলা/ইংরেজি হ্যাশট্যাগ",
+ "tags": ["৮-১২টি ট্যাগ"],
+ "short_scene": 0,
+ "scenes": [{"location": "tea_stall", "present": ["mini","tommy"], "enter": ["bhola"], "order": ["bhola","mini","tommy"],
+   "lines": [{"who": "bhola", "text": "সংলাপ", "emotion": "panic", "action": "phone"}]}]}
+"""
+
+def write_episode(topic, recent_titles):
+    prompt = (f"তুমি একটি জনপ্রিয় বাংলা কার্টুন সিরিজের লেখক। নতুন একটি পর্বের স্ক্রিপ্ট লেখো।\nবিষয়: {topic}\n"
+              f"আগের পর্বগুলোর শিরোনাম (এগুলোর পুনরাবৃত্তি করবে না): {', '.join(recent_titles[-15:]) or 'নেই'}\n"
+              + CHAR_BIBLE + LOC_BIBLE + RULES + SCHEMA)
+    body = lambda m: {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
+                      'generationConfig': {'responseMimeType': 'application/json', 'temperature': 1.0}}
+    m, js = _try_models(TEXT_MODELS, body)
+    txt = ''.join(p.get('text', '') for p in js['candidates'][0]['content']['parts'])
+    txt = re.sub(r'^```(json)?|```$', '', txt.strip(), flags=re.M)
+    return json.loads(txt), m
+
+# ------------------------------------------------------------------ TTS
+VOICE_STYLE = {
+    'bhola': 'a goofy, clumsy, lovable young cartoon frog from Dhaka; slightly high, nasal, excitable voice, talks fast, gets panicky',
+    'mini': 'a clever, calm young cartoon cat woman from Dhaka; smooth, confident, warm, slightly teasing voice, unhurried',
+    'tommy': 'a hot-tempered, loud young cartoon dog from Dhaka; rough, husky voice, shouts when angry, sighs with relief',
+}
+VOICES = {'bhola': ['Elio', 'Puck'], 'mini': ['Kira', 'Kore'], 'tommy': ['Mako', 'Fenrir']}
+EMO_EN = {'calm': 'calmly', 'happy': 'happily', 'laugh': 'laughing', 'surprised': 'in surprise', 'panic': 'in a panic',
+          'angry': 'angrily, shouting', 'sad': 'sadly', 'confused': 'confused'}
+
+def _tts_body(who, lines, voice):
+    parts = []
+    for i, l in enumerate(lines):
+        parts.append(l['text'])
+    moods = ', '.join(f"line {i + 1} {EMO_EN.get(l.get('emotion', 'calm'), 'naturally')}" for i, l in enumerate(lines))
+    text = ('Speak in natural colloquial Bangla as ' + VOICE_STYLE[who] + '. '
+            'Read the following lines one after another, with a long silent pause of about two seconds between lines. '
+            'Speak ' + moods + '. Read only the Bangla lines below.\n\n' + '\n\n'.join(parts))
+    return {'contents': [{'role': 'user', 'parts': [{'text': text}]}],
+            'generationConfig': {'responseModalities': ['AUDIO'],
+                                 'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': voice}}}}}
+
+_voice_ok = {}
+
+def tts(who, lines):
+    """returns (pcm_bytes s16le, sample_rate)"""
+    voices = VOICES[who]
+    last = None
+    for m in TTS_MODELS:
+        m = m.strip()
+        if not m or m in _dead: continue
+        for v in ([_voice_ok[(who, m)]] if (who, m) in _voice_ok else voices):
+            try:
+                js = _post(m, _tts_body(who, lines, v), timeout=300)
+            except QuotaExhausted as e:
+                last = e; break
+            except LookupError as e:
+                last = e; break
+            except RuntimeError as e:
+                last = e
+                if 'voice' in str(e).lower(): continue
+                break
+            try:
+                part = js['candidates'][0]['content']['parts'][0]['inlineData']
+            except (KeyError, IndexError):
+                last = RuntimeError('no audio'); continue
+            rate = 24000
+            mm = re.search(r'rate=(\d+)', part.get('mimeType', ''))
+            if mm: rate = int(mm.group(1))
+            _voice_ok[(who, m)] = v
+            return base64.b64decode(part['data']), rate
+    raise QuotaExhausted(f'TTS unavailable: {last}')
