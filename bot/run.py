@@ -169,7 +169,9 @@ def stage_short(st):
     """one Short + Reel per day, from the queue"""
     q = st.get('short_queue') or []
     today = datetime.datetime.now(BD).date().isoformat()
-    if not q or st.get('last_short_day') == today: return False
+    cnt = st.get('shorts_today') or {}
+    if cnt.get('day') != today: cnt = {'day': today, 'n': 0}
+    if not q or cnt['n'] >= CFG.get('max_shorts_per_day', 3): return False
     item = q[0]; eid = item['eid']
     d = os.path.join(STATE_DIR, 'episodes', eid); vd = os.path.join(d, 'voice')
     ep = json.load(open(os.path.join(d, 'script.json')))
@@ -192,7 +194,7 @@ def stage_short(st):
     item['tries'] = item.get('tries', 0) + 1
     if errors and item['tries'] < 3:
         save(st); raise RuntimeError('; '.join(errors))
-    q.pop(0); st['last_short_day'] = today
+    q.pop(0); st['last_short_day'] = today; cnt['n'] += 1; st['shorts_today'] = cnt
     st.setdefault('shorts_done', []).append({'eid': eid, 'clip': item['clip'], 'uploads': up, 'errors': errors, 'day': today})
     st['shorts_done'] = st['shorts_done'][-60:]
     if not any(x['eid'] == eid for x in q) and st['episodes'].get(eid, {}).get('stage') == 'done':

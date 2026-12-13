@@ -14,6 +14,8 @@ else:
     last = datetime.datetime.fromisoformat(st['last_published'])
     if (datetime.datetime.now(datetime.timezone.utc) - last).total_seconds() >= cfg.get('hours_between_episodes', 48) * 3600 - 1800:
         work = True
-if window and st.get('short_queue') and st.get('last_short_day') != bd.date().isoformat():
+cnt = st.get('shorts_today') or {}
+n_today = cnt.get('n', 0) if cnt.get('day') == bd.date().isoformat() else 0
+if window and st.get('short_queue') and n_today < cfg.get('max_shorts_per_day', 3):
     work = True
 print('work=' + ('yes' if work else 'no'))
