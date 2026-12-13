@@ -1,0 +1,375 @@
+{
+ "title": "ভোলার ওটিপি হ্যাক! হেড অফিসের ভুয়া কল",
+ "short_title": "ভোলার ওটিপি ফাঁস?",
+ "short_titles": [
+  "অ্যাকাউন্ট বাঁচাতে ওটিপি চাইল কে?",
+  "ভোলার মোবাইলে ভুয়া হেড অফিসের কল!",
+  "ওটিপি দিলেই কি টাকা গায়েব?",
+  "বাটপারের ফোন পেয়ে কাঁপছে ভোলা!",
+  "টমির ধমকে পালালো ওটিপি চোর!",
+  "ভোলার ঘ্যাঙর ঘ্যাং আর ওটিপি রহস্য"
+ ],
+ "thumb_text": "ওটিপি দিলেই শেষ!",
+ "lesson": "অ্যাকাউন্টের ওটিপি বা পিন নম্বর কোনো অবস্থাতেই কাউকে জানানো যাবে না।",
+ "description": "ডিজিটাল ওয়ালেটের হেড অফিস সেজে ফোন করে ভোলার কাছে ওটিপি চাইল এক প্রতারক! ভয় পেয়ে ভোলা যখন প্রায় কোড দিয়েই দিচ্ছিল, ঠিক তখনই থামাল মিনি। আর টমির এক ধমকে বাটপারের কী অবস্থা হলো? দেখে নিন পুরো গল্প!\n#বাংলাকার্টুন #BengaliCartoon #CyberSafety #BanglaAnimation #DhakaLife",
+ "tags": [
+  "bangla cartoon",
+  "bengali animation",
+  "otp scam alert",
+  "digital wallet awareness",
+  "bhola frog cartoon",
+  "funny bangla comedy",
+  "dhaka mess life",
+  "cyber security bangla"
+ ],
+ "short_scene": 0,
+ "scenes": [
+  {
+   "location": "tea_stall",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "দোস্ত সর্বনাশ হইছে! হেড অফিস থেকে ফোন দিছে, অ্যাকাউন্ট নাকি বন্ধ!",
+     "emotion": "panic",
+     "action": "phone",
+     "id": "l001"
+    },
+    {
+     "who": "tommy",
+     "text": "কোন ব্যাটা তোর অ্যাকাউন্ট বন্ধ করবে? কার এত বড় সাহস!",
+     "emotion": "surprised",
+     "action": "angry",
+     "id": "l002"
+    },
+    {
+     "who": "bhola",
+     "text": "বলল বিশ হাজার টাকা আটকে আছে! একটা চার সংখ্যার কোড দিলেই ঠিক হবে!",
+     "emotion": "panic",
+     "action": "shrug",
+     "id": "l003"
+    },
+    {
+     "who": "mini",
+     "text": "থাম ভোলা! কোড মানে ফোনে আসা ওটিপি চাইছে তোকে?",
+     "emotion": "surprised",
+     "action": "stop",
+     "id": "l004"
+    },
+    {
+     "who": "bhola",
+     "text": "হ্যাঁ, মেসেজে আসছে। এইমাত্র লোকটা আবার ফোন দিচ্ছে রে!",
+     "emotion": "confused",
+     "action": "phone",
+     "id": "l005"
+    },
+    {
+     "who": "mini",
+     "text": "খবরদার! এই ফাঁদে পা দিলেই অ্যাকাউন্টের সব টাকা হাওয়া হয়ে যাবে!",
+     "emotion": "calm",
+     "action": "sip",
+     "id": "l006"
+    },
+    {
+     "who": "tommy",
+     "text": "দে ফোনটা আমার কাছে! ব্যাটাকে আজ উচিত শিক্ষা দিয়ে ছাড়ব!",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l007"
+    },
+    {
+     "who": "bhola",
+     "text": "কিন্তু মিনি, ও যদি সত্যি সত্যি আমার অ্যাকাউন্ট ব্লক করে দেয়?",
+     "emotion": "panic",
+     "action": "scratch",
+     "id": "l008"
+    }
+   ]
+  },
+  {
+   "location": "mess_room",
+   "present": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "enter": [],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "mini",
+     "text": "মেসে চল আগে। শান্ত হয়ে পুরো মেসেজটা পড়ে দেখতে হবে।",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l009"
+    },
+    {
+     "who": "tommy",
+     "text": "শান্ত কিসের? এইসব বাটপারদের ধরে এখনই গণধোলাই দেওয়া দরকার!",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l010"
+    },
+    {
+     "who": "bhola",
+     "text": "ওরে বাবা, আবার রিং হচ্ছে! ধরে কী বলব রে তোরা বল?",
+     "emotion": "panic",
+     "action": "phone",
+     "id": "l011"
+    },
+    {
+     "who": "mini",
+     "text": "লাউডস্পিকার অন কর, কিন্তু তুই একটা কথাও বলবি না।",
+     "emotion": "calm",
+     "action": "stop",
+     "id": "l012"
+    },
+    {
+     "who": "tommy",
+     "text": "আমি কিন্তু ফোনে কিছু একটা কড়া কথা শুনিয়ে দেব!",
+     "emotion": "confused",
+     "action": "point",
+     "id": "l013"
+    },
+    {
+     "who": "mini",
+     "text": "টমি একটু চুপ কর! ভোলা, ফোন তোল কিন্তু কোনো কোড বলবি না।",
+     "emotion": "calm",
+     "action": "sip",
+     "id": "l014"
+    },
+    {
+     "who": "bhola",
+     "text": "হ্যালো স্যার? আমার অ্যাকাউন্টের টাকা কি আটকে গেছে?",
+     "emotion": "surprised",
+     "action": "phone",
+     "id": "l015"
+    },
+    {
+     "who": "tommy",
+     "text": "স্যার কিসের? ব্যাটা তো স্পষ্ট কোনো ধান্ধাবাজ চোর!",
+     "emotion": "angry",
+     "action": "shrug",
+     "id": "l016"
+    },
+    {
+     "who": "mini",
+     "text": "মেসেজটা দেখ ভোলা, বড় অক্ষরে লেখা—'কাউকে এই ওটিপি দেবেন না'।",
+     "emotion": "calm",
+     "action": "show_phone",
+     "id": "l017"
+    },
+    {
+     "who": "bhola",
+     "text": "লোকটা তো বলল ও নাকি কাস্টমার কেয়ারের বড় ম্যানেজার!",
+     "emotion": "confused",
+     "action": "scratch",
+     "id": "l018"
+    },
+    {
+     "who": "mini",
+     "text": "আসল কাস্টমার কেয়ার কখনো কারও কাছে পিন বা ওটিপি চায় না!",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l019"
+    },
+    {
+     "who": "tommy",
+     "text": "ওই বাটপার ফোনের ওপাশে ভোলার ওপর চোটপাট নিচ্ছে কেন রে?",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l020"
+    },
+    {
+     "who": "bhola",
+     "text": "বলল দশ সেকেন্ডে কোড না দিলে পুলিশ পাঠাবে! ওরে মাগো!",
+     "emotion": "panic",
+     "action": "shrug",
+     "id": "l021"
+    }
+   ]
+  },
+  {
+   "location": "atm_booth",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "বুথে আসলাম ব্যালেন্স চেক করতে। আমার মেসের খরচের টাকাটা আছে তো?",
+     "emotion": "panic",
+     "action": "point",
+     "id": "l022"
+    },
+    {
+     "who": "tommy",
+     "text": "কার্ড ঢুকিয়ে পিন দে, দেখলেই তো দুধের দুধ পানির পানি হবে!",
+     "emotion": "calm",
+     "action": "relief",
+     "id": "l023"
+    },
+    {
+     "who": "bhola",
+     "text": "আরে! সব টাকাই তো অক্ষত আছে! একটা পয়সাও কাটে নাই!",
+     "emotion": "surprised",
+     "action": "phone",
+     "id": "l024"
+    },
+    {
+     "who": "mini",
+     "text": "দেখলি তো? তোকে ভয় দেখিয়ে ভুলিয়ে-ভালিয়ে কোডটা নিতে চেয়েছিল।",
+     "emotion": "laugh",
+     "action": "sip",
+     "id": "l025"
+    },
+    {
+     "who": "tommy",
+     "text": "ফোনটা দে তো এবার! ব্যাটা আবার কল দিচ্ছে দেখ স্ক্রিনে!",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l026"
+    },
+    {
+     "who": "tommy",
+     "text": "হ্যালো! তুই কোন অফিসের ম্যানেজার রে? তোরে তো সাইবার ক্রাইমে দিচ্ছি!",
+     "emotion": "angry",
+     "action": "point",
+     "id": "l027"
+    },
+    {
+     "who": "bhola",
+     "text": "টমি ভাই, লোকটা তো পুলিশ শুনে সাথে সাথে কেটে দিল!",
+     "emotion": "surprised",
+     "action": "shrug",
+     "id": "l028"
+    },
+    {
+     "who": "mini",
+     "text": "বাটপারের দল চাপ দিলে লেজ গুটিয়ে পালায়, ওদের কোনো ক্ষমতা নেই।",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l029"
+    },
+    {
+     "who": "tommy",
+     "text": "হাহাহা! দৌড়ের ওপর পালাইছে ভণ্ড লোকটা!",
+     "emotion": "happy",
+     "action": "relief",
+     "id": "l030"
+    }
+   ]
+  },
+  {
+   "location": "rooftop",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "আজ তোরা না থাকলে আমার সারা মাসের জমানো টাকা শেষ হয়ে যেত!",
+     "emotion": "happy",
+     "action": "explain",
+     "id": "l031"
+    },
+    {
+     "who": "tommy",
+     "text": "আর আমি মেসের খাবার না পেয়ে না খেয়ে শুকিয়ে মরতাম!",
+     "emotion": "angry",
+     "action": "shrug",
+     "id": "l032"
+    },
+    {
+     "who": "mini",
+     "text": "সবসময় মনে রাখবি, ওটিপি হলো তোর ঘরের চাবি। অচেনাকে চাবি দিবি?",
+     "emotion": "calm",
+     "action": "show_phone",
+     "id": "l033"
+    },
+    {
+     "who": "bhola",
+     "text": "কখনোই না! চাবি দিলে তো ঘরে ঢুকে চোর সব নিয়ে যাবে!",
+     "emotion": "confused",
+     "action": "scratch",
+     "id": "l034"
+    },
+    {
+     "who": "mini",
+     "text": "ডিজিটাল অ্যাকাউন্টের ওটিপি আর পিনও চাবির মতো। কাউকে দেওয়া যাবে না।",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l035"
+    },
+    {
+     "who": "tommy",
+     "text": "যে চাইবে সে-ই চোর! সোজা নাম্বার ব্লক করে রিপোর্ট মারবি!",
+     "emotion": "laugh",
+     "action": "point",
+     "id": "l036"
+    },
+    {
+     "who": "bhola",
+     "text": "বুঝে গেছি! কোনো ভুয়া লোক আমারে আর ঠকাতে পারবে না! ঘ্যাঙর ঘ্যাং!",
+     "emotion": "happy",
+     "action": "shrug",
+     "id": "l037"
+    },
+    {
+     "who": "mini",
+     "text": "বুদ্ধি ফিরে পাওয়ার খুশিতে এবার সবাইকে ছাদে চা খাওয়া ভোলা!",
+     "emotion": "laugh",
+     "action": "sip",
+     "id": "l038"
+    },
+    {
+     "who": "tommy",
+     "text": "সাথে মুচমুচে শিঙাড়া না হলে কিন্তু পার্টি মোটেই জমবে না!",
+     "emotion": "happy",
+     "action": "relief",
+     "id": "l039"
+    },
+    {
+     "who": "bhola",
+     "text": "টাকা বেঁচে গেছে যখন, আজ সবাইকে পেট পুরে শিঙাড়া খাওয়াব!",
+     "emotion": "happy",
+     "action": "explain",
+     "id": "l040"
+    }
+   ]
+  }
+ ]
+}
