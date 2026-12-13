@@ -1,6 +1,6 @@
 {
  "channel_name": "ভোলা মিনি টমি",
- "hours_between_episodes": 72,
+ "hours_between_episodes": 24,
  "privacy": "public",
  "tts_batch": 6,
  "music": false,
@@ -12,8 +12,9 @@
   "Bangla funny cartoon"
  ],
  "post_hours_bd": [
-  18,
-  23
+  0,
+  24
  ],
- "max_shorts_per_episode": 6
+ "max_shorts_per_episode": 6,
+ "max_shorts_per_day": 3
 }
