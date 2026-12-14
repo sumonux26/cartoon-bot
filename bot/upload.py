@@ -60,7 +60,7 @@ def _fb_handle(path, tok):
     for k in range(5):
         with open(path, 'rb') as f:
             f.seek(off)
-            u = requests.post(url, headers={'Authorization': f'OAuth {tok}', 'file_offset': str(off)}, data=f, timeout=3600)
+            u = requests.post(url, headers={'Authorization': f'OAuth {tok}', 'file_offset': str(off)}, data=f, timeout=(30, 600))
         if u.status_code == 200 and u.json().get('h'): return u.json()['h']
         time.sleep(20 * (k + 1))
         g = requests.get(url, headers={'Authorization': f'OAuth {tok}'}, timeout=60)
@@ -80,7 +80,7 @@ def _fb_chunked(path, tok, pid):
             for k in range(4):
                 t = requests.post(url, data={'access_token': tok, 'upload_phase': 'transfer', 'upload_session_id': sess,
                                              'start_offset': str(start)},
-                                  files={'video_file_chunk': ('chunk', chunk, 'application/octet-stream')}, timeout=900)
+                                  files={'video_file_chunk': ('chunk', chunk, 'application/octet-stream')}, timeout=(30, 600))
                 if t.status_code == 200: break
                 time.sleep(30 * (k + 1))
             if t.status_code != 200: raise RuntimeError(f'FB video transfer {t.status_code}: ' + t.text[:400])
