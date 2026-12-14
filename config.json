@@ -1,6 +1,6 @@
 {
  "channel_name": "ভোলা মিনি টমি",
- "hours_between_episodes": 24,
+ "hours_between_episodes": 12,
  "privacy": "public",
  "tts_batch": 6,
  "music": false,
