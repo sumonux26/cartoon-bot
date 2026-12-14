@@ -43,6 +43,48 @@ def yt_upload(path, title, description, tags, thumb=None, privacy='public'):
             pass  # custom thumbnails need a verified channel; not fatal
     return vid
 
+# YouTube extras (need the youtube.force-ssl scope; all optional: failures are only logged)
+YT = 'https://www.googleapis.com/youtube/v3'
+
+def _yt(method, path, tok=None, **kw):
+    tok = tok or yt_token()
+    r = requests.request(method, f'{YT}/{path}', headers={'Authorization': f'Bearer {tok}'}, timeout=60, **kw)
+    if r.status_code not in (200, 201, 204): raise RuntimeError(f'YT {path} {r.status_code}: ' + r.text[:300])
+    return r.json() if r.text else {}
+
+def yt_playlist(title, description=''):
+    tok = yt_token()
+    for p in _yt('GET', 'playlists', tok, params={'part': 'snippet', 'mine': 'true', 'maxResults': 50}).get('items', []):
+        if p['snippet']['title'] == title: return p['id']
+    return _yt('POST', 'playlists', tok, params={'part': 'snippet,status'},
+               json={'snippet': {'title': title, 'description': description, 'defaultLanguage': 'bn'}, 'status': {'privacyStatus': 'public'}})['id']
+
+def yt_add_to_playlist(playlist_id, video_id):
+    return _yt('POST', 'playlistItems', params={'part': 'snippet'},
+               json={'snippet': {'playlistId': playlist_id, 'resourceId': {'kind': 'youtube#video', 'videoId': video_id}}})
+
+def yt_comment(video_id, text):
+    return _yt('POST', 'commentThreads', params={'part': 'snippet'},
+               json={'snippet': {'videoId': video_id, 'topLevelComment': {'snippet': {'textOriginal': text[:9000]}}}})
+
+def yt_caption(video_id, srt_text, lang='en', name='English'):
+    meta = json.dumps({'snippet': {'videoId': video_id, 'language': lang, 'name': name, 'isDraft': False}})
+    b = 'cartoonbotboundary'
+    body = (f'--{b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{meta}\r\n'
+            f'--{b}\r\nContent-Type: application/octet-stream\r\n\r\n{srt_text}\r\n--{b}--').encode('utf-8')
+    r = requests.post('https://www.googleapis.com/upload/youtube/v3/captions', params={'part': 'snippet', 'uploadType': 'multipart'},
+                      headers={'Authorization': f'Bearer {yt_token()}', 'Content-Type': f'multipart/related; boundary={b}'}, data=body, timeout=120)
+    if r.status_code not in (200, 201): raise RuntimeError(f'YT caption {r.status_code}: ' + r.text[:300])
+    return r.json().get('id')
+
+def yt_localize(video_id, title_en, desc_en):
+    tok = yt_token()
+    cur = _yt('GET', 'videos', tok, params={'part': 'snippet,localizations', 'id': video_id})['items'][0]
+    sn = cur['snippet']; sn['defaultLanguage'] = sn.get('defaultLanguage') or 'bn'
+    loc = cur.get('localizations', {}); loc['en'] = {'title': title_en[:100], 'description': desc_en[:4900]}
+    body = {'id': video_id, 'snippet': {k: sn[k] for k in ('title', 'description', 'categoryId', 'defaultLanguage', 'tags') if k in sn}, 'localizations': loc}
+    return _yt('PUT', 'videos', tok, params={'part': 'snippet,localizations'}, json=body)
+
 # ------------------------------------------------------------------ Facebook Page
 GRAPH = 'https://graph.facebook.com/v21.0'
 GRAPHV = 'https://graph-video.facebook.com/v21.0'
@@ -94,30 +136,33 @@ def _gh():
     if not (tok and repo): raise RuntimeError('GH_TOKEN/GITHUB_REPOSITORY missing')
     return repo, {'Authorization': f'Bearer {tok}', 'Accept': 'application/vnd.github+json'}
 
-def public_url(path):
-    """Uploads from the GitHub runner to Facebook are extremely slow, so the (public anyway) video is put on a
-    release of this public repo and Facebook fetches it itself."""
+def public_url(path, name=None):
+    """Put a (public anyway) video on the 'media' release of this public repo and return its URL.
+    Facebook fetches from there (direct upload from the runner is far too slow); weekly compilations reuse episode files."""
     repo, h = _gh()
     r = requests.get(f'https://api.github.com/repos/{repo}/releases/tags/media', headers=h, timeout=30)
     if r.status_code == 404:
         r = requests.post(f'https://api.github.com/repos/{repo}/releases', headers=h, timeout=30,
-                          json={'tag_name': 'media', 'name': 'media (temporary video files for Facebook)', 'body': 'auto'})
+                          json={'tag_name': 'media', 'name': 'media (video files)', 'body': 'auto'})
     r.raise_for_status(); rel = r.json()
-    for a in rel.get('assets', []):  # keep the release small: drop files older than 3 days
-        if a['created_at'] < time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() - 3 * 86400)):
+    for a in rel.get('assets', []):  # keep the release small: temp files 3 days, episode files 30 days
+        keep = 30 if a['name'].startswith('ep_') else 3
+        if a['created_at'] < time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() - keep * 86400)):
             requests.delete(a['url'], headers=h, timeout=30)
-    name = f"{int(time.time())}_{os.path.basename(path)}"
+        elif name and a['name'] == name:
+            return a['browser_download_url']
+    name = name or f"{int(time.time())}_{os.path.basename(path)}"
     with open(path, 'rb') as f:
         u = requests.post(rel['upload_url'].split('{')[0], params={'name': name}, data=f, timeout=(30, 900),
                           headers=dict(h, **{'Content-Type': 'video/mp4'}))
     if u.status_code not in (200, 201): raise RuntimeError(f'release upload {u.status_code}: ' + u.text[:200])
     return u.json()['browser_download_url']
 
-def fb_video(path, title, description):
+def fb_video(path, title, description, url=None):
     """Facebook fetches the file from our public GitHub release (direct upload from the runner is far too slow)"""
     pid, tok = os.environ['FB_PAGE_ID'], os.environ['FB_PAGE_TOKEN']
     meta = {'access_token': tok, 'title': title[:250], 'description': description[:5000], 'published': 'true'}
-    url = public_url(path); last = ''
+    url = url or public_url(path); last = ''
     for k in range(3):
         for u_ in (url, requests.head(url, allow_redirects=False, timeout=30).headers.get('Location')):
             if not u_: continue

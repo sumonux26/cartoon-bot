@@ -18,7 +18,8 @@ SCALE = {'bhola': 0.40, 'mini': 0.385, 'tommy': 0.395}
 STRIDE = {'bhola': 72.0, 'mini': 90.0, 'tommy': 105.0}
 WALKERS = ('bhola', 'tommy')
 GY = 1000  # feet line (world px) for all locations
-LOCATIONS = ['tea_stall', 'mess_room', 'bazaar', 'atm_booth', 'rooftop']
+LOCATIONS = ['tea_stall', 'mess_room', 'bazaar', 'atm_booth', 'rooftop',
+             'cox_bazar', 'saint_martin', 'sajek', 'srimangal', 'sundarbans', 'old_dhaka', 'ratargul', 'paharpur']
 
 def ss(x):
     x = min(1.0, max(0.0, x)); return x * x * (3 - 2 * x)
@@ -91,6 +92,11 @@ def read_wav(p, sr=48000):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ar', str(sr), '-ac', '1', '-f', 's16le', 'pipe:1'], capture_output=True).stdout
     return np.frombuffer(raw, '<i2').astype(np.float32) / 32768
 
+def probe_dur(path):
+    out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
+                         capture_output=True, text=True).stdout.strip()
+    return float(out or 0)
+
 def wav_dur(p):
     return len(read_wav(p)) / 48000
 
@@ -99,6 +105,7 @@ _BG = {}
 def bg_surface(loc):
     if loc not in _BG:
         p = os.path.join(ASSETS, 'bg', loc + '.png')
+        if not os.path.exists(p): p = p[:-4] + '.jpg'
         im = cv2.cvtColor(cv2.imread(p), cv2.COLOR_BGR2RGB)
         im = cv2.resize(im, (1920, 1080), interpolation=cv2.INTER_CUBIC)
         a = np.dstack([im, np.full(im.shape[:2], 255, np.uint8)])
@@ -163,8 +170,8 @@ class Timeline:
         self.ep = ep
         self.items = []  # scenes with absolute timing
         t = 0.0
-        self.intro = (0.0, 3.2) if intro else None
-        if intro: t = 3.2
+        self.intro = (0.0, 1.6) if intro else None  # short title card: the hook must come fast
+        if intro: t = 1.6
         if only_scene is None:
             scenes = ep['scenes']
         elif isinstance(only_scene, (list, tuple)):  # [scene, first_line, end_line] -> a Short clip
@@ -589,7 +596,7 @@ class Renderer:
         cx.save(); cx.scale(self.W / 1920, self.H / 1080) if not self.short else None
         cx.set_source_surface(bg_surface(it['loc']), 0, 0); cx.paint(); cx.restore()
         cx.set_source_rgba(1, 0.95, 0.82, 0.86); cx.paint()
-        u = ss(t / 0.6)
+        u = ss(t / 0.35)
         if not hasattr(self, '_intro'):
             self._intro = (text_surface(self.channel, 50, (230, 59, 46, 255)), [text_surface(r, 96, (31, 26, 43, 255)) for r in wrap(self.ep['title'], 1600, 96)[:2]])
         (cs, cw, ch), rows = self._intro
@@ -603,7 +610,7 @@ class Renderer:
             st = dict(loc={'head': R(3 * math.sin(t * 3 + i))}, root=np.eye(3), x=0, face=1, blink=0.0, mouth='X', phone=False)
             surf, _ = render_actor(a, st)
             s = 0.33; gx, gy = P.ground
-            yo = 1180 + (1 - ss((t - 0.3 - i * 0.15) / 0.5)) * 300
+            yo = 1180 + (1 - ss((t - 0.1 - i * 0.1) / 0.4)) * 300
             cx.save(); cx.translate(700 + i * 260, yo); cx.scale(s / P.rs, s / P.rs); cx.translate(-gx * P.rs, -gy * P.rs)
             cx.set_source_surface(surf, 0, 0); cx.paint(); cx.restore()
         fo = max(0.0, (t - (self.tl.intro[1] - 0.3)) / 0.3)
@@ -705,6 +712,19 @@ def render(ep_path, voice_dir, out_mp4, fmt='wide', only_scene=None, workers=Non
                     '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out_mp4], check=True)
     return r.tl.total
 
+def srt(ep, voice_dir, key='en'):
+    """subtitle file (SRT) for the full episode from each line's translation"""
+    tl = Timeline(ep, voice_dir)
+    def ts(x):
+        ms = int(round(x * 1000)); return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+    out, n = [], 0
+    for it in tl.items:
+        for l in it['lines']:
+            txt = (l.get(key) or '').strip()
+            if not txt: continue
+            n += 1; out.append(f"{n}\n{ts(l['start'])} --> {ts(l['start'] + l['dur'])}\n{txt}\n")
+    return '\n'.join(out)
+
 def thumbnail(ep, voice_dir, out_png):
     r = Renderer(ep, voice_dir, 'wide')
     it = r.tl.items[0]
@@ -719,13 +739,15 @@ def thumbnail(ep, voice_dir, out_png):
     it, l = best
     t = l['start'] + min(1.0, l['dur'] / 2)
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, 1920, 1080); cx = cairo.Context(surf)
-    r.world(cx, t, it, (960, 600, 1.18), 1920, 1080)
+    r.world(cx, t, it, (960, 640, 1.45), 1920, 1080)
     words = ep.get('thumb_text') or ep['title']
-    rows = wrap(words, 1500, 120)[:2]
-    y = 60
-    for row in rows:
-        s, w, h = text_surface(row, 120, (255, 236, 80, 255), stroke=10, scol=(31, 26, 43, 255))
-        cx.set_source_surface(s, (1920 - w) / 2, y); cx.paint(); y += h - 10
+    rows = wrap(words, 1600, 150)[:2]
+    surfs = [text_surface(row, 150, (255, 236, 80, 255), stroke=12, scol=(31, 26, 43, 255)) for row in rows]
+    hh = sum(h - 14 for _, _, h in surfs) + 50
+    cx.set_source_rgba(0.85, 0.12, 0.1, 0.92); cx.rectangle(0, 0, 1920, hh); cx.fill()
+    y = 25
+    for s, w, h in surfs:
+        cx.set_source_surface(s, (1920 - w) / 2, y); cx.paint(); y += h - 14
     surf.write_to_png(out_png)
     im = Image.open(out_png).convert('RGB').resize((1280, 720), Image.LANCZOS); im.save(out_png.replace('.png', '.jpg'), quality=88)
 

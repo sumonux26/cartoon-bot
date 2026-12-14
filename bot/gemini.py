@@ -73,6 +73,9 @@ RULES = """
   bhola: none, explain, point, phone, scratch, shrug
   mini: none, explain, stop, show_phone, sip, point
   tommy: none, explain, angry, shrug, point, relief
+- হুক: প্রথম দৃশ্যের প্রথম ১-২টি সংলাপেই চমক/মজার প্রশ্ন/ঝামেলা দিয়ে শুরু করবে, যাতে দর্শক প্রথম ৩ সেকেন্ডে আটকে যায় (ভূমিকা বা সালাম দিয়ে শুরু নয়)।
+- শিরোনাম: কৌতূহল জাগানো, চমক বা প্রশ্নসহ (যেমন "ভোলা কি এবার ধরা খাবে?!"), কিন্তু মিথ্যা বা বিভ্রান্তিকর না।
+- en = প্রতিটি সংলাপের স্বাভাবিক ইংরেজি অনুবাদ (সাবটাইটেলের জন্য)।
 - short_scene = যে দৃশ্যটা আলাদা করে ৬০ সেকেন্ডের কম YouTube Shorts / Reel হিসেবে সবচেয়ে মজার ও বোধগম্য (০ থেকে গোনা)। সেই দৃশ্যে সর্বোচ্চ ৮টি সংলাপ রাখো।
 """
 SCHEMA = """
@@ -84,15 +87,40 @@ SCHEMA = """
  "lesson": "শেষ কার্ডের শিক্ষা, এক লাইনে",
  "description": "ইউটিউব/ফেসবুক বিবরণ, ২-৪ লাইন, শেষে ৫টি বাংলা/ইংরেজি হ্যাশট্যাগ",
  "tags": ["৮-১২টি ট্যাগ"],
+ "title_en": "English title (catchy, under 70 chars)",
+ "description_en": "English description, 2-3 lines, end with 5 hashtags",
+ "comment_q": "দর্শকদের জন্য একটা মজার প্রশ্ন যাতে তারা কমেন্ট করে (যেমন: তোমার সাথে কখনো এমন হয়েছে?)",
  "short_scene": 0,
  "scenes": [{"location": "tea_stall", "present": ["mini","tommy"], "enter": ["bhola"], "order": ["bhola","mini","tommy"],
-   "lines": [{"who": "bhola", "text": "সংলাপ", "emotion": "panic", "action": "phone"}]}]}
+   "lines": [{"who": "bhola", "text": "সংলাপ", "en": "English line", "emotion": "panic", "action": "phone"}]}]}
 """
 
-def write_episode(topic, recent_titles):
+TRAVEL = {
+    'cox_bazar': 'কক্সবাজার সমুদ্রসৈকত (বিশ্বের দীর্ঘতম প্রাকৃতিক সমুদ্রসৈকত, প্রায় ১২০ কিমি)',
+    'saint_martin': 'সেন্টমার্টিন দ্বীপ (বাংলাদেশের একমাত্র প্রবাল দ্বীপ, পরিবেশ রক্ষার নিয়ম)',
+    'sajek': 'সাজেক ভ্যালি, রাঙামাটি (মেঘের রাজ্য, পাহাড়ি মানুষের সংস্কৃতিকে সম্মান)',
+    'srimangal': 'শ্রীমঙ্গল, মৌলভীবাজার (চায়ের রাজধানী, চা-বাগান, সাত রঙের চা)',
+    'sundarbans': 'সুন্দরবন (বিশ্বের সবচেয়ে বড় ম্যানগ্রোভ বন, রয়েল বেঙ্গল টাইগার, ইউনেস্কো ঐতিহ্য)',
+    'old_dhaka': 'পুরান ঢাকা (৪০০ বছরের ইতিহাস, লালবাগ কেল্লা, আহসান মঞ্জিল, বাকরখানি, রিকশা আর্ট)',
+    'ratargul': 'রাতারগুল জলাবন, সিলেট (দেশের একমাত্র মিঠাপানির জলাবন, নৌকায় ঘোরা)',
+    'paharpur': 'পাহাড়পুর বৌদ্ধবিহার, নওগাঁ (প্রায় ১২০০ বছরের পুরোনো, ইউনেস্কো বিশ্ব ঐতিহ্য)',
+}
+TRAVEL_RULES = """
+এটা "ভোলার ভ্রমণ ভ্লগ" পর্ব: তিন বন্ধু ঘুরতে গেছে, ভোলা ফোনে ভ্লগ করছে (দর্শকদের সাথে সরাসরি কথা বলে: "হ্যালো বন্ধুরা!"),
+মিনি জায়গার ইতিহাস ও সঠিক তথ্য বলে, টমি খাবার আর ঝামেলা নিয়ে মজা করে।
+শেখার বিষয়: জায়গার ইতিহাস/বিশেষত্ব (শুধু নিশ্চিত সঠিক তথ্য, সংখ্যা নিয়ে সন্দেহ থাকলে বলবে না), যাওয়ার উপায়/খরচ নিয়ে সাধারণ পরামর্শ,
+নিরাপত্তা, স্থানীয় খাবার, আর পরিবেশ পরিষ্কার রাখা (প্লাস্টিক না ফেলা)। মজার ঘটনা থাকবে, শেষে একটা শিক্ষা।
+সব দৃশ্যের location হবে শুধু: {loc} (একই জায়গায় ভিন্ন ভিন্ন মুহূর্ত)।
+"""
+
+def write_episode(topic, recent_titles, travel=None):
+    loc_part = LOC_BIBLE
+    if travel:
+        topic = 'ভ্রমণ ভ্লগ: ' + TRAVEL[travel]
+        loc_part = TRAVEL_RULES.replace('{loc}', travel)
     prompt = (f"তুমি একটি জনপ্রিয় বাংলা কার্টুন সিরিজের লেখক। নতুন একটি পর্বের স্ক্রিপ্ট লেখো।\nবিষয়: {topic}\n"
               f"আগের পর্বগুলোর শিরোনাম (এগুলোর পুনরাবৃত্তি করবে না): {', '.join(recent_titles[-15:]) or 'নেই'}\n"
-              + CHAR_BIBLE + LOC_BIBLE + RULES + SCHEMA)
+              + CHAR_BIBLE + loc_part + RULES + SCHEMA)
     body = lambda m: {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
                       'generationConfig': {'responseMimeType': 'application/json', 'temperature': 1.0}}
     m, js = _try_models(TEXT_MODELS, body)
