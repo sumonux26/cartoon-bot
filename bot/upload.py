@@ -89,9 +89,42 @@ def _fb_chunked(path, tok, pid):
             tj = t.json(); start, end = int(tj['start_offset']), int(tj['end_offset'])
     return sess, vid
 
+def _gh():
+    tok, repo = os.environ.get('GH_TOKEN'), os.environ.get('GITHUB_REPOSITORY')
+    if not (tok and repo): raise RuntimeError('GH_TOKEN/GITHUB_REPOSITORY missing')
+    return repo, {'Authorization': f'Bearer {tok}', 'Accept': 'application/vnd.github+json'}
+
+def public_url(path):
+    """Uploads from the GitHub runner to Facebook are extremely slow, so the (public anyway) video is put on a
+    release of this public repo and Facebook fetches it itself."""
+    repo, h = _gh()
+    r = requests.get(f'https://api.github.com/repos/{repo}/releases/tags/media', headers=h, timeout=30)
+    if r.status_code == 404:
+        r = requests.post(f'https://api.github.com/repos/{repo}/releases', headers=h, timeout=30,
+                          json={'tag_name': 'media', 'name': 'media (temporary video files for Facebook)', 'body': 'auto'})
+    r.raise_for_status(); rel = r.json()
+    for a in rel.get('assets', []):  # keep the release small: drop files older than 3 days
+        if a['created_at'] < time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() - 3 * 86400)):
+            requests.delete(a['url'], headers=h, timeout=30)
+    name = f"{int(time.time())}_{os.path.basename(path)}"
+    with open(path, 'rb') as f:
+        u = requests.post(rel['upload_url'].split('{')[0], params={'name': name}, data=f, timeout=(30, 900),
+                          headers=dict(h, **{'Content-Type': 'video/mp4'}))
+    if u.status_code not in (200, 201): raise RuntimeError(f'release upload {u.status_code}: ' + u.text[:200])
+    return u.json()['browser_download_url']
+
 def fb_video(path, title, description):
     pid, tok = os.environ['FB_PAGE_ID'], os.environ['FB_PAGE_TOKEN']
     meta = {'access_token': tok, 'title': title[:250], 'description': description[:5000], 'published': 'true'}
+    try:
+        url = public_url(path)
+        for u_ in (url, requests.head(url, allow_redirects=False, timeout=30).headers.get('Location')):
+            if not u_: continue
+            r = requests.post(f'{GRAPHV}/{pid}/videos', data=dict(meta, file_url=u_), timeout=(30, 600))
+            if r.status_code == 200 and r.json().get('id'): return r.json()['id']
+            print('FB file_url failed:', r.status_code, r.text[:300], flush=True)
+    except Exception as e:
+        print('FB file_url path failed:', str(e)[:300], flush=True)
     try:
         h = _fb_handle(path, tok)
         r = requests.post(f'{GRAPHV}/{pid}/videos', data=dict(meta, fbuploader_video_file_chunk=h), timeout=600)
@@ -109,10 +142,17 @@ def fb_reel(path, description):
     r = requests.post(f'{GRAPH}/{pid}/video_reels', data={'upload_phase': 'start', 'access_token': tok}, timeout=60)
     if r.status_code != 200: raise RuntimeError(f'FB reel start {r.status_code}: ' + r.text[:400])
     vid = r.json()['video_id']
-    size = os.path.getsize(path)
-    with open(path, 'rb') as f:
+    u = None
+    try:
         u = requests.post(f'https://rupload.facebook.com/video-upload/v21.0/{vid}',
-                          headers={'Authorization': f'OAuth {tok}', 'offset': '0', 'file_size': str(size)}, data=f, timeout=3600)
+                          headers={'Authorization': f'OAuth {tok}', 'file_url': public_url(path)}, timeout=(30, 600))
+    except Exception as e:
+        print('FB reel file_url failed:', str(e)[:200], flush=True)
+    if u is None or u.status_code != 200:
+        size = os.path.getsize(path)
+        with open(path, 'rb') as f:
+            u = requests.post(f'https://rupload.facebook.com/video-upload/v21.0/{vid}',
+                              headers={'Authorization': f'OAuth {tok}', 'offset': '0', 'file_size': str(size)}, data=f, timeout=(30, 900))
     if u.status_code != 200: raise RuntimeError(f'FB reel upload {u.status_code}: ' + u.text[:400])
     fin = requests.post(f'{GRAPH}/{pid}/video_reels', data={'access_token': tok, 'video_id': vid, 'upload_phase': 'finish',
                                                          'video_state': 'PUBLISHED', 'description': description[:2000]}, timeout=120)

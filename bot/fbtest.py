@@ -13,11 +13,21 @@ subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'test
                 '-i', 'sine=frequency=440', '-t', '8', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', path], check=True)
 size = os.path.getsize(path); log('test clip bytes', size)
 
-for old in ['4764833760462807', '1771183353945817']:  # leftovers from the first test (unpublished)
+for old in ['4764833760462807', '1771183353945817', '1169177642167784', '4733987263544068']:  # leftovers from the first test (unpublished)
     show('cleanup ' + old, requests.delete(f'{G}/{old}', params={'access_token': tok}, timeout=30))
 show('page', requests.get(f'{G}/{pid}', params={'fields': 'id,name', 'access_token': tok}, timeout=30))
 show('perms(debug app)', requests.get(f'{G}/app', params={'access_token': tok}, timeout=30))
 
+# D) Facebook fetches the file from a temporary public URL (no slow upload from the runner)
+try:
+    t = time.time(); url = upload.public_url(path); log(f'D1 temp url ({time.time()-t:.1f}s)', url)
+    for u_ in (url, requests.head(url, allow_redirects=False, timeout=30).headers.get('Location')):
+        r = requests.post(f'{GV}/{pid}/videos', data={'access_token': tok, 'file_url': u_, 'title': 'test', 'published': 'false'}, timeout=(30, 300))
+        show(f'D2 file_url publish(unpublished) ({time.time()-t:.1f}s)', r)
+        if r.status_code == 200: break
+except Exception as e:
+    log('D failed:', repr(e)[:300])
+sys.exit(0)
 # A) resumable upload API -> handle
 try:
     app = requests.get(f'{G}/app', params={'access_token': tok}, timeout=30).json()['id']
