@@ -17,7 +17,7 @@ else:
 fb_on = True  # FB secrets are not visible here; run.py checks them
 for m in (st.get('episodes') or {}).values():
     up = m.get('uploads') or {}
-    if fb_on and m.get('stage') == 'done' and up.get('youtube') and not up.get('facebook') and m.get('fb_retry', 0) < 3:
+    if fb_on and m.get('stage') == 'done' and up.get('youtube') and not up.get('facebook') and m.get('fb_retry', 0) < 2 and not st.get('short_queue'):
         work = True
 cnt = st.get('shorts_today') or {}
 n_today = cnt.get('n', 0) if cnt.get('day') == bd.date().isoformat() else 0

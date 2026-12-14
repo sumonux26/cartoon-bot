@@ -161,8 +161,10 @@ def stage_render_upload(st, eid):
     if upload.fb_enabled():
         attempt('facebook', lambda: upload.fb_video(wide, ep['title'], desc_for(ep, up.get('youtube'))))
     meta['tries'] = meta.get('tries', 0) + 1
-    if errors and meta['tries'] < 4:
+    # only block (and retry next run) if NOTHING got posted; one platform failing must not hold the other back
+    if errors and not any(up.values()) and meta['tries'] < 4:
         save(st); raise RuntimeError('; '.join(errors))
+    if errors: log('posted with some errors (will not block):', '; '.join(errors)[:300])
     meta['stage'] = 'done'; meta['done'] = now().isoformat(); meta['errors'] = errors
     titles = ep.get('short_titles') or []
     q = st.setdefault('short_queue', [])
@@ -229,7 +231,8 @@ def recover(st):
     for eid, m in sorted(st['episodes'].items()):
         vd = os.path.join(STATE_DIR, 'episodes', eid, 'voice')
         up = m.get('uploads') or {}
-        if m.get('stage') == 'done' and up.get('youtube') and not up.get('facebook') and m.get('fb_retry', 0) < 3 and os.path.isdir(vd):
+        if st.get('short_queue') or due(st): return  # FB re-try only when the bot is otherwise idle
+        if m.get('stage') == 'done' and up.get('youtube') and not up.get('facebook') and m.get('fb_retry', 0) < 2 and os.path.isdir(vd):
             log('retrying Facebook for', eid)
             m['fb_retry'] = m.get('fb_retry', 0) + 1; m['shorts_queued'] = True
             m['stage'] = 'render'; m['tries'] = 0; st['current'] = eid

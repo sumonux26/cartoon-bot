@@ -57,7 +57,7 @@ def _fb_handle(path, tok):
     if r.status_code != 200: raise RuntimeError(f'FB upload session {r.status_code}: ' + r.text[:300])
     sess = r.json()['id']; url = f'{GRAPH}/{sess}'
     off = 0
-    for k in range(8):
+    for k in range(5):
         with open(path, 'rb') as f:
             f.seek(off)
             u = requests.post(url, headers={'Authorization': f'OAuth {tok}', 'file_offset': str(off)}, data=f, timeout=3600)
@@ -77,7 +77,7 @@ def _fb_chunked(path, tok, pid):
     with open(path, 'rb') as f:
         while start < end:
             f.seek(start); chunk = f.read(end - start)
-            for k in range(7):
+            for k in range(4):
                 t = requests.post(url, data={'access_token': tok, 'upload_phase': 'transfer', 'upload_session_id': sess,
                                              'start_offset': str(start)},
                                   files={'video_file_chunk': ('chunk', chunk, 'application/octet-stream')}, timeout=900)
@@ -94,9 +94,9 @@ def fb_video(path, title, description):
         h = _fb_handle(path, tok)
         r = requests.post(f'{GRAPHV}/{pid}/videos', data=dict(meta, fbuploader_video_file_chunk=h), timeout=600)
         if r.status_code == 200: return r.json().get('id', 'ok')
-        print('FB publish via handle failed:', r.status_code, r.text[:300])
+        print('FB publish via handle failed:', r.status_code, r.text[:300], flush=True)
     except Exception as e:
-        print('FB resumable path failed, trying chunked:', str(e)[:300])
+        print('FB resumable path failed, trying chunked:', str(e)[:300], flush=True)
     sess, vid = _fb_chunked(path, tok, pid)
     fin = requests.post(f'{GRAPHV}/{pid}/videos', data=dict(meta, upload_phase='finish', upload_session_id=sess), timeout=300)
     if fin.status_code != 200: raise RuntimeError(f'FB video finish {fin.status_code}: ' + fin.text[:400])
