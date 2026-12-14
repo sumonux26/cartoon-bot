@@ -48,9 +48,26 @@ GRAPHV = 'https://graph-video.facebook.com/v21.0'
 def fb_enabled():
     return all(os.environ.get(k) for k in ('FB_PAGE_ID', 'FB_PAGE_TOKEN'))
 
-def fb_video(path, title, description):
-    """chunked (resumable) Page video upload - works for big files, unlike a single POST"""
-    pid, tok = os.environ['FB_PAGE_ID'], os.environ['FB_PAGE_TOKEN']
+def _fb_handle(path, tok):
+    """Meta resumable upload API -> file handle (resumes after network hiccups)"""
+    app = requests.get(f'{GRAPH}/app', params={'access_token': tok}, timeout=60).json()['id']
+    size = os.path.getsize(path)
+    r = requests.post(f'{GRAPH}/{app}/uploads', params={'file_name': os.path.basename(path), 'file_length': size,
+                      'file_type': 'video/mp4', 'access_token': tok}, timeout=60)
+    if r.status_code != 200: raise RuntimeError(f'FB upload session {r.status_code}: ' + r.text[:300])
+    sess = r.json()['id']; url = f'{GRAPH}/{sess}'
+    off = 0
+    for k in range(8):
+        with open(path, 'rb') as f:
+            f.seek(off)
+            u = requests.post(url, headers={'Authorization': f'OAuth {tok}', 'file_offset': str(off)}, data=f, timeout=3600)
+        if u.status_code == 200 and u.json().get('h'): return u.json()['h']
+        time.sleep(20 * (k + 1))
+        g = requests.get(url, headers={'Authorization': f'OAuth {tok}'}, timeout=60)
+        if g.status_code == 200: off = int(g.json().get('file_offset', off))
+    raise RuntimeError(f'FB resumable upload {u.status_code}: ' + u.text[:300])
+
+def _fb_chunked(path, tok, pid):
     url = f'{GRAPHV}/{pid}/videos'
     size = os.path.getsize(path)
     r = requests.post(url, data={'access_token': tok, 'upload_phase': 'start', 'file_size': str(size)}, timeout=120)
@@ -60,16 +77,28 @@ def fb_video(path, title, description):
     with open(path, 'rb') as f:
         while start < end:
             f.seek(start); chunk = f.read(end - start)
-            for k in range(4):
+            for k in range(7):
                 t = requests.post(url, data={'access_token': tok, 'upload_phase': 'transfer', 'upload_session_id': sess,
                                              'start_offset': str(start)},
                                   files={'video_file_chunk': ('chunk', chunk, 'application/octet-stream')}, timeout=900)
                 if t.status_code == 200: break
-                time.sleep(10 * (k + 1))
+                time.sleep(30 * (k + 1))
             if t.status_code != 200: raise RuntimeError(f'FB video transfer {t.status_code}: ' + t.text[:400])
             tj = t.json(); start, end = int(tj['start_offset']), int(tj['end_offset'])
-    fin = requests.post(url, data={'access_token': tok, 'upload_phase': 'finish', 'upload_session_id': sess,
-                                   'title': title[:250], 'description': description[:5000], 'published': 'true'}, timeout=300)
+    return sess, vid
+
+def fb_video(path, title, description):
+    pid, tok = os.environ['FB_PAGE_ID'], os.environ['FB_PAGE_TOKEN']
+    meta = {'access_token': tok, 'title': title[:250], 'description': description[:5000], 'published': 'true'}
+    try:
+        h = _fb_handle(path, tok)
+        r = requests.post(f'{GRAPHV}/{pid}/videos', data=dict(meta, fbuploader_video_file_chunk=h), timeout=600)
+        if r.status_code == 200: return r.json().get('id', 'ok')
+        print('FB publish via handle failed:', r.status_code, r.text[:300])
+    except Exception as e:
+        print('FB resumable path failed, trying chunked:', str(e)[:300])
+    sess, vid = _fb_chunked(path, tok, pid)
+    fin = requests.post(f'{GRAPHV}/{pid}/videos', data=dict(meta, upload_phase='finish', upload_session_id=sess), timeout=300)
     if fin.status_code != 200: raise RuntimeError(f'FB video finish {fin.status_code}: ' + fin.text[:400])
     return vid or fin.json().get('id', 'ok')
 

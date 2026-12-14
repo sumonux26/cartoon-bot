@@ -64,8 +64,12 @@ def stage_script(st):
     left = [t for t in topics if t not in st['used_topics']]
     if not left:
         st['used_topics'] = []; left = topics
-    topic = left[0]
+    topic = random.choice(left)
     recent = [e['title'] for e in st['episodes'].values() if e.get('title')]
+    news = None
+    if len(st['episodes']) % CFG.get('news_every', 3) == 2:  # every 3rd episode: something fresh from the news
+        news = gemini.news_topic(recent)
+    if news: topic = news
     log('writing script:', topic)
     ep, model = gemini.write_episode(topic, recent)
     ep = validate(ep)
@@ -73,7 +77,8 @@ def stage_script(st):
     d = os.path.join(STATE_DIR, 'episodes', eid); os.makedirs(os.path.join(d, 'voice'), exist_ok=True)
     json.dump(ep, open(os.path.join(d, 'script.json'), 'w'), ensure_ascii=False, indent=1)
     st['episodes'][eid] = {'title': ep['title'], 'topic': topic, 'stage': 'voice', 'created': now().isoformat(), 'model': model}
-    st['used_topics'].append(topic); st['current'] = eid
+    if not news: st['used_topics'].append(topic)
+    st['current'] = eid
     save(st)
     log('script ok:', ep['title'], sum(len(s['lines']) for s in ep['scenes']), 'lines')
 
