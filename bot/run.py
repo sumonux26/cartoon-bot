@@ -69,7 +69,12 @@ def stage_script(st):
     recent = [e['title'] for e in st['episodes'].values() if e.get('title')]
     news = travel = None
     n_ep = len(st['episodes'])
-    if n_ep % CFG.get('travel_every', 4) == 3:  # every 4th episode: "ভোলার ভ্রমণ ভ্লগ"
+    # topics Sumon asks for come first: next_topics.json (a plain list; used ones are skipped automatically)
+    nt = os.path.join(ROOT, 'next_topics.json')
+    wish = [t for t in (json.load(open(nt)) if os.path.exists(nt) else []) if isinstance(t, str) and t.strip() and t not in st['used_topics']]
+    if wish:
+        topic = wish[0]
+    elif n_ep % CFG.get('travel_every', 4) == 3:  # every 4th episode: "ভোলার ভ্রমণ ভ্লগ"
         places = [p for p in gemini.TRAVEL if p not in st.setdefault('used_places', [])]
         if not places: st['used_places'] = []; places = list(gemini.TRAVEL)
         travel = random.choice(places)
