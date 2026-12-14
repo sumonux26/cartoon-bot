@@ -160,6 +160,8 @@ def stage_render_upload(st, eid):
         attempt('youtube', lambda: upload.yt_upload(wide, ep['title'], desc_for(ep), tags, thumb.replace('.png', '.jpg'), CFG.get('privacy', 'public')))
     if upload.fb_enabled():
         attempt('facebook', lambda: upload.fb_video(wide, ep['title'], desc_for(ep, up.get('youtube'))))
+        if not up.get('facebook') and up.get('youtube'):  # FB video service refused -> at least post the YouTube link
+            attempt('facebook', lambda: upload.fb_link(ep['title'] + '\n\n' + ep.get('description', ''), f"https://youtu.be/{up['youtube']}"))
     meta['tries'] = meta.get('tries', 0) + 1
     # only block (and retry next run) if NOTHING got posted; one platform failing must not hold the other back
     if errors and not any(up.values()) and meta['tries'] < 4:

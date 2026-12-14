@@ -114,28 +114,25 @@ def public_url(path):
     return u.json()['browser_download_url']
 
 def fb_video(path, title, description):
+    """Facebook fetches the file from our public GitHub release (direct upload from the runner is far too slow)"""
     pid, tok = os.environ['FB_PAGE_ID'], os.environ['FB_PAGE_TOKEN']
     meta = {'access_token': tok, 'title': title[:250], 'description': description[:5000], 'published': 'true'}
-    try:
-        url = public_url(path)
+    url = public_url(path); last = ''
+    for k in range(3):
         for u_ in (url, requests.head(url, allow_redirects=False, timeout=30).headers.get('Location')):
             if not u_: continue
             r = requests.post(f'{GRAPHV}/{pid}/videos', data=dict(meta, file_url=u_), timeout=(30, 600))
             if r.status_code == 200 and r.json().get('id'): return r.json()['id']
-            print('FB file_url failed:', r.status_code, r.text[:300], flush=True)
-    except Exception as e:
-        print('FB file_url path failed:', str(e)[:300], flush=True)
-    try:
-        h = _fb_handle(path, tok)
-        r = requests.post(f'{GRAPHV}/{pid}/videos', data=dict(meta, fbuploader_video_file_chunk=h), timeout=600)
-        if r.status_code == 200: return r.json().get('id', 'ok')
-        print('FB publish via handle failed:', r.status_code, r.text[:300], flush=True)
-    except Exception as e:
-        print('FB resumable path failed, trying chunked:', str(e)[:300], flush=True)
-    sess, vid = _fb_chunked(path, tok, pid)
-    fin = requests.post(f'{GRAPHV}/{pid}/videos', data=dict(meta, upload_phase='finish', upload_session_id=sess), timeout=300)
-    if fin.status_code != 200: raise RuntimeError(f'FB video finish {fin.status_code}: ' + fin.text[:400])
-    return vid or fin.json().get('id', 'ok')
+            last = f'{r.status_code} {r.text[:300]}'; print('FB file_url failed:', last, flush=True)
+        time.sleep(60)
+    raise RuntimeError('FB video: ' + last)
+
+def fb_link(message, link):
+    """fallback when Facebook's video upload service refuses: a normal Page post with the YouTube link"""
+    pid, tok = os.environ['FB_PAGE_ID'], os.environ['FB_PAGE_TOKEN']
+    r = requests.post(f'{GRAPH}/{pid}/feed', data={'access_token': tok, 'message': message[:5000], 'link': link}, timeout=60)
+    if r.status_code != 200: raise RuntimeError(f'FB link post {r.status_code}: ' + r.text[:300])
+    return 'link:' + r.json().get('id', '')
 
 def fb_reel(path, description):
     pid, tok = os.environ['FB_PAGE_ID'], os.environ['FB_PAGE_TOKEN']
