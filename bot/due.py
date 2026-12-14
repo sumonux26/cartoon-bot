@@ -16,7 +16,11 @@ for m in (st.get('episodes') or {}).values():
         work = True
 cnt = st.get('shorts_today') or {}
 n_today = cnt.get('n', 0) if cnt.get('day') == bd.date().isoformat() else 0
-if window and st.get('short_queue') and n_today < cfg.get('max_shorts_per_day', 3):
+import datetime
+gap_ok = True
+if st.get('last_short_at'):
+    gap_ok = (datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(st['last_short_at'])).total_seconds() >= cfg.get('short_gap_hours', 3) * 3600
+if window and st.get('short_queue') and n_today < cfg.get('max_shorts_per_day', 3) and gap_ok:
     work = True
 if window and schedule.compilation_due(st, cfg):
     work = True

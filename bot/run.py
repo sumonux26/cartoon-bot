@@ -234,6 +234,8 @@ def stage_short(st):
     cnt = st.get('shorts_today') or {}
     if cnt.get('day') != today: cnt = {'day': today, 'n': 0}
     if not q or cnt['n'] >= CFG.get('max_shorts_per_day', 3): return False
+    if st.get('last_short_at') and (now() - datetime.datetime.fromisoformat(st['last_short_at'])).total_seconds() < CFG.get('short_gap_hours', 3) * 3600:
+        return False  # spread the Shorts over the day
     if not (upload.yt_enabled() or upload.fb_enabled()): return False
     item = q[0]; eid = item['eid']
     d = os.path.join(STATE_DIR, 'episodes', eid); vd = os.path.join(d, 'voice')
@@ -261,7 +263,7 @@ def stage_short(st):
     item['tries'] = item.get('tries', 0) + 1
     if errors and item['tries'] < 3:
         save(st); raise RuntimeError('; '.join(errors))
-    q.pop(0); st['last_short_day'] = today; cnt['n'] += 1; st['shorts_today'] = cnt
+    q.pop(0); st['last_short_day'] = today; cnt['n'] += 1; st['shorts_today'] = cnt; st['last_short_at'] = now().isoformat()
     st.setdefault('shorts_done', []).append({'eid': eid, 'clip': item['clip'], 'uploads': up, 'errors': errors, 'day': today})
     st['shorts_done'] = st['shorts_done'][-60:]
     if not any(x['eid'] == eid for x in q) and st['episodes'].get(eid, {}).get('stage') == 'done':
