@@ -1,5 +1,7 @@
 """Upload to YouTube (Data API v3, OAuth refresh token) and a Facebook Page (Graph API, Page token)."""
-import os, json, time, requests
+import os, json, time, socket, requests
+import urllib3.util.connection as _uc
+_uc.allowed_gai_family = lambda: socket.AF_INET  # force IPv4: big uploads to Facebook stall over the runner's IPv6 path
 
 # ------------------------------------------------------------------ YouTube
 def yt_token():

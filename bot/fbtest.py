@@ -13,6 +13,8 @@ subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'test
                 '-i', 'sine=frequency=440', '-t', '8', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', path], check=True)
 size = os.path.getsize(path); log('test clip bytes', size)
 
+for old in ['4764833760462807', '1771183353945817']:  # leftovers from the first test (unpublished)
+    show('cleanup ' + old, requests.delete(f'{G}/{old}', params={'access_token': tok}, timeout=30))
 show('page', requests.get(f'{G}/{pid}', params={'fields': 'id,name', 'access_token': tok}, timeout=30))
 show('perms(debug app)', requests.get(f'{G}/app', params={'access_token': tok}, timeout=30))
 
