@@ -47,6 +47,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: python bot/run.py ${{ inputs.force && '--force' || '' }}
       - name: Save progress
         if: always() && steps.due.outputs.work == 'yes'
