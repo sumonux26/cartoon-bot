@@ -1,7 +1,7 @@
 name: cartoon-bot
 on:
   schedule:
-    - cron: '23 */4 * * *'   # every 4 hours; the bot itself decides if work is due
+    - cron: '23 * * * *'   # hourly check (GitHub skips some scheduled runs); the bot itself decides if work is due
   workflow_dispatch:
     inputs:
       force:
