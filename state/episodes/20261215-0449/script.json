@@ -1,0 +1,379 @@
+{
+ "title": "ভোলার চাকরির ইন্টারভিউ! পৌঁছাতে পারবে কি সময়মতো?",
+ "short_title": "ভোলার ইন্টারভিউ প্রস্তুতি!",
+ "short_titles": [
+  "আধা ঘণ্টায় মতিঝিল ইন্টারভিউ?!",
+  "ইন্টারভিউতে নিজের পরিচয় কী দেবে?",
+  "ভোলার ডামি ইন্টারভিউ কমেডি!",
+  "সময়মতো ইন্টারভিউতে যাওয়ার ট্রিক!",
+  "নার্ভাসনেস কাটানোর সেরা উপায়",
+  "ভোলা কি চাকরিটা পাবে?"
+ ],
+ "thumb_text": "ইন্টারভিউয়ে বাজিমাত!",
+ "lesson": "সফল ক্যারিয়ারের মূল চাবিকাঠি হলো সময়ানুবর্তিতা ও সৎ আত্মবিশ্বাস।",
+ "description": "চাকরির ইন্টারভিউ নিয়ে ভোলার মহা আতঙ্ক! মিনি আর টমি মিলে ভোলাকে শেখায় কীভাবে সময় মেনে চলতে হয় এবং আত্মবিশ্বাসের সাথে ইন্টারভিউ দিতে হয়।\n\n#BanglaCartoon #InterviewTips #AnimationBangla #JobPreparation #DhakaLife",
+ "tags": [
+  "bangla cartoon",
+  "interview tips bangla",
+  "job interview preparation",
+  "dhaka cartoon",
+  "funny animation",
+  "educational cartoon bangla",
+  "confidence tips",
+  "punctuality in career"
+ ],
+ "title_en": "Bhola's Job Interview: Will He Make It on Time?",
+ "description_en": "Bhola panics right before his big job interview! Mini and Tommy step in to teach him the importance of punctuality and honest confidence. #BanglaCartoon #JobInterview #DhakaLife #CartoonBangla #Animation",
+ "comment_q": "প্রথম চাকরির ইন্টারভিউতে আপনার কেমন অভিজ্ঞতা হয়েছিল? কমেন্টে জানান!",
+ "short_scene": 0,
+ "scenes": [
+  {
+   "location": "tea_stall",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "মহা সর্বনাশ! আধা ঘণ্টার মধ্যে আমার মতিঝিলে চাকরির ইন্টারভিউ!",
+     "en": "Catastrophe! I have a job interview in Motijheel in thirty minutes!",
+     "emotion": "panic",
+     "action": "phone",
+     "id": "l001"
+    },
+    {
+     "who": "tommy",
+     "text": "কী বলিস ব্যাটা?! মিরপুর থেকে মতিঝিল আধা ঘণ্টায় উড়ে যাবি?!",
+     "en": "What did you say?! Are you going to fly from Mirpur to Motijheel in thirty minutes?!",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l002"
+    },
+    {
+     "who": "mini",
+     "text": "ভোলা, ইন্টারভিউ তো ১১টায়, তুই এখন ১০টা বাজায় ঘুম থেকে উঠলি কেন?",
+     "en": "Bhola, the interview was at 11, why did you wake up just now at 10?",
+     "emotion": "confused",
+     "action": "sip",
+     "id": "l003"
+    },
+    {
+     "who": "bhola",
+     "text": "রাতে ইউটিউবে ইন্টারভিউয়ের প্রশ্ন দেখতে দেখতে ভোর চারটা বাজায় ফেলছি!",
+     "en": "I stayed up watching interview questions on YouTube until 4 AM!",
+     "emotion": "sad",
+     "action": "scratch",
+     "id": "l004"
+    },
+    {
+     "who": "tommy",
+     "text": "এখন ইন্টারভিউ বোর্ডে গিয়ে ঘুমে ঢলে পড়বি! চাকরি তো দূর, ধমক খাবি!",
+     "en": "Now you'll doze off in front of the board! Forget the job, you'll get scolded!",
+     "emotion": "angry",
+     "action": "point",
+     "id": "l005"
+    },
+    {
+     "who": "mini",
+     "text": "অস্থির হোস না। এখনই এইচআরকে সুন্দর করে কল দিয়ে সময় পিছিয়ে রিশিডিউল কর।",
+     "en": "Don't panic. Call HR right now politely and ask to reschedule.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l006"
+    },
+    {
+     "who": "bhola",
+     "text": "কল দিলাম! তারা রাজি হইছে, কাল সকালে আসতে বলছে! ঘ্যাঙর ঘ্যাং!",
+     "en": "I called! They agreed and asked me to come tomorrow morning! Ghangor ghang!",
+     "emotion": "happy",
+     "action": "phone",
+     "id": "l007"
+    },
+    {
+     "who": "mini",
+     "text": "বাঁচলি! কিন্তু কালকের জন্য এখন থেকেই ফুল প্রস্তুতি নিতে হবে।",
+     "en": "You got lucky! But we must prepare thoroughly starting right now.",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l008"
+    }
+   ]
+  },
+  {
+   "location": "mess_room",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "tommy",
+     "text": "চল, এখন মেসের ভেতরেই ভোলার একটা ডামি ইন্টারভিউ নেই!",
+     "en": "Come on, let's conduct a mock interview for Bhola right here in the mess!",
+     "emotion": "happy",
+     "action": "explain",
+     "id": "l009"
+    },
+    {
+     "who": "bhola",
+     "text": "আমার তো হাত-পা কাঁপতেছে! কী জিজ্ঞেস করবা ভাই?",
+     "en": "My hands and legs are shaking! What are you going to ask me, brother?",
+     "emotion": "panic",
+     "action": "scratch",
+     "id": "l010"
+    },
+    {
+     "who": "mini",
+     "text": "শান্ত হ ভোলা। সোজা হয়ে বস, চোখের দিকে তাকিয়ে হাসিমুখে উত্তর দে।",
+     "en": "Calm down, Bhola. Sit straight, maintain eye contact, and answer with a smile.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l011"
+    },
+    {
+     "who": "tommy",
+     "text": "টেল মি অ্যাবাউট ইয়োরসেলফ! কুইক!",
+     "en": "Tell me about yourself! Quick!",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l012"
+    },
+    {
+     "who": "bhola",
+     "text": "আমি... আমি প্রতিদিন সকালবেলা দুইটা পরোটা খাই আর ফোন টিপি!",
+     "en": "I... I eat two parathas every morning and browse my phone!",
+     "emotion": "confused",
+     "action": "shrug",
+     "id": "l013"
+    },
+    {
+     "who": "tommy",
+     "text": "এই তোর পরিচয়?! পরোটা খাওয়ার জন্য কোম্পানি তোরে বেতন দেবে?!",
+     "en": "Is that your introduction?! Will the company pay you for eating parathas?!",
+     "emotion": "surprised",
+     "action": "angry",
+     "id": "l014"
+    },
+    {
+     "who": "mini",
+     "text": "টমি, রাগিস না! ভোলা, নিজের পড়ালেখা, স্কিল আর কাজের আগ্রহ নিয়ে বলতে হবে।",
+     "en": "Tommy, don't yell! Bhola, talk about your education, skills, and enthusiasm.",
+     "emotion": "calm",
+     "action": "stop",
+     "id": "l015"
+    },
+    {
+     "who": "bhola",
+     "text": "ওরে বাবা! মিথ্যে বানিয়ে বানিয়ে বড় বড় কথা বলতে হবে না তো?",
+     "en": "Oh boy! Do I have to make up fake stories and boast?",
+     "emotion": "sad",
+     "action": "scratch",
+     "id": "l016"
+    },
+    {
+     "who": "mini",
+     "text": "একদম না! বাড়িয়ে বলা পাপ। যা জানিস, সেটাই আত্মবিশ্বাসের সাথে বলবি।",
+     "en": "Absolutely not! Exaggerating is bad. Just say what you know with confidence.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l017"
+    },
+    {
+     "who": "tommy",
+     "text": "আর না পারলে চুপচাপ বলবি, 'স্যার বিষয়টা জানা নেই, শিখে নেব'!",
+     "en": "And if you don't know, simply say, 'Sir, I don't know, but I will learn'!",
+     "emotion": "calm",
+     "action": "relief",
+     "id": "l018"
+    }
+   ]
+  },
+  {
+   "location": "rooftop",
+   "present": [
+    "bhola",
+    "mini"
+   ],
+   "enter": [
+    "tommy"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "tommy",
+     "text": "নে ভোলা, গরম শিঙাড়া খা! খালি পেটে কনফিডেন্স আসে না!",
+     "en": "Here Bhola, have a hot shingara! You can't be confident on an empty stomach!",
+     "emotion": "happy",
+     "action": "explain",
+     "id": "l019"
+    },
+    {
+     "who": "bhola",
+     "text": "ইন্টারভিউতে কি নার্ভাস লাগলে গামছা দিয়ে মুখ মুছতে পারব?",
+     "en": "If I feel nervous during the interview, can I wipe my face with my towel?",
+     "emotion": "confused",
+     "action": "shrug",
+     "id": "l020"
+    },
+    {
+     "who": "mini",
+     "text": "না ভোলা! ফরমাল শার্ট-প্যান্ট পরবি, মার্জিত বডি ল্যাঙ্গুয়েজ বজায় রাখবি।",
+     "en": "No Bhola! Wear formal clothes and maintain polished body language.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l021"
+    },
+    {
+     "who": "bhola",
+     "text": "আর যদি কোনো প্রশ্নের উত্তর ভুল দিয়ে ফেলি?",
+     "en": "And what if I answer a question incorrectly?",
+     "emotion": "panic",
+     "action": "scratch",
+     "id": "l022"
+    },
+    {
+     "who": "mini",
+     "text": "ভুল হতেই পারে। নার্ভাস না হয়ে সরি বলে আবার গুছিয়ে বলবি।",
+     "en": "Mistakes can happen. Don't panic, say sorry and reorganize your thought.",
+     "emotion": "calm",
+     "action": "sip",
+     "id": "l023"
+    },
+    {
+     "who": "tommy",
+     "text": "সবচেয়ে বড় কথা, কাল সকাল নয়টায় ইন্টারভিউ হলে আটটায় মতিঝিল পৌঁছে যাবি!",
+     "en": "Most importantly, if the interview is at 9 AM, reach Motijheel by 8 AM!",
+     "emotion": "angry",
+     "action": "point",
+     "id": "l024"
+    },
+    {
+     "who": "bhola",
+     "text": "এক ঘণ্টা আগে পৌঁছায়ে কী করব?",
+     "en": "What will I do arriving an hour early?",
+     "emotion": "surprised",
+     "action": "shrug",
+     "id": "l025"
+    },
+    {
+     "who": "mini",
+     "text": "একটু রিল্যাক্স করবি, পানি খাবি, পরিবেশ দেখে মাথা ঠান্ডা রাখবি।",
+     "en": "You'll relax, drink water, observe the surroundings, and stay calm.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l026"
+    },
+    {
+     "who": "bhola",
+     "text": "বুঝেছি! টেনশন ঝেড়ে ফেলে নিজেকে বিশ্বাস করতে হবে! ঘ্যাঙর ঘ্যাং!",
+     "en": "Understood! Shake off tension and believe in myself! Ghangor ghang!",
+     "emotion": "happy",
+     "action": "explain",
+     "id": "l027"
+    }
+   ]
+  },
+  {
+   "location": "mess_room",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "মিনি আপা, টমি ভাই! দেখো, আমি সকাল সাড়ে সাতটাতেই একদম রেডি!",
+     "en": "Mini sister, Tommy brother! Look, I am fully ready at 7:30 AM!",
+     "emotion": "happy",
+     "action": "explain",
+     "id": "l028"
+    },
+    {
+     "who": "tommy",
+     "text": "আরেব্বাস! ভোলাকে তো একদম কর্পোরেট বস লাগতেছে রে!",
+     "en": "Woah! Bhola looks completely like a corporate boss!",
+     "emotion": "surprised",
+     "action": "relief",
+     "id": "l029"
+    },
+    {
+     "who": "mini",
+     "text": "ফাইল গুছিয়ে নিয়েছিস? সিভির প্রিন্ট কপি আর প্রয়োজনীয় সার্টিফিকেট?",
+     "en": "Did you organize your file? Printed resume and necessary certificates?",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l030"
+    },
+    {
+     "who": "bhola",
+     "text": "সব ফাইলে রেডি! আর কোম্পানি সম্পর্কেও রাতে স্টাডি করে নিছি।",
+     "en": "All ready in the file! And I also studied about the company last night.",
+     "emotion": "happy",
+     "action": "point",
+     "id": "l031"
+    },
+    {
+     "who": "tommy",
+     "text": "আজ মতিঝিল কাঁপবে! ইন্টারভিউ ফাটিয়ে দিয়ে সোজা মিষ্টি নিয়ে আসবি!",
+     "en": "Motijheel will rock today! Nail the interview and bring back sweets!",
+     "emotion": "happy",
+     "action": "point",
+     "id": "l032"
+    },
+    {
+     "who": "mini",
+     "text": "মনে রাখিস, সময়ানুবর্তিতা আর সততাই হলো সফলতার আসল চাবিকাঠি।",
+     "en": "Remember, punctuality and honesty are the real keys to success.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l033"
+    },
+    {
+     "who": "bhola",
+     "text": "কোনো ভয় নেই আর! আত্মবিশ্বাস নিয়ে যুদ্ধে নামলাম! ঘ্যাঙর ঘ্যাং!",
+     "en": "No fear anymore! Stepping into the arena with confidence! Ghangor ghang!",
+     "emotion": "happy",
+     "action": "explain",
+     "id": "l034"
+    },
+    {
+     "who": "tommy",
+     "text": "যাও ভোলা, জয় করে এসো!",
+     "en": "Go Bhola, bring home the victory!",
+     "emotion": "happy",
+     "action": "relief",
+     "id": "l035"
+    }
+   ]
+  }
+ ]
+}
