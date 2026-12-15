@@ -85,6 +85,20 @@ def yt_localize(video_id, title_en, desc_en):
     body = {'id': video_id, 'snippet': {k: sn[k] for k in ('title', 'description', 'categoryId', 'defaultLanguage', 'tags') if k in sn}, 'localizations': loc}
     return _yt('PUT', 'videos', tok, params={'part': 'snippet,localizations'}, json=body)
 
+def yt_unlocalize(video_id):
+    """remove the English title/description translation (viewers then always see the Bangla title)"""
+    tok = yt_token()
+    cur = _yt('GET', 'videos', tok, params={'part': 'snippet,localizations', 'id': video_id})['items'][0]
+    loc = cur.get('localizations', {})
+    if 'en' not in loc: return 'none'
+    loc.pop('en')
+    sn = cur['snippet']
+    body = {'id': video_id, 'snippet': {k: sn[k] for k in ('title', 'description', 'categoryId', 'defaultLanguage', 'tags') if k in sn}, 'localizations': loc}
+    _yt('PUT', 'videos', tok, params={'part': 'snippet,localizations'}, json=body)
+    left = _yt('GET', 'videos', tok, params={'part': 'localizations', 'id': video_id})['items'][0].get('localizations', {})
+    if 'en' in left: raise RuntimeError('English title still present')
+    return 'removed'
+
 # ------------------------------------------------------------------ Facebook Page
 GRAPH = 'https://graph.facebook.com/v21.0'
 GRAPHV = 'https://graph-video.facebook.com/v21.0'

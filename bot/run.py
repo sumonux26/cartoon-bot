@@ -164,7 +164,7 @@ def yt_extras(st, key, vid, ep=None, vd=None, series='main'):
         upload.yt_add_to_playlist(pls[series], vid)
     step('playlist', pl)
     if ep:
-        if ep.get('title_en'): step('english_title', lambda: upload.yt_localize(vid, ep['title_en'], ep.get('description_en', ep['title_en'])))
+        # English title translation removed on purpose: viewers always see the Bangla title (English subtitles stay)
         if vd and any(l.get('en') for sc in ep['scenes'] for l in sc['lines']):
             step('english_subs', lambda: upload.yt_caption(vid, engine.srt(ep, vd)))
         q = ep.get('comment_q')
@@ -344,6 +344,12 @@ def requests_get(url):
 def backfill_extras(st):
     """playlist/comment for episodes posted before these extras existed (cheap, no render)"""
     if not upload.yt_enabled(): return
+    for key, done in list(st.get('yt_extras', {}).items()):
+        if 'english_title' in done:
+            vid = (st['episodes'].get(key, {}).get('uploads') or {}).get('youtube')
+            if not vid: continue
+            try: log('english title:', upload.yt_unlocalize(vid), vid); done.remove('english_title'); save(st)
+            except Exception as e: log('english title removal failed (will retry):', vid, str(e)[:200])
     for eid, m in sorted(st['episodes'].items()):
         vid = (m.get('uploads') or {}).get('youtube')
         if vid and 'playlist' not in st.get('yt_extras', {}).get(eid, []):
