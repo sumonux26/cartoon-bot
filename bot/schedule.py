@@ -13,6 +13,7 @@ def episodes_today(st):
     today = bd_now().date()
     n = 0
     for m in (st.get('episodes') or {}).values():
+        if m.get('catchup'): continue
         try:
             if datetime.datetime.fromisoformat(m['created']).astimezone(BD).date() == today: n += 1
         except Exception:

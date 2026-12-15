@@ -88,7 +88,8 @@ def stage_script(st):
     eid = now().strftime('%Y%m%d-%H%M')
     d = os.path.join(STATE_DIR, 'episodes', eid); os.makedirs(os.path.join(d, 'voice'), exist_ok=True)
     json.dump(ep, open(os.path.join(d, 'script.json'), 'w'), ensure_ascii=False, indent=1)
-    st['episodes'][eid] = {'title': ep['title'], 'topic': topic, 'stage': 'voice', 'created': now().isoformat(), 'model': model, 'series': ep.get('series', 'main')}
+    st['episodes'][eid] = {'title': ep['title'], 'topic': topic, 'stage': 'voice', 'created': now().isoformat(), 'model': model, 'series': ep.get('series', 'main'),
+                         'catchup': '--force' in sys.argv}  # forced/catch-up episodes don't use up the evening slots
     if not news and not travel: st['used_topics'].append(topic)
     st['current'] = eid
     save(st)
