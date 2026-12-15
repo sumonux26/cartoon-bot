@@ -18,6 +18,7 @@ SCALE = {'bhola': 0.40, 'mini': 0.385, 'tommy': 0.395}
 STRIDE = {'bhola': 72.0, 'mini': 90.0, 'tommy': 105.0}
 WALKERS = ('bhola', 'tommy')
 GY = 1000  # feet line (world px) for all locations
+STAGING = os.environ.get('CB_STAGING', '1') == '1'
 LOCATIONS = ['tea_stall', 'mess_room', 'bazaar', 'atm_booth', 'rooftop',
              'cox_bazar', 'saint_martin', 'sajek', 'srimangal', 'sundarbans', 'old_dhaka', 'ratargul', 'paharpur']
 
@@ -114,9 +115,9 @@ def bg_surface(loc):
 
 # ------------------------------------------------------------------ gestures
 ACTIONS = {
-    'bhola': ['none', 'explain', 'point', 'phone', 'scratch', 'shrug'],
-    'mini': ['none', 'explain', 'stop', 'show_phone', 'sip', 'point'],
-    'tommy': ['none', 'explain', 'angry', 'shrug', 'point', 'relief'],
+    'bhola': ['none', 'explain', 'point', 'phone', 'scratch', 'shrug', 'wave', 'facepalm', 'call', 'cheer', 'jump'],
+    'mini': ['none', 'explain', 'stop', 'show_phone', 'sip', 'point', 'jump'],
+    'tommy': ['none', 'explain', 'angry', 'shrug', 'point', 'relief', 'cheer', 'facepalm', 'head_hold', 'what', 'cross', 'jump'],
 }
 EMOTIONS = ['calm', 'happy', 'laugh', 'surprised', 'panic', 'angry', 'sad', 'confused']
 
@@ -132,8 +133,15 @@ def gesture_bhola(act, g, t, emo):
     au = al = ah = 0.0
     if act == 'explain': au, al, ah = 14 * (0.7 + 0.3 * s5), -22, 8 * math.sin(t * 6)
     elif act == 'point': au, al, ah = 26, -40, -10
-    elif act == 'scratch': au, al, ah = 6, -28, 0
+    elif act == 'scratch': au, al, ah = 140, 95 + 6 * math.sin(t * 14), 0     # hand on head, scratching
+    elif act == 'facepalm': au, al, ah = 140, 95, 0
     elif act == 'shrug': au, al, ah = 18, -10, 15
+    elif act in ('wave', 'jump'): au, al, ah = 150, 10 + 18 * math.sin(t * 9), 12 * math.sin(t * 9)
+    elif act == 'cheer': au, al, ah = 150, 10, 0
+    if act == 'call':  # phone to the ear
+        L['armR_up'] = R(-140 * g); L['armR_lo'] = R(-95 * g)
+    if act == 'cheer':
+        L['armR_up'] = R(-150 * g); L['armR_lo'] = R(-10 * g)
     L['armL_up'] = R(au * g); L['armL_lo'] = R(al * g); L['armL_hand'] = R(ah * g)
     return L
 
@@ -141,8 +149,11 @@ def gesture_tommy(act, g, t, emo):
     L = {}
     shake = math.sin(t * 16) * 6
     a = {'none': (0, 0, 0, 0, 0, 0), 'explain': (16, 22, 0, 0, 0, 0), 'angry': (24, 32, -24, -32, -15, 15),
-         'shrug': (20, 40, -20, -40, -20, 20), 'point': (0, 0, -30, -55, 0, 10), 'relief': (-4, 0, 6, 0, 0, 0)}[act if act in ACTIONS['tommy'] else 'none']
-    sh = shake if act == 'angry' else (2 * math.sin(t * 5) if act == 'explain' else 0)
+         'shrug': (20, 40, -20, -40, -20, 20), 'point': (0, 0, -30, -55, 0, 10), 'relief': (-4, 0, 6, 0, 0, 0),
+         'cheer': (150, 10, -150, -10, 0, 0), 'jump': (150, 10, -150, -10, 0, 0), 'facepalm': (0, 0, -140, -95, 0, 0),
+         'head_hold': (140, 95, -140, -95, 0, 0), 'what': (40, 120, -40, -120, 10, -10), 'cross': (-120, -20, 120, 20, 0, 0)
+         }.get(act, (0, 0, 0, 0, 0, 0))
+    sh = shake if act == 'angry' else (2 * math.sin(t * 5) if act == 'explain' else (5 * math.sin(t * 11) if act == 'cheer' else 0))
     L['armL_up'] = R(a[0] * g); L['armL_lo'] = R(a[1] * g + sh * g)
     L['armR_up'] = R(a[2] * g); L['armR_lo'] = R(a[3] * g - sh * g)
     L['armL_hand'] = R(a[4] * g); L['armR_hand'] = R(a[5] * g)
@@ -193,8 +204,20 @@ class Timeline:
                 if c not in present and c not in enter_walk: present.append(c)
             cast = present + enter_walk
             order = sorted(cast, key=lambda c: (sc.get('order', cast).index(c) if c in sc.get('order', cast) else 9))
-            slots = {1: [960], 2: [700, 1230], 3: [500, 960, 1420]}[min(3, len(order))]
+            # staging: a different arrangement per scene (seeded by the scene's first line, so Shorts match the episode)
+            rs = random.Random((sc['lines'][0].get('id', '') if sc.get('lines') else '') + sc.get('location', '') + str(len(order)))
+            n_ = min(3, len(order))
+            LAYOUTS = {1: [([960], [0]), ([760], [0]), ([1160], [0])],
+                       2: [([700, 1230], [0, 0]), ([800, 1120], [0, 0]), ([620, 1330], [0, 1]), ([600, 1300], [1, 0])],
+                       3: [([500, 960, 1420], [0, 0, 0]), ([640, 960, 1290], [0, 0, 0]), ([560, 840, 1380], [0, 0, 1]),
+                           ([540, 1080, 1360], [1, 0, 0]), ([420, 960, 1500], [0, 1, 0]), ([600, 900, 1350], [0, 0, 0])]}
+            # consecutive scenes never share an arrangement; real scene index keeps Shorts identical to the episode
+            rsi = only_scene if only_scene is not None else si
+            base = sum(ord(ch) for ch in ep.get('title', '')) 
+            slots, far = LAYOUTS[n_][(base + rsi) % len(LAYOUTS[n_])] if STAGING else LAYOUTS[n_][0]
             pos = {c: slots[i] for i, c in enumerate(order[:3])}
+            # far = standing a bit further back: smaller and higher on screen
+            depth = {c: ((0.86, GY - 55) if far[i] else (1.0, GY)) for i, c in enumerate(order[:3])}
             start = t
             walk_d = 2.4 if enter_walk else 0.0
             t += 0.7 + walk_d
@@ -222,8 +245,29 @@ class Timeline:
             walks = {}
             for c in enter_walk:
                 x1 = pos[c]; x0 = -260 if x1 <= 960 else 2180
-                walks[c] = (start + 0.3, start + 0.3 + walk_d, x0, x1)
-            self.items.append(dict(scene=sc, start=start, end=t, pos=pos, face=face, lines=lines, walks=walks,
+                walks[c] = [(start + 0.3, start + 0.3 + walk_d, x0, x1)]
+            if STAGING:
+                # mid-scene moves: an angry / panicking walker steps toward the others; a relieved one steps back
+                cur = dict(pos)
+                for l in lines:
+                    c = l['who']
+                    if c not in WALKERS or c not in cur: continue
+                    emo = l.get('emotion'); others = [o for o in order if o != c]
+                    if not others: continue
+                    tgt = min(others, key=lambda o: abs(cur[o] - cur[c]))
+                    d = 1 if cur[tgt] > cur[c] else -1
+                    gap = abs(cur[tgt] - cur[c])
+                    if emo in ('angry', 'panic') and gap > 330 and rs.random() < 0.8:
+                        step = min(170, gap - 300)
+                    elif emo in ('happy', 'laugh') and l.get('action') in ('jump', 'cheer') and rs.random() < 0.5:
+                        step = -90
+                    else:
+                        continue
+                    x0 = cur[c]; x1 = x0 + d * step
+                    t0 = l['start'] + 0.05; seg = (t0, t0 + 0.75, x0, x1)
+                    if c in walks and walks[c][-1][1] > t0 - 0.2: continue
+                    walks.setdefault(c, []).append(seg); cur[c] = x1
+            self.items.append(dict(scene=sc, start=start, end=t, pos=pos, face=face, lines=lines, walks=walks, depth=depth,
                                    loc=sc.get('location', 'tea_stall') if sc.get('location') in LOCATIONS else 'tea_stall', order=order))
         self.outro = (t, t + 4.5) if outro else None
         self.total = t + (4.5 if outro else 0.0)
@@ -238,9 +282,13 @@ class Timeline:
 
 # ------------------------------------------------------------------ per-character pose at time t
 def walk_state(c, it, t):
-    if c not in it['walks']: return it['pos'][c], 0.0, 0.0, 0.0
-    t0, t1, x0, x1 = it['walks'][c]
-    # analytic smooth position; phase from distance
+    segs = it['walks'].get(c)
+    if not segs: return it['pos'][c], 0.0, 0.0, 0.0
+    if isinstance(segs, tuple): segs = [segs]
+    seg = segs[0]
+    for sg in segs:
+        if t >= sg[0]: seg = sg
+    t0, t1, x0, x1 = seg
     def X(tt): return x0 + (x1 - x0) * ss((tt - t0) / (t1 - t0))
     x = X(t)
     dist = abs(X(t) - x0)
@@ -292,6 +340,9 @@ def pose(actor, it, tl, t):
     act = cur.get('action', 'none') if cur else 'none'
     if act not in ACTIONS[c]: act = 'none'
     g = env(t, cur['start'], cur['start'] + cur['dur'], 0.35, 0.45) if cur else 0.0
+    if STAGING and cur and g > 0:  # anticipation + overshoot so gestures land with a little bounce
+        u = min(1.0, max(0.0, (t - cur['start']) / 0.45))
+        g = g * (1 + 0.16 * math.sin(math.pi * u) * (1 - u) * 2) if u < 1 else g
     # idle defaults
     if c == 'mini' and not cur:
         # occasional tea sips when idle
@@ -300,10 +351,27 @@ def pose(actor, it, tl, t):
     yj, sq = 0.0, 1.0
     if cur and emo in ('surprised', 'panic') and c != 'mini':
         a, b = hop(t, cur['start'] + 0.05, 55 / actor.scale * 0.6, 0.38); yj, sq = a, b
+    if cur and act == 'jump':  # two happy hops
+        for k in range(2):
+            a, b = hop(t, cur['start'] + 0.1 + k * 0.62, 95 / actor.scale * 0.6, 0.45)
+            if a or b != 1.0: yj, sq = a, b
     if cur and emo == 'laugh':
         sq = 1 - 0.03 * abs(math.sin(t * 9)) * g
+    seed = sum(map(ord, c))
+    breath = 1 + (0.008 * math.sin(t * 2.2 + seed) if STAGING else 0)  # breathing
+    sq *= breath
     bob = (9 * w * math.cos(4 * math.pi * ph)) / actor.scale * 0.6 + 4 * math.sin(t * 2.1 + hash(c) % 5)
     lean = 3 * w + (-4 * g if act == 'relief' else 0) + (3 * g if emo == 'angry' else 0)
+    if STAGING:
+        lean += 1.6 * math.sin(t * 0.55 + seed)                      # slow weight shift
+        if emo == 'laugh': lean += 7 * g * (0.6 + 0.4 * abs(math.sin(t * 7)))   # bend forward laughing
+        if emo == 'sad': lean -= 3 * g
+        if emo == 'panic' and g > 0.2: lean += 2.2 * math.sin(t * 31) * g     # shiver
+        # lean toward whoever is talking when listening
+        if not cur:
+            for l in it['lines']:
+                if l['start'] <= t < l['start'] + l['dur'] and l['who'] != c:
+                    px = it['pos'].get(l['who'], x); lean += 2.0 * (1 if px > x else -1) * it['face'][c]
     gx, gy = P.ground
     root = T(0, bob + yj) @ S(1 / math.sqrt(sq), sq, (gx, gy)) @ R(lean, (gx, gy - 500))
     loc = legs(P, c, ph, w, root) if (c in WALKERS and hasattr(P, 'legs')) else {}
@@ -344,11 +412,12 @@ def pose(actor, it, tl, t):
         mouth = tuple(0.6 * p + 0.4 * q for p, q in zip(a, b2))
     # facing: walkers face walk direction while walking
     f = it['face'][c]
-    if c in it['walks']:
-        t0, t1, x0, x1 = it['walks'][c]
-        if t < t1 + 0.1: f = 1 if x1 > x0 else -1
+    for (t0, t1, x0, x1) in (it['walks'].get(c) or []):
+        if t < t1 + 0.1 and abs(x1 - x0) > 400:  # long walk-in: face the way you walk (short steps keep facing)
+            f = 1 if x1 > x0 else -1
+    ds, dgy = (it.get('depth') or {}).get(c, (1.0, GY))
     return dict(loc=loc, root=root, x=x, face=f, blink=bl, mouth=mouth, phone=(c == 'mini' and act == 'show_phone' and g > 0.25),
-                emo=emo if cur else None, g=g, speaking=speaking, line=cur)
+                emo=emo if cur else None, g=g, speaking=speaking, line=cur, s=actor.scale * ds, gy=dgy)
 
 def draw_phone(cx):
     cx.save(); cx.rotate(math.radians(-8))
@@ -366,7 +435,7 @@ def render_actor(actor, st):
     img = P.render(M)
     surf = to_surface(img); cx = cairo.Context(surf); rs = P.rs
     def setm(m):
-        mm = np.diag([rs, rs, 1]) @ m
+        mm = np.array([[rs, 0, P.ox], [0, rs, P.oy], [0, 0, 1]]) @ m
         cx.set_matrix(cairo.Matrix(mm[0, 0], mm[1, 0], mm[0, 1], mm[1, 1], mm[0, 2], mm[1, 2]))
     setm(M[P.bi['head']])
     chars2.draw_eyes(cx, P, st['blink']); chars2.draw_mouth(cx, P, st['mouth'])
@@ -383,8 +452,9 @@ def head_world(actor, st):
     """approx face center in world coords"""
     P = actor.P; gx, gy = P.ground
     hx, hy = P.bones[P.bi['head']].pivot
-    fx = (hx + 40 - gx) * actor.scale * st['face'] + st['x']
-    fy = GY + (hy - 110 - gy) * actor.scale
+    sc_ = st.get('s', actor.scale); g_ = st.get('gy', GY)
+    fx = (hx + 40 - gx) * sc_ * st['face'] + st['x']
+    fy = g_ + (hy - 110 - gy) * sc_
     return fx, fy
 
 # ------------------------------------------------------------------ camera
@@ -401,10 +471,11 @@ def plan_camera(tl, actors):
         for c in it['order']:
             a = actors[c]; P = a.P; gx, gy = P.ground
             hx, hy = P.bones[P.bi['head']].pivot
-            fp[c] = ((hx + 40 - gx) * a.scale * it['face'][c] + it['pos'][c], GY + (hy - 110 - gy) * a.scale)
+            ds, dgy = (it.get('depth') or {}).get(c, (1.0, GY)); sc_ = a.scale * ds
+            fp[c] = ((hx + 40 - gx) * sc_ * it['face'][c] + it['pos'][c], dgy + (hy - 110 - gy) * sc_)
         t0 = it['start']
         first_line = it['lines'][0]['start'] if it['lines'] else it['end']
-        shots.append((t0, first_line - 0.1, (960, 540, 1.0), (960, 545, 1.05), 'push'))
+        shots.append((t0, first_line - 0.1, (960, 540, 1.0), (960, 545, 1.05) if not STAGING else (990, 560, 1.12), 'push'))
         prev_speaker = None; n = 0
         for li, l in enumerate(it['lines']):
             a = l['start'] - 0.1
@@ -415,19 +486,50 @@ def plan_camera(tl, actors):
                 s = shots[-1]; shots[-1] = (s[0], b, s[2], s[3], s[4]); continue
             n += 1
             kind = 'push'
+            if not STAGING:
+                if emo in ('surprised', 'panic', 'angry'):
+                    z = 2.15; tgt = (fx, fy + 60); kind = 'punch'
+                elif n % 3 == 0 and prev_speaker and prev_speaker in fp:
+                    px, py = fp[prev_speaker]; z = max(1.15, min(1.5, 1920 / (abs(px - fx) + 900)))
+                    tgt = ((px + fx) / 2, (py + fy) / 2 + 200)
+                else:
+                    z = 1.6; tgt = (fx, fy + 170)
+                s0 = clamp_cam(tgt[0], tgt[1], z); s1 = clamp_cam(tgt[0], tgt[1] - 6, z * 1.05)
+                shots.append((a, b, s0, s1, kind)); prev_speaker = c
+                continue
+            rsc = random.Random(l.get('id', '') + str(n))
+            act = l.get('action', 'none')
             if emo in ('surprised', 'panic', 'angry'):
-                z = 2.15; tgt = (fx, fy + 60); kind = 'punch'
-            elif n % 3 == 0 and prev_speaker and prev_speaker in fp:
-                px, py = fp[prev_speaker]; z = max(1.15, min(1.5, 1920 / (abs(px - fx) + 900)))
-                tgt = ((px + fx) / 2, (py + fy) / 2 + 200)
+                z = 2.35 if emo != 'angry' else 2.1; tgt = (fx, fy + 55); kind = 'punch'          # snap close-up
+            elif act in ('jump', 'cheer', 'wave', 'what') or emo == 'laugh':
+                z = 1.12; tgt = (fx, 640); kind = 'push'                                          # wide: show the whole body
+            elif prev_speaker and prev_speaker in fp and rsc.random() < 0.4:
+                px, py = fp[prev_speaker]; z = max(1.15, min(1.55, 1920 / (abs(px - fx) + 900)))  # two-shot
+                tgt = ((px + fx) / 2, (py + fy) / 2 + 200); kind = 'pan'
             else:
-                z = 1.6; tgt = (fx, fy + 170)
-            s0 = clamp_cam(tgt[0], tgt[1], z); s1 = clamp_cam(tgt[0], tgt[1] - 6, z * 1.05)
-            shots.append((a, b, s0, s1, kind)); prev_speaker = c
+                z = rsc.choice([1.45, 1.7, 1.9]); tgt = (fx, fy + (170 if z < 1.8 else 110))     # medium / close
+                kind = rsc.choice(['push', 'push', 'drift'])
+            s0 = clamp_cam(tgt[0], tgt[1], z)
+            s1 = clamp_cam(tgt[0] + (40 if kind == 'drift' else 0), tgt[1] - 6, z * (1.07 if kind != 'drift' else 1.0))
+            dur = b - a
+            # reaction insert: during a long line, cut to a listener's face for a moment
+            others = [o for o in it['order'] if o != c and o in fp]
+            if dur > 5.0 and others and emo not in ('surprised', 'panic') and rsc.random() < 0.7:
+                o = rsc.choice(others); ox, oy = fp[o]
+                m1 = a + dur * 0.55; m2 = min(b - 0.6, m1 + 1.3)
+                r0 = clamp_cam(ox, oy + 100, 2.0); r1 = clamp_cam(ox, oy + 96, 2.08)
+                shots.append((a, m1, s0, s1, kind)); shots.append((m1, m2, r0, r1, 'push'))
+                shots.append((m2, b, s1, clamp_cam(s1[0], s1[1] - 4, s1[2] * 1.03), 'push'))
+            else:
+                shots.append((a, b, s0, s1, kind))
+            prev_speaker = c
     return shots
 
 def cam_at(shots, t):
-    for a, b, s0, s1, kind in shots:
+    for i_, (a, b, s0, s1, kind) in enumerate(shots):
+        if a <= t < b and kind == 'pan' and i_ > 0 and t < a + 0.55:
+            p = shots[i_ - 1][3]; u = ss((t - a) / 0.55)
+            return tuple(pp + (qq - pp) * u for pp, qq in zip(p, s0))
         if a <= t < b:
             u = 0.5 - 0.5 * math.cos(math.pi * min(1, (t - a) / max(0.01, b - a)))
             cxw, cyw, z = (p + (q - p) * u for p, q in zip(s0, s1))
@@ -494,15 +596,15 @@ class Renderer:
         # shadows
         for c in it['order']:
             st = sts[c]; a = self.actors[c]
-            cx.save(); cx.translate(st['x'], GY + 4); cx.scale(1, 0.17); cx.arc(0, 0, 120 * a.scale / 0.4, 0, 2 * math.pi)
+            cx.save(); cx.translate(st['x'], st['gy'] + 4); cx.scale(1, 0.17); cx.arc(0, 0, 120 * st['s'] / 0.4, 0, 2 * math.pi)
             cx.set_source_rgba(0.15, 0.12, 0.2, 0.18); cx.fill(); cx.restore()
-        # depth order: farther (higher feet) first; all same line -> sort by distance to center (speaker on top)
-        order = sorted(it['order'], key=lambda c: abs(sts[c]['x'] - 960))[::-1]
+        # depth order: farther (higher feet) first; same line -> sort by distance to center (speaker on top)
+        order = sorted(it['order'], key=lambda c: (sts[c]['gy'], -abs(sts[c]['x'] - 960)))
         for c in order:
             st = sts[c]; a = self.actors[c]; P = a.P
             surf, M = render_actor(a, st)
-            gx, gy = P.ground; s = a.scale
-            cx.save(); cx.translate(st['x'], GY); cx.scale(st['face'] * s / P.rs, s / P.rs); cx.translate(-gx * P.rs, -gy * P.rs)
+            gx, gy = P.ground; s = st['s']
+            cx.save(); cx.translate(st['x'], st['gy']); cx.scale(st['face'] * s / P.rs, s / P.rs); cx.translate(-(gx * P.rs + P.ox), -(gy * P.rs + P.oy))
             cx.set_source_surface(surf, 0, 0); cx.get_source().set_filter(cairo.FILTER_GOOD); cx.paint()
             cx.restore()
             self.draw_fx(cx, a, st, M, t)
@@ -512,10 +614,10 @@ class Renderer:
     def draw_fx(self, cx, a, st, M, t):
         emo, g = st.get('emo'), st.get('g', 0)
         if not emo or g < 0.03 or emo == 'calm': return
-        P = a.P; gx, gy = P.ground; s = a.scale; f = st['face']
+        P = a.P; gx, gy = P.ground; s = st['s']; f = st['face']
         def W(px, py):
             q = M[P.bi['head']] @ np.array([px, py, 1.0])
-            return st['x'] + f * (q[0] - gx) * s, GY + (q[1] - gy) * s
+            return st['x'] + f * (q[0] - gx) * s, st['gy'] + (q[1] - gy) * s
         top = W(*FX_TOP[a.name]); side = W(*FX_SIDE[a.name]); back = W(*FX_BACK[a.name])
         k = s / 0.4 * 1.3  # size relative to default scale
         u = min(1.0, (t - st['line']['start'] + 0.35) / 0.6) if st.get('line') else g
@@ -611,7 +713,7 @@ class Renderer:
             surf, _ = render_actor(a, st)
             s = 0.33; gx, gy = P.ground
             yo = 1180 + (1 - ss((t - 0.1 - i * 0.1) / 0.4)) * 300
-            cx.save(); cx.translate(700 + i * 260, yo); cx.scale(s / P.rs, s / P.rs); cx.translate(-gx * P.rs, -gy * P.rs)
+            cx.save(); cx.translate(700 + i * 260, yo); cx.scale(s / P.rs, s / P.rs); cx.translate(-(gx * P.rs + P.ox), -(gy * P.rs + P.oy))
             cx.set_source_surface(surf, 0, 0); cx.paint(); cx.restore()
         fo = max(0.0, (t - (self.tl.intro[1] - 0.3)) / 0.3)
         if fo > 0: cx.set_source_rgba(0, 0, 0, fo); cx.paint()
@@ -639,7 +741,7 @@ class Renderer:
             st = dict(loc={'head': R(4 * math.sin(t * 4 + i))}, root=np.eye(3), x=0, face=1, blink=0.0, mouth='X', phone=False)
             surf, _ = render_actor(a, st)
             s = 0.24; gx, gy = P.ground
-            cx.save(); cx.translate(self.W / 2 - 240 + i * 240, self.H - 40); cx.scale(s / P.rs, s / P.rs); cx.translate(-gx * P.rs, -gy * P.rs)
+            cx.save(); cx.translate(self.W / 2 - 240 + i * 240, self.H - 40); cx.scale(s / P.rs, s / P.rs); cx.translate(-(gx * P.rs + P.ox), -(gy * P.rs + P.oy))
             cx.set_source_surface(surf, 0, 0); cx.paint_with_alpha(u); cx.restore()
         fo = max(0.0, (t - (self.tl.total - 0.4)) / 0.4)
         if fo > 0: cx.set_source_rgba(0, 0, 0, fo); cx.paint()
@@ -653,16 +755,17 @@ def mix_audio(r, out_wav, music=False):
         for l in it['lines']:
             x = read_wav(l['wav']); i = int(l['start'] * SR); n = min(len(x), N - i)
             mix[i:i + n] += x[:n]; voice_env[i:i + n] = 1
-    # footsteps for walk-ins
-    rng = np.random.default_rng(3)
+    # footsteps: soft low thuds (no hiss), well below the voices
     for it in r.tl.items:
-        for c, (t0, t1, x0, x1) in it['walks'].items():
-            dist = abs(x1 - x0); steps = int(dist / SCALE[c] / (2 * STRIDE[c]))
-            for k in range(steps):
-                tt = t0 + (t1 - t0) * (k + 0.5) / steps; i = int(tt * SR); n = int(0.07 * SR)
-                e = np.exp(-np.arange(n) / SR * 55) * (1 - np.exp(-np.arange(n) / SR * 700))
-                nz = np.convolve(rng.normal(0, 1, n), np.ones(12) / 12, 'same') * e * 0.25
-                mix[i:i + n] += nz[:max(0, min(n, N - i))]
+        for c, segs in it['walks'].items():
+            for (t0, t1, x0, x1) in segs:
+                dist = abs(x1 - x0); steps = int(dist / SCALE[c] / (2 * STRIDE[c]))
+                for k in range(steps):
+                    tt = t0 + (t1 - t0) * (k + 0.5) / steps; i = int(tt * SR); n = int(0.09 * SR)
+                    if i >= N: continue
+                    tt_ = np.arange(n) / SR
+                    thud = np.sin(2 * np.pi * (95 + 40 * np.exp(-tt_ * 40)) * tt_) * np.exp(-tt_ * 38) * (1 - np.exp(-tt_ * 900))
+                    m_ = max(0, min(n, N - i)); mix[i:i + m_] += (thud * 0.05)[:m_]
     if music:
         m = make_music(N / SR, SR)[:N]
         k = int(0.25 * SR)

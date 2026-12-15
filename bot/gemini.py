@@ -70,9 +70,11 @@ RULES = """
 - order = বাম থেকে ডানে দাঁড়ানোর ক্রম।
 - emotion অবশ্যই এর একটি: calm, happy, laugh, surprised, panic, angry, sad, confused
 - action চরিত্র অনুযায়ী অবশ্যই এর একটি:
-  bhola: none, explain, point, phone, scratch, shrug
-  mini: none, explain, stop, show_phone, sip, point
-  tommy: none, explain, angry, shrug, point, relief
+  bhola: none, explain, point, phone, scratch, shrug, wave, facepalm, call, cheer, jump
+  mini: none, explain, stop, show_phone, sip, point, jump
+  tommy: none, explain, angry, shrug, point, relief, cheer, facepalm, head_hold, what, cross, jump
+  (wave = হাত নাড়া, facepalm = কপালে হাত, call = ফোন কানে, cheer = দুই হাত তুলে খুশি, jump = লাফ, head_hold = মাথায় দুই হাত, what = "কী?!" ভঙ্গি, cross = হাত ভাঁজ)
+- একই action বারবার না দিয়ে সংলাপের সাথে মিলিয়ে বৈচিত্র্য রাখো; সব লাইনে action লাগবে না, মাঝে মাঝে none দাও।
 - হুক: প্রথম দৃশ্যের প্রথম ১-২টি সংলাপেই চমক/মজার প্রশ্ন/ঝামেলা দিয়ে শুরু করবে, যাতে দর্শক প্রথম ৩ সেকেন্ডে আটকে যায় (ভূমিকা বা সালাম দিয়ে শুরু নয়)।
 - শিরোনাম: কৌতূহল জাগানো, চমক বা প্রশ্নসহ (যেমন "ভোলা কি এবার ধরা খাবে?!"), কিন্তু মিথ্যা বা বিভ্রান্তিকর না।
 - en = প্রতিটি সংলাপের স্বাভাবিক ইংরেজি অনুবাদ (সাবটাইটেলের জন্য)।

@@ -121,7 +121,10 @@ class Puppet:
         self.parts = []
         self.bi = {b.name: i for i, b in enumerate(bones)}
         init()
-        self.fw, self.fh = int(self.W * rs), int(self.H * rs)
+        # padding around the drawing so raised/stretched arms and legs never leave the canvas (were being cut off)
+        self.px, self.pt, self.pb = int(self.W * 0.28), int(self.H * 0.30), int(self.H * 0.06)
+        self.ox, self.oy = self.px * rs, self.pt * rs  # canvas offset of puppet origin (canvas px)
+        self.fw, self.fh = int((self.W + 2 * self.px) * rs), int((self.H + self.pt + self.pb) * rs)
         self.fbo = CTX.simple_framebuffer((self.fw, self.fh), components=4)
     def add(self, part): self.parts.append(part); self.parts.sort(key=lambda p: p.z)
     def matrices(self, local, root):
@@ -138,7 +141,7 @@ class Puppet:
         arr = np.zeros((32, 3, 3), 'f4')
         for i, m in enumerate(M): arr[i] = m
         PROG['B'].write(np.ascontiguousarray(arr.transpose(0, 2, 1)).tobytes())
-        view = np.diag([self.rs, self.rs, 1]).astype('f4')
+        view = np.array([[self.rs, 0, self.ox], [0, self.rs, self.oy], [0, 0, 1]], 'f4')
         PROG['view'].write(np.ascontiguousarray(view.T).tobytes())
         PROG['canvas'].value = (self.fw, self.fh)
         for p in self.parts:
