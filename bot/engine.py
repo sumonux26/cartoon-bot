@@ -212,7 +212,7 @@ class Timeline:
                        3: [([500, 960, 1420], [0, 0, 0]), ([640, 960, 1290], [0, 0, 0]), ([560, 840, 1380], [0, 0, 1]),
                            ([540, 1080, 1360], [1, 0, 0]), ([420, 960, 1500], [0, 1, 0]), ([600, 900, 1350], [0, 0, 0])]}
             # consecutive scenes never share an arrangement; real scene index keeps Shorts identical to the episode
-            rsi = only_scene if only_scene is not None else si
+            rsi = (only_scene[0] if isinstance(only_scene, (list, tuple)) else only_scene) if only_scene is not None else si
             base = sum(ord(ch) for ch in ep.get('title', '')) 
             slots, far = LAYOUTS[n_][(base + rsi) % len(LAYOUTS[n_])] if STAGING else LAYOUTS[n_][0]
             pos = {c: slots[i] for i, c in enumerate(order[:3])}
