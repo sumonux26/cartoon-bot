@@ -11,14 +11,16 @@ class QuotaExhausted(Exception):
     pass
 
 _dead = set()  # models that hit quota / don't exist in this run
+_dead_search = set()  # same, for Google-Search-grounded calls (separate quota: must not block normal script writing)
 
 def _key():
     k = os.environ.get('GEMINI_API_KEY')
     if not k: raise RuntimeError('GEMINI_API_KEY missing')
     return k
 
-def _post(model, body, timeout=180):
-    """returns json or raises; marks model dead on 429/404"""
+def _post(model, body, timeout=180, dead=None, patient=True):
+    """returns json or raises; marks model dead (in `dead`) on 429/404"""
+    dead = _dead if dead is None else dead
     for attempt in range(4):
         try:
             r = requests.post(API.format(m=model), params={'key': _key()}, json=body, timeout=timeout)
@@ -29,23 +31,24 @@ def _post(model, body, timeout=180):
         txt = r.text[:400]
         if r.status_code == 429:
             # per-minute limit -> wait a bit; per-day limit -> model dead
-            if 'PerDay' in txt or 'per day' in txt.lower() or 'daily' in txt.lower() or attempt >= 2:
-                _dead.add(model); raise QuotaExhausted(f'{model}: {txt}')
+            if not patient or 'PerDay' in txt or 'per day' in txt.lower() or 'daily' in txt.lower() or attempt >= 2:
+                dead.add(model); raise QuotaExhausted(f'{model}: {txt}')
             time.sleep(35); continue
         if r.status_code in (404, 403) or (r.status_code == 400 and ('not found' in txt.lower() or 'not supported' in txt.lower())):
-            _dead.add(model); raise LookupError(f'{model}: {r.status_code} {txt}')
+            dead.add(model); raise LookupError(f'{model}: {r.status_code} {txt}')
         if r.status_code >= 500:
             time.sleep(10 * (attempt + 1)); continue
         raise RuntimeError(f'{model}: {r.status_code} {txt}')
     raise RuntimeError(f'{model}: repeated failures')
 
-def _try_models(models, body_fn):
+def _try_models(models, body_fn, dead=None, patient=True):
+    dead = _dead if dead is None else dead
     last = None
     for m in models:
         m = m.strip()
-        if not m or m in _dead: continue
+        if not m or m in dead: continue
         try:
-            return m, _post(m, body_fn(m))
+            return m, _post(m, body_fn(m), dead=dead, patient=patient)
         except (QuotaExhausted, LookupError) as e:
             last = e; continue
     raise QuotaExhausted(f'all models exhausted: {last}')
@@ -146,7 +149,7 @@ def news_topic(recent_titles):
     body = lambda m: {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}], 'tools': [{'google_search': {}}],
                       'generationConfig': {'temperature': 0.9}}
     try:
-        m, js = _try_models(TEXT_MODELS, body)
+        m, js = _try_models(TEXT_MODELS, body, dead=_dead_search, patient=False)
         txt = ''.join(p.get('text', '') for p in js['candidates'][0]['content']['parts']).strip().splitlines()[0].strip(' *"')
     except Exception as e:
         print('news topic failed:', str(e)[:200]); return None
