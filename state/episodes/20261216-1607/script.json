@@ -1,0 +1,369 @@
+{
+ "title": "সাজেকে মেঘের দেশে ভোলা! পাহাড়ে এ কী কাণ্ড?!",
+ "short_title": "মেঘের রাজ্যে ভোলার পাহাড়ি কাণ্ড!",
+ "short_titles": [
+  "সাজেকে খাদের কিনারে ভোলা?!",
+  "অনুমতি ছাড়া ছবি তুললে কী হয়?",
+  "পাহাড়ের খাদে চিপসের প্যাকেট!",
+  "ব্যাম্বু চিকেন পেয়ে টমির কাণ্ড!",
+  "সাজেকে চান্দের গাড়ির অ্যাডভেঞ্চার!",
+  "মেঘের রাজ্যে ভোলার মহাবিপদ!"
+ ],
+ "thumb_text": "মেঘের দেশে ভোলা!",
+ "lesson": "ভ্রমণে প্রকৃতির পরিচ্ছন্নতা বজায় রাখুন এবং স্থানীয় পাহাড়ি সংস্কৃতিকে সম্মান করুন।",
+ "description": "মেঘের রাজ্য সাজেক ভ্যালিতে ভোলার প্রথম ট্রাভেল ভ্লগ! চাঁদের গাড়ির রোমাঞ্চ, কংলাক পাহাড়ের সংস্কৃতি আর ব্যাম্বু চিকেনের গল্পে তিন বন্ধুর মজার অভিজ্ঞতা। পাহাড় ভালোবাসলে প্লাস্টিক ফেলা বন্ধ করুন!\n\n#SajekValley #BholaMiniTommy #TravelVlog #BanglaCartoon #EcoTourism",
+ "tags": [
+  "sajek valley vlog",
+  "bhola travel vlog",
+  "bangla cartoon",
+  "rangamati tour",
+  "bamboo chicken sajek",
+  "responsible tourism",
+  "funny bangla animation",
+  "chander gari sajek"
+ ],
+ "title_en": "Bhola in the Clouds of Sajek! Mountain Vlog Gone Wild?!",
+ "description_en": "Bhola, Mini, and Tommy explore the magical Sajek Valley! Experience the clouds, local hill culture, and delicious bamboo chicken while learning why we must protect our hills from plastic waste.\n\n#SajekValley #TravelVlog #BanglaCartoon #ResponsibleTourism #Animation",
+ "comment_q": "তুমি কি কখনো সাজেক গিয়ে মেঘ ছুঁয়ে দেখেছ? কমেন্টে জানাও!",
+ "short_scene": 0,
+ "scenes": [
+  {
+   "location": "sajek",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "tommy",
+     "text": "ভোলা, এই খাদের কিনারায় লাফাস না! নিচে পড়লে একদম শেষ!",
+     "en": "Bhola, don't jump near the cliff edge! You'll fall straight down!",
+     "emotion": "angry",
+     "action": "point",
+     "id": "l001"
+    },
+    {
+     "who": "bhola",
+     "text": "আরে টমি ভাই, ক্যামেরার অ্যাঙ্গেলটা দেখো! হ্যালো বন্ধুরা, আমরা এখন মেঘের দেশে!",
+     "en": "Look at the camera angle, Tommy! Hello friends, we are in the land of clouds!",
+     "emotion": "happy",
+     "action": "phone",
+     "id": "l002"
+    },
+    {
+     "who": "mini",
+     "text": "ছবি তোলার চক্করে পা পিছলালে ভ্লগ আর হাসপাতালে বসে করতে হবে।",
+     "en": "If you slip while chasing photos, your next vlog will be from a hospital bed.",
+     "emotion": "calm",
+     "action": "sip",
+     "id": "l003"
+    },
+    {
+     "who": "bhola",
+     "text": "ঘ্যাঙর ঘ্যাং! সাজেক ভ্যালিতে সত্যি সত্যি মেঘ ছোঁয়া যায় রে!",
+     "en": "Ghangor ghang! You can literally touch the clouds in Sajek Valley!",
+     "emotion": "happy",
+     "action": "jump",
+     "id": "l004"
+    },
+    {
+     "who": "tommy",
+     "text": "মেঘ পরে ছোঁ, পেট চোঁ চোঁ করতেছে! চান্দের গাড়ির ঝাঁকুনিতে নাড়িভুঁড়ি উল্টায় গেছে!",
+     "en": "Touch clouds later, I'm starving! That open jeep ride shook my insides!",
+     "emotion": "panic",
+     "action": "head_hold",
+     "id": "l005"
+    },
+    {
+     "who": "mini",
+     "text": "দীঘিনালা থেকে চান্দের গাড়িতে আর্মি এসকর্ট নিয়ে নিরাপদে আসাটাই আসল রোমাঞ্চ।",
+     "en": "Taking the jeep from Dighinala with army escort is the real safe adventure.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l006"
+    },
+    {
+     "who": "tommy",
+     "text": "রোমাঞ্চ বাদ দে, আশেপাশে কোথাও ব্যাম্বু চিকেন পাওয়া যাবে?!",
+     "en": "Forget adventure, can we find bamboo chicken around here?!",
+     "emotion": "confused",
+     "action": "what",
+     "id": "l007"
+    },
+    {
+     "who": "bhola",
+     "text": "খাবার পরে, আগে ভ্লগের জন্য মেঘের সাথে একটা পোজ দেই!",
+     "en": "Food later, let me pose with the clouds for my vlog first!",
+     "emotion": "laugh",
+     "action": "cheer",
+     "id": "l008"
+    }
+   ]
+  },
+  {
+   "location": "sajek",
+   "present": [
+    "mini",
+    "tommy",
+    "bhola"
+   ],
+   "enter": [],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "কংলাক পাহাড়ের চূড়ায় চলে আসছি! এই দেখো পাহাড়ি মানুষের সুন্দর বাড়ি!",
+     "en": "We've reached the peak of Konglak Hill! Look at these lovely hill houses!",
+     "emotion": "happy",
+     "action": "point",
+     "id": "l009"
+    },
+    {
+     "who": "bhola",
+     "text": "দাঁড়াও, কারো অনুমতি ছাড়াই ওদের উঠানে ঢুকে লাইভ শুরু করি!",
+     "en": "Wait, let me barge into their courtyard without permission and go live!",
+     "emotion": "happy",
+     "action": "phone",
+     "id": "l010"
+    },
+    {
+     "who": "mini",
+     "text": "একদম না ভোলা! কারো ব্যক্তিগত জায়গায় না বলে ঢোকা বা ছবি তোলা চরম অভদ্রতা।",
+     "en": "Absolutely not Bhola! Entering someone's private space or filming without permission is rude.",
+     "emotion": "panic",
+     "action": "stop",
+     "id": "l011"
+    },
+    {
+     "who": "tommy",
+     "text": "তোর ঘরে কেউ হুট করে ক্যামেরা নিয়ে ঢুকলে তুই কি খুশি হতি?!",
+     "en": "If someone barged into your room with a camera, would you be happy?!",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l012"
+    },
+    {
+     "who": "bhola",
+     "text": "ইশ, সরি! আমি তো ভাবছিলাম ভ্লগে সবাই স্থানীয় জীবন দেখতে চায়।",
+     "en": "Oops, sorry! I just thought viewers would want to see local life.",
+     "emotion": "confused",
+     "action": "scratch",
+     "id": "l013"
+    },
+    {
+     "who": "mini",
+     "text": "এখানে লুসাই ও ত্রিপুরা জাতিগোষ্ঠীর বাস। ওদের সংস্কৃতি আর নিভৃতিকে সম্মান করতে হবে।",
+     "en": "Lushai and Tripura communities live here. We must respect their culture and privacy.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l014"
+    },
+    {
+     "who": "tommy",
+     "text": "আগে অনুমতি নিবি, হাসিমুখে সালাম বা নমস্কার জানাবি!",
+     "en": "Always ask permission first, and greet them warmly with a smile!",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l015"
+    },
+    {
+     "who": "bhola",
+     "text": "একদম ঠিক! বন্ধুরা, পাহাড়ে ঘুরতে এসে স্থানীয়দের বিরক্ত করা যাবে না।",
+     "en": "So true! Friends, never disturb local communities when travelling.",
+     "emotion": "happy",
+     "action": "phone",
+     "id": "l016"
+    },
+    {
+     "who": "mini",
+     "text": "এই তো বাধ্য ছেলের মতো সুন্দর কথা বলেছিস।",
+     "en": "Now you're talking like a sensible boy.",
+     "emotion": "laugh",
+     "action": "sip",
+     "id": "l017"
+    }
+   ]
+  },
+  {
+   "location": "sajek",
+   "present": [
+    "mini",
+    "tommy",
+    "bhola"
+   ],
+   "enter": [],
+   "order": [
+    "tommy",
+    "mini",
+    "bhola"
+   ],
+   "lines": [
+    {
+     "who": "tommy",
+     "text": "উফ, কংলাকে হেঁটে হাঁপায় গেছি। চিপসটা খেয়ে প্যাকেটটা খাদের নিচে ছুড়ে দেই!",
+     "en": "Whew, tired from walking Konglak. Finished my chips, tossing the packet down the cliff!",
+     "emotion": "calm",
+     "action": "shrug",
+     "id": "l018"
+    },
+    {
+     "who": "mini",
+     "text": "টমি, খবরদার! প্যাকেটটা নিচে ফেলবে না!",
+     "en": "Tommy, don't you dare! Do not throw that wrapper down!",
+     "emotion": "panic",
+     "action": "stop",
+     "id": "l019"
+    },
+    {
+     "who": "tommy",
+     "text": "আরে এত বড় খাদ, একটা চিপসের প্যাকেটে কী এমন ক্ষতি হবে?!",
+     "en": "Come on, it's a huge valley, what harm could one chips packet do?!",
+     "emotion": "angry",
+     "action": "what",
+     "id": "l020"
+    },
+    {
+     "who": "mini",
+     "text": "প্রতিদিন হাজারো পর্যটক যদি একটা করে ফেলে, তবে মেঘের রাজ্য প্লাস্টিকের ভাগাড় হবে!",
+     "en": "If thousands of tourists throw one each day, this cloud kingdom turns into a plastic dump!",
+     "emotion": "angry",
+     "action": "point",
+     "id": "l021"
+    },
+    {
+     "who": "bhola",
+     "text": "প্লাস্টিক তো শত বছরেও মাটিতে মিশবে না, পাহাড়ের প্রকৃতি ধ্বংস হয়ে যাবে!",
+     "en": "Plastic doesn't degrade for centuries, it will destroy mountain nature!",
+     "emotion": "confused",
+     "action": "explain",
+     "id": "l022"
+    },
+    {
+     "who": "tommy",
+     "text": "ছিঃ ছিঃ, ভুল হয়ে যাচ্ছিল! প্যাকেটটা পকেটেই রেখে দিলাম।",
+     "en": "Shame on me, almost made a terrible mistake! Stashing it in my pocket.",
+     "emotion": "sad",
+     "action": "facepalm",
+     "id": "l023"
+    },
+    {
+     "who": "mini",
+     "text": "সবাই যদি নিজের বর্জ্য ব্যাগে করে ফেরত নিয়ে আসত, পাহাড় চিরকাল সুন্দর থাকত।",
+     "en": "If everyone brought their own trash back in bags, hills would stay beautiful forever.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l024"
+    },
+    {
+     "who": "bhola",
+     "text": "ক্যামেরার সামনে বলো টমি ভাই—নো প্লাস্টিক ইন সাজেক!",
+     "en": "Say it to the camera Tommy—no plastic waste in Sajek!",
+     "emotion": "happy",
+     "action": "phone",
+     "id": "l025"
+    },
+    {
+     "who": "tommy",
+     "text": "সবাই শুনুন, সাজেক সুন্দর রাখতে নিজের ময়লা নিজেই নিয়ে ফেরত যান!",
+     "en": "Listen up everyone, take your own trash back to keep Sajek pristine!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l026"
+    }
+   ]
+  },
+  {
+   "location": "sajek",
+   "present": [
+    "mini",
+    "tommy",
+    "bhola"
+   ],
+   "enter": [],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "tommy",
+     "text": "অবশেষে আমাদের ব্যাম্বু চিকেন হাজির! আহা, বাঁশের গন্ধটা কী অপূর্ব!",
+     "en": "Finally our bamboo chicken has arrived! Wow, the aroma of bamboo is incredible!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l027"
+    },
+    {
+     "who": "bhola",
+     "text": "ব্যাম্বু চিকেন খেয়ে তো মন ভরে গেল! মেঘের দেশে পাহাড়ের ঐতিহ্যবাহী স্বাদ!",
+     "en": "Bamboo chicken totally won my heart! Traditional taste in the kingdom of clouds!",
+     "emotion": "happy",
+     "action": "jump",
+     "id": "l028"
+    },
+    {
+     "who": "mini",
+     "text": "স্থানীয় পাহাড়ি খাবার ট্রাই করাও ভ্রমণের অন্যতম বড় এক আনন্দ।",
+     "en": "Trying local indigenous delicacies is one of the greatest joys of travel.",
+     "emotion": "happy",
+     "action": "sip",
+     "id": "l029"
+    },
+    {
+     "who": "tommy",
+     "text": "পেট ঠান্ডা তো মন ঠান্ডা! কাল সকালে হ্যালিপ্যাডে যাব সূর্যোদয় দেখতে।",
+     "en": "Full stomach, happy mind! Tomorrow morning we head to the helipad for sunrise.",
+     "emotion": "happy",
+     "action": "relief",
+     "id": "l030"
+    },
+    {
+     "who": "bhola",
+     "text": "বন্ধুরা, সাজেক এলে সাবধানে চান্দের গাড়িতে ভ্রমণ করবেন, পাহাড়ে হেলমেট ছাড়া বাইক নয়!",
+     "en": "Friends, ride jeeps safely in Sajek, and never ride bikes without helmets in the hills!",
+     "emotion": "calm",
+     "action": "phone",
+     "id": "l031"
+    },
+    {
+     "who": "mini",
+     "text": "আর পাহাড়ের প্রকৃতি ও মানুষের শান্ত জীবনযাত্রায় কোনো দাগ না ফেলে ঘুরে যান।",
+     "en": "And leave no trace, respecting the peaceful life of mountain nature and its people.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l032"
+    },
+    {
+     "who": "tommy",
+     "text": "ভোলার আজকের ট্রাভেল ভ্লগ কেমন লাগল, সবাই কমেন্টে জানিয়ে দাও!",
+     "en": "Let us know in the comments how you liked Bhola's travel vlog today!",
+     "emotion": "laugh",
+     "action": "point",
+     "id": "l033"
+    },
+    {
+     "who": "bhola",
+     "text": "ঘ্যাঙর ঘ্যাং! সাজেক থেকে বিদায় বন্ধুরা, টা-টা!",
+     "en": "Ghangor ghang! Goodbye from Sajek friends, bye-bye!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l034"
+    }
+   ]
+  }
+ ],
+ "series": "travel"
+}
