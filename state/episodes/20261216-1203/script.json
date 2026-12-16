@@ -1,0 +1,354 @@
+{
+ "title": "৫০ হাজারে মাত্র ৫০০ বিল?! ভোলার ক্রেডিট কার্ডের ফাঁদ!",
+ "short_title": "ভোলার ক্রেডিট কার্ডের ফাঁদ!",
+ "short_titles": [
+  "৫০ হাজারের বিলে মাত্র ৫০০ টাকা?!",
+  "ক্রেডিট কার্ডের ফাঁদে ভোলা!",
+  "ব্যাংকের মিনিমাম ডিউ কেন মারাত্মক ফাঁদ?",
+  "ভোলার জাদুকরী ক্রেডিট কার্ডের রহস্য!",
+  "মাসে ৫০০ টাকা দিয়ে ৫০ হাজার শোধ?!",
+  "ক্রেডিট কার্ড বিলের আসল সত্য!"
+ ],
+ "thumb_text": "৫০ হাজারে ৫০০?!",
+ "lesson": "ক্রেডিট কার্ডে কেবল মিনিমাম পেমেন্ট করলে চক্রবৃদ্ধি সুদের ফাঁদে পড়তে হয়, সবসময় পুরো বিল পরিশোধ করাই বুদ্ধিমানের কাজ।",
+ "description": "ক্রেডিট কার্ড পেয়ে ভোলা মহাখুশি! ৫০ হাজার টাকার শপিং করে ভাবছে মাত্র ৫০০ টাকা দিলেই সব মাফ। কিন্তু মিনি যখন আসল হিসাব দেখাল, তখন ভোলার মাথায় হাত! জেনে নিন ক্রেডিট কার্ডের মিনিমাম পেমেন্টের গোপন ফাঁদ।\n#CreditCardTrap #BanglaCartoon #BholaAnimation #FinancialLiteracy #BanglaComedy",
+ "tags": [
+  "bangla cartoon",
+  "credit card minimum due trap",
+  "bhola cartoon",
+  "bangla funny animation",
+  "financial awareness bangla",
+  "credit card tips bangla",
+  "bangla comedy cartoon",
+  "animation series bangla",
+  "money tips bangladesh"
+ ],
+ "title_en": "50K Bill For Only 500?! Bhola's Credit Card Trap!",
+ "description_en": "Bhola thinks he found a magical credit card trick by only paying the minimum due! But Mini reveals the horrifying truth of compound interest. Watch this hilarious animated lesson on credit card traps.\n#CreditCardTrap #BanglaCartoon #AnimationComedy #FinancialLiteracy #DhakaHumor",
+ "comment_q": "তুমি বা তোমার পরিচিত কেউ কি কখনো ক্রেডিট কার্ডের মিনিমাম পেমেন্টের ফাঁদে পড়েছো?",
+ "short_scene": 0,
+ "scenes": [
+  {
+   "location": "tea_stall",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "মামা, টমি আর মিনিরে স্পেশাল মালাই চা আর বাকরখানি দাও! বিল আমি দিমু!",
+     "en": "Uncle, give Tommy and Mini special malai tea and bakarkhani! I'll pay the bill!",
+     "emotion": "happy",
+     "action": "wave",
+     "id": "l001"
+    },
+    {
+     "who": "tommy",
+     "text": "হঠাৎ এত বড়লোক? লটারি পাইছোস নাকি ভোলিয়া?",
+     "en": "Rich all of a sudden? Did you win a lottery, Bholiya?",
+     "emotion": "surprised",
+     "action": "what",
+     "id": "l002"
+    },
+    {
+     "who": "bhola",
+     "text": "আরে না! ব্যাংক আমারে একটা জাদুকরী ক্রেডিট কার্ড দিছে! ঘ্যাঙর ঘ্যাং!",
+     "en": "Oh no! The bank gave me a magical credit card! Ghangor ghang!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l003"
+    },
+    {
+     "who": "mini",
+     "text": "জাদুকরী কার্ড মানে? ধার কইরা ভাব নেওয়ার মেশিন!",
+     "en": "Magical card? You mean a machine to show off with borrowed money!",
+     "emotion": "calm",
+     "action": "sip",
+     "id": "l004"
+    },
+    {
+     "who": "bhola",
+     "text": "ধুর! পঞ্চাশ হাজার টাকার শপিং করছি, ব্যাংকে দিতে হইবো মাত্র পাঁচশো টাকা!",
+     "en": "Nonsense! I shopped for fifty thousand, but I only have to pay five hundred!",
+     "emotion": "happy",
+     "action": "explain",
+     "id": "l005"
+    },
+    {
+     "who": "tommy",
+     "text": "কী কস! পঞ্চাশ হাজারে মাত্র পাঁচশো? ব্যাংক তোদের মেহমানদারি করতাছে?",
+     "en": "What! Only 500 on 50,000? Is the bank hosting you as guests?",
+     "emotion": "confused",
+     "action": "point",
+     "id": "l006"
+    },
+    {
+     "who": "mini",
+     "text": "ভোলারে, এইটাই তো ব্যাংকের মহা ফাঁদ! চল মেসে গিয়া বিল দেখি তোর!",
+     "en": "Bhola, this is the bank's biggest trap! Let's go to the mess and check your bill!",
+     "emotion": "surprised",
+     "action": "stop",
+     "id": "l007"
+    }
+   ]
+  },
+  {
+   "location": "mess_room",
+   "present": [
+    "mini",
+    "bhola",
+    "tommy"
+   ],
+   "enter": [],
+   "order": [
+    "mini",
+    "bhola",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "mini",
+     "text": "তোর স্টেটমেন্টটা দেখা তো ভোলা। কত মিনিমাম ডিউ দেখাইছে?",
+     "en": "Show me your statement, Bhola. How much minimum due is shown?",
+     "emotion": "calm",
+     "action": "show_phone",
+     "id": "l008"
+    },
+    {
+     "who": "bhola",
+     "text": "এই দ্যাখ! মোট বিল পঞ্চাশ হাজার, আর নিচে লেখা সর্বনিম্ন প্রদেয় পাঁচশো টাকা!",
+     "en": "Look here! Total bill is fifty thousand, and at the bottom it says minimum due five hundred!",
+     "emotion": "happy",
+     "action": "phone",
+     "id": "l009"
+    },
+    {
+     "who": "tommy",
+     "text": "বাকি সাড়ে উনপঞ্চাশ হাজার কি ব্যাংক মাফ কইরা দিছে?",
+     "en": "Did the bank forgive the remaining forty-nine and a half thousand?",
+     "emotion": "confused",
+     "action": "cross",
+     "id": "l010"
+    },
+    {
+     "who": "mini",
+     "text": "মাফ না, ফাঁদ! তুই পাঁচশো দিলে বাকি টাকার ওপর চড়া হারে চক্রবৃদ্ধি সুদ ধরবো!",
+     "en": "Not forgiven, it's a trap! If you pay 500, they will charge huge compound interest on the rest!",
+     "emotion": "angry",
+     "action": "explain",
+     "id": "l011"
+    },
+    {
+     "who": "bhola",
+     "text": "সুদ ধরলে ধরুক, মাসে মাসে পাঁচশো কইরা দেওয়া তো পানির মতো সহজ!",
+     "en": "Let them charge interest, paying five hundred every month is easy as pie!",
+     "emotion": "calm",
+     "action": "shrug",
+     "id": "l012"
+    },
+    {
+     "who": "tommy",
+     "text": "তুই আসলেই আস্ত একটা অবুঝ ব্যাঙ! মাসে পাঁচশো দিলে তো বিশ বছরেও শেষ হইবো না!",
+     "en": "You really are a clueless frog! If you pay five hundred, it won't finish in twenty years!",
+     "emotion": "angry",
+     "action": "head_hold",
+     "id": "l013"
+    },
+    {
+     "who": "mini",
+     "text": "ঠিক! শুধু মিনিমাম দিলে তোর আসল টাকা কমবোই না, সুদ বাড়তেই থাকবে!",
+     "en": "Exactly! If you only pay the minimum, the principal never reduces, only interest grows!",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l014"
+    },
+    {
+     "who": "bhola",
+     "text": "মানে? পাঁচশো টাকা কি সাগরে ভাসায়া দিলাম?",
+     "en": "You mean? Did I just throw five hundred taka into the ocean?",
+     "emotion": "panic",
+     "action": "scratch",
+     "id": "l015"
+    },
+    {
+     "who": "tommy",
+     "text": "সাগর না রে ভাই, ব্যাংকের পেটে ঢুকছে! আসল টাকা এক পয়সাও কমে নাই!",
+     "en": "Not the ocean, brother, it went into the bank's belly! The principal didn't drop a single cent!",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l016"
+    },
+    {
+     "who": "mini",
+     "text": "সাথে আবার লেট ফি আর নানা ট্যাক্স যোগ হইবো পরের মাসে!",
+     "en": "Plus late fees and various charges will be added next month!",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l017"
+    },
+    {
+     "who": "bhola",
+     "text": "সর্বনাশ! আমার তো এখনই মাথা ঘুরতাছে! ঘ্যাঙর... ঘ্যাং না, প্যাং!",
+     "en": "Disaster! My head is spinning already! Ghangor... not ghang, pang!",
+     "emotion": "panic",
+     "action": "facepalm",
+     "id": "l018"
+    }
+   ]
+  },
+  {
+   "location": "rooftop",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "মিনি, ছাদে বাতাস খাইতে আসছি, কিন্তু বুক ধড়ফড় কমতাছে না রে!",
+     "en": "Mini, I came to the roof for fresh air, but my heartbeat won't slow down!",
+     "emotion": "sad",
+     "action": "scratch",
+     "id": "l019"
+    },
+    {
+     "who": "tommy",
+     "text": "ধড়ফড় করবো না? পঞ্চাশ হাজারের শপিং কইরা মালাই চা খাওয়াইছিলি না?",
+     "en": "Why wouldn't it? Weren't you treating us to malai tea after shopping for fifty thousand?",
+     "emotion": "angry",
+     "action": "cross",
+     "id": "l020"
+    },
+    {
+     "who": "mini",
+     "text": "শোন ভোলা, ভয় পাওয়ার কিছু নাই। সমাধান আছে, কিন্তু শিক্ষা নিতে হইবো।",
+     "en": "Listen Bhola, no need to fear. There is a solution, but you must learn a lesson.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l021"
+    },
+    {
+     "who": "bhola",
+     "text": "জলদি ক মিনি! নয়তো এই দেনা শোধ করতে আমার লুঙ্গিও বেচা লাগবো!",
+     "en": "Tell me quick, Mini! Otherwise, I'll have to sell my lungi to pay off this debt!",
+     "emotion": "panic",
+     "action": "facepalm",
+     "id": "l022"
+    },
+    {
+     "who": "tommy",
+     "text": "লুঙ্গি বেইচাও পঞ্চাশ হাজার টাকা হইবো না তোর!",
+     "en": "Even selling your lungi won't fetch you fifty thousand taka!",
+     "emotion": "laugh",
+     "action": "facepalm",
+     "id": "l023"
+    },
+    {
+     "who": "mini",
+     "text": "ক্রেডিট কার্ড খারাপ না, যদি প্রতি মাসে 'ফুল পেমেন্ট' বা পুরো বিল দিয়া দেস।",
+     "en": "Credit cards aren't bad if you make 'full payment' of the total bill every month.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l024"
+    },
+    {
+     "who": "bhola",
+     "text": "কিন্তু আমার কাছে তো পুরো পঞ্চাশ হাজার টাকা এখন নাই!",
+     "en": "But I don't have the entire fifty thousand taka right now!",
+     "emotion": "sad",
+     "action": "shrug",
+     "id": "l025"
+    },
+    {
+     "who": "mini",
+     "text": "আপাতত খরচের অভ্যাস কমা। জমানো টাকা দিয়া যত দ্রুত সম্ভব পুরো বিল শোধ কর।",
+     "en": "Cut down on spending for now. Use your savings to pay off the full bill as fast as possible.",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l026"
+    },
+    {
+     "who": "tommy",
+     "text": "আর ভুলেও এই কার্ড দিয়া নতুন কইরা বিরিয়ানি কিনতে যাইবি না!",
+     "en": "And don't even think about buying biryani again using this card!",
+     "emotion": "angry",
+     "action": "point",
+     "id": "l027"
+    },
+    {
+     "who": "bhola",
+     "text": "তওবা তওবা! মিনিমাম ডিউরে আমি ভাবছিলাম ডিসকাউন্ট অফার!",
+     "en": "Never again! I thought minimum due was some kind of discount offer!",
+     "emotion": "confused",
+     "action": "scratch",
+     "id": "l028"
+    },
+    {
+     "who": "mini",
+     "text": "অনেকেই এই ভুল করে। মিনিমাম অ্যামাউন্ট দিলে ব্যাংক বাঁচে, গ্রাহক মরে!",
+     "en": "Many make this mistake. Paying the minimum enriches the bank while breaking the customer!",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l029"
+    },
+    {
+     "who": "tommy",
+     "text": "ব্যাংকের মিষ্টি কথায় কান দিলেই পকেট ফাঁকা!",
+     "en": "Falling for the bank's sweet words will only empty your pocket!",
+     "emotion": "calm",
+     "action": "shrug",
+     "id": "l030"
+    },
+    {
+     "who": "bhola",
+     "text": "কালকেই মেসের খরচ কমায়া পুরো টাকা শোধ কইরা কার্ড আলমারিতে বন্ধ করমু!",
+     "en": "Tomorrow I'll cut mess costs, pay the whole bill, and lock the card in the closet!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l031"
+    },
+    {
+     "who": "mini",
+     "text": "শাবাশ! মনে রাখবি, ক্রেডিট কার্ডে পুরো বিল সময়মতো শোধ করাই আসল বুদ্ধিমানের কাজ!",
+     "en": "Bravo! Remember, paying the full credit card bill on time is the mark of real wisdom!",
+     "emotion": "happy",
+     "action": "jump",
+     "id": "l032"
+    },
+    {
+     "who": "tommy",
+     "text": "আর চা-বাকরখানির বিলটা নগদ টাকা দিয়া মেটাও, কার্ড দিয়া না!",
+     "en": "And settle that tea and bakarkhani bill with cash, not a card!",
+     "emotion": "happy",
+     "action": "relief",
+     "id": "l033"
+    },
+    {
+     "who": "bhola",
+     "text": "হাহাহা! এইবার সত্যি সত্যি ঘ্যাঙর ঘ্যাং!",
+     "en": "Hahaha! Now this is truly a real ghangor ghang!",
+     "emotion": "laugh",
+     "action": "jump",
+     "id": "l034"
+    }
+   ]
+  }
+ ]
+}
