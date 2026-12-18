@@ -1,0 +1,379 @@
+{
+ "title": "ছাদে ভোলার মশার খামার?! ডেঙ্গু থেকে বাঁচার মহড়া!",
+ "short_title": "ভোলার ডেঙ্গু আতঙ্ক!",
+ "short_titles": [
+  "মশার কামড়ে টমির চিৎকার!",
+  "মেসের ছাদে মশার খামার?!",
+  "পরিষ্কার পানিতে ডেঙ্গু মশা?!",
+  "ফ্রিজের পেছনে মশার ডিম!",
+  "ভোলা যখন মশা শিকারী!",
+  "ডেঙ্গু তাড়ানোর সহজ উপায়!"
+ ],
+ "thumb_text": "মশার খামার?!",
+ "lesson": "জমে থাকা পরিষ্কার পানিতেই এডিস মশা জন্মায়, সপ্তাহে অন্তত একদিন জমা পানি ফেলে দিন।",
+ "description": "মেসের ছাদে পানি জমিয়ে ভোলা ডেকে এনেছে ডেঙ্গুর বিপদ! টমি আর মিনির ধমকে কীভাবে রক্ষা পেল পুরো মেস? ডেঙ্গু প্রতিরোধে সচেতন হোন।\n#DengueAwareness #BanglaCartoon #BholaTommyMini #AnimationBangla #DhakaLife",
+ "tags": [
+  "bangla cartoon",
+  "dengue awareness",
+  "bhola cartoon",
+  "funny bangla animation",
+  "dhaka mess life",
+  "edis mosha",
+  "mosquito prevention",
+  "educational comedy bangla"
+ ],
+ "title_en": "Bhola's Mosquito Farm?! A Wild Dengue Drill!",
+ "description_en": "Bhola accidentally breeds mosquitoes by collecting water on the rooftop! Watch how Tommy and Mini handle the dengue scare with quick action.\n#DenguePrevention #BanglaAnimation #DhakaComedy #CartoonSeries #HealthyDhaka",
+ "comment_q": "আপনার এলাকায় কি মশার উৎপাত বেড়েছে? জমা পানি নিয়মিত পরিষ্কার করছেন তো?",
+ "short_scene": 0,
+ "scenes": [
+  {
+   "location": "tea_stall",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "tommy",
+     "text": "উফ! রক্ত চুষে শেষ করে দিল! এই মশা কি আমাকে কাবাব বানাবে নাকি?!",
+     "en": "Ugh! Sucked all my blood! Is this mosquito trying to make a kebab out of me?!",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l001"
+    },
+    {
+     "who": "mini",
+     "text": "আহাজারি বন্ধ কর টমি। আজকাল দিনে কামড়ানো এডিস মশার উৎপাত খুব বাড়ছে।",
+     "en": "Stop crying, Tommy. Aedes mosquitoes biting in daytime are increasing a lot lately.",
+     "emotion": "calm",
+     "action": "sip",
+     "id": "l002"
+    },
+    {
+     "who": "bhola",
+     "text": "ওরে বাবারে! বাঁচাও! মেসের ছাদে নাকি মশার খামার খোলা হইছে!",
+     "en": "Oh my god! Save me! Looks like someone opened a mosquito farm on our rooftop!",
+     "emotion": "panic",
+     "action": "wave",
+     "id": "l003"
+    },
+    {
+     "who": "tommy",
+     "text": "মশার খামার মানে?! তোর মাথায় কি ছিট আছে ভোলা?!",
+     "en": "A mosquito farm?! Have you lost your mind, Bhola?!",
+     "emotion": "surprised",
+     "action": "what",
+     "id": "l004"
+    },
+    {
+     "who": "bhola",
+     "text": "আরে ফেসবুকে দেখলাম, ড্রামে জমা পানিতে কোটি কোটি ডেঙ্গু মশার পোকা কিলবিল করতাছে!",
+     "en": "I saw on Facebook, millions of dengue mosquito larvae are wriggling in stagnant drum water!",
+     "emotion": "panic",
+     "action": "phone",
+     "id": "l005"
+    },
+    {
+     "who": "mini",
+     "text": "ফেসবুক না, নিজের মেসের ছাদটা আগে দেখ। তুই না কাল কী যেন রেখে এসেছিলি?",
+     "en": "Never mind Facebook, check our rooftop first. Didn't you leave something there yesterday?",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l006"
+    },
+    {
+     "who": "bhola",
+     "text": "আমি তো খালি মানিপ্ল্যান্ট আর নারকেলের মালা রাখছিলাম সুন্দর লাগবে দেখে!",
+     "en": "I just kept money plants and coconut shells thinking it'd look nice!",
+     "emotion": "confused",
+     "action": "scratch",
+     "id": "l007"
+    },
+    {
+     "who": "tommy",
+     "text": "কী সর্বনাশা কাণ্ড! চল ছাদে গিয়ে আগে তোর সুন্দর রূপ দেখি!",
+     "en": "What a disaster! Let's go to the roof and see your genius work!",
+     "emotion": "angry",
+     "action": "head_hold",
+     "id": "l008"
+    }
+   ]
+  },
+  {
+   "location": "rooftop",
+   "present": [
+    "mini"
+   ],
+   "enter": [
+    "bhola",
+    "tommy"
+   ],
+   "order": [
+    "bhola",
+    "tommy",
+    "mini"
+   ],
+   "lines": [
+    {
+     "who": "tommy",
+     "text": "এই দেখ! টবের নিচে আর ভাঙা টায়ারে টলটলে পানি জমে আছে!",
+     "en": "Look at this! Crystal clear water trapped under pots and inside broken tires!",
+     "emotion": "surprised",
+     "action": "point",
+     "id": "l009"
+    },
+    {
+     "who": "bhola",
+     "text": "পানি তো একদম পরিষ্কার! ময়লা তো নাই, তাহলে সমস্যা কী?",
+     "en": "The water is crystal clear! There's no dirt, so what's the problem?",
+     "emotion": "confused",
+     "action": "shrug",
+     "id": "l010"
+    },
+    {
+     "who": "mini",
+     "text": "এইটাই তো আসল ফাঁদ! এডিস মশা কিন্তু পরিষ্কার, জমা পানিতেই ডিম পাড়ে।",
+     "en": "That's the trap! Aedes mosquitoes lay eggs only in clean, stagnant water.",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l011"
+    },
+    {
+     "who": "tommy",
+     "text": "আর তুই এখানে ড্রাম ভর্তি করে ডেঙ্গু মশার ভিআইপি সুইমিংপুল বানাইছিস!",
+     "en": "And you've turned these drums into a VIP swimming pool for dengue mosquitoes!",
+     "emotion": "angry",
+     "action": "what",
+     "id": "l012"
+    },
+    {
+     "who": "bhola",
+     "text": "সর্বনাশ! পানিতে ওইগুলা কী নড়াচড়া করতেছে?! মশার বাচ্চা নাকি?!",
+     "en": "Oh no! What is moving inside the water?! Are those baby mosquitoes?!",
+     "emotion": "panic",
+     "action": "jump",
+     "id": "l013"
+    },
+    {
+     "who": "mini",
+     "text": "হ্যাঁ, ওগুলো লার্ভা। তিন থেকে পাঁচ দিনের মধ্যে এইগুলা উড়াল দিয়ে কামড়াবে।",
+     "en": "Yes, those are larvae. Within three to five days, they will fly and bite.",
+     "emotion": "calm",
+     "action": "stop",
+     "id": "l014"
+    },
+    {
+     "who": "tommy",
+     "text": "আমারে কামড়ালে খবর আছে! হাসপাতালে সিট পাওয়াও তো কঠিন আজকাল!",
+     "en": "If they bite me, I'm done! Finding a hospital bed is tough these days too!",
+     "emotion": "panic",
+     "action": "cross",
+     "id": "l015"
+    },
+    {
+     "who": "bhola",
+     "text": "হায় হায়! আমি তো শখ করে গাছ লাগাইতে গিয়া বিপদ ডেকে আনছি!",
+     "en": "Oh no! In trying to do gardening as a hobby, I invited pure danger!",
+     "emotion": "sad",
+     "action": "facepalm",
+     "id": "l016"
+    },
+    {
+     "who": "mini",
+     "text": "ভয় পেয়ে লাভ নাই, এখনই সব জমা পানি উল্টে ফেলে পরিষ্কার করতে হবে।",
+     "en": "No use being scared, we must overturn all stagnant water and clean it right now.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l017"
+    },
+    {
+     "who": "tommy",
+     "text": "দেরি করিস না! চল সব পানি ফেলে দিয়ে মশার বংশ ধ্বংস করি!",
+     "en": "Don't delay! Let's dump all the water and wipe out the mosquito clan!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l018"
+    }
+   ]
+  },
+  {
+   "location": "mess_room",
+   "present": [
+    "mini"
+   ],
+   "enter": [
+    "tommy",
+    "bhola"
+   ],
+   "order": [
+    "tommy",
+    "mini",
+    "bhola"
+   ],
+   "lines": [
+    {
+     "who": "tommy",
+     "text": "উফ! ছাদের সব ড্রাম আর টব তো খালি করলাম, এবার শান্তিতে ঘুমাবো।",
+     "en": "Phew! Emptied all drums and pots on the roof, now I can sleep in peace.",
+     "emotion": "calm",
+     "action": "relief",
+     "id": "l019"
+    },
+    {
+     "who": "mini",
+     "text": "শান্তি পরে! ঘরের কোণায় ফ্রিজের পেছনের ট্রে আর এসি-র পানি দেখেছিস?",
+     "en": "Peace later! Have you checked behind the fridge tray and AC drain?",
+     "emotion": "surprised",
+     "action": "point",
+     "id": "l020"
+    },
+    {
+     "who": "bhola",
+     "text": "ঘরের ভেতরেও মশা ডিম পাড়ে নাকি?! এইটা তো জানতাম না!",
+     "en": "Mosquitoes lay eggs inside the room too?! I didn't know that!",
+     "emotion": "surprised",
+     "action": "scratch",
+     "id": "l021"
+    },
+    {
+     "who": "mini",
+     "text": "অবশ্যই! ফ্রিজের ট্রে, এসির ট্রে, এমনকি বাথরুমের খোলা বালতিতেও এডিস জন্মায়।",
+     "en": "Of course! Fridge trays, AC trays, and even open bathroom buckets breed Aedes.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l022"
+    },
+    {
+     "who": "tommy",
+     "text": "ভোলা! তোর বাথরুমের বদনা আর বালতি কি ঢেকে রাখিস কখনো?!",
+     "en": "Bhola! Do you ever cover your bathroom mug and buckets?!",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l023"
+    },
+    {
+     "who": "bhola",
+     "text": "আমি তো তিন দিন ধরে বালতি ভরে পানি জমায় রাখছি!",
+     "en": "I've been keeping the bucket filled with water for three days!",
+     "emotion": "panic",
+     "action": "shrug",
+     "id": "l024"
+    },
+    {
+     "who": "mini",
+     "text": "তিন দিনের বেশি জমা পানি রাখা যাবে না। এখনই ফেলে ঢাকনা দিয়ে ঢেকে রাখ।",
+     "en": "Water can't be stored for more than three days. Dump it now and keep it covered.",
+     "emotion": "calm",
+     "action": "stop",
+     "id": "l025"
+    },
+    {
+     "who": "bhola",
+     "text": "আমি এক দৌড়ে গিয়ে সব বালতি উল্টায়া পানি মুছে ফেলতেছি!",
+     "en": "I'm running right now to dump all buckets and wipe everything dry!",
+     "emotion": "happy",
+     "action": "jump",
+     "id": "l026"
+    },
+    {
+     "who": "tommy",
+     "text": "সাবাশ ব্যাঙরাজ! ঘরের মশা নিধনে তোরেই ব্রিগেড প্রধান বানালাম!",
+     "en": "Bravo King Frog! I hereby declare you the brigade chief of mosquito control!",
+     "emotion": "laugh",
+     "action": "point",
+     "id": "l027"
+    },
+    {
+     "who": "mini",
+     "text": "শুধু আজকে না, প্রতি সপ্তাহে অন্তত একদিন পুরো মেস চেক করতে হবে।",
+     "en": "Not just today, we must inspect the entire mess at least once a week.",
+     "emotion": "happy",
+     "action": "sip",
+     "id": "l028"
+    }
+   ]
+  },
+  {
+   "location": "tea_stall",
+   "present": [
+    "tommy",
+    "mini"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "tommy",
+    "mini",
+    "bhola"
+   ],
+   "lines": [
+    {
+     "who": "tommy",
+     "text": "আহ! মেস একদম চকচকে পরিষ্কার! এখন আর মশার ভনভনানি নাই!",
+     "en": "Ah! The mess is sparkling clean! No more annoying mosquito buzzing!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l029"
+    },
+    {
+     "who": "bhola",
+     "text": "মামার স্পেশাল চা খাবো এখন! ঘ্যাঙর ঘ্যাং! কোনো মশাই আর টিকতে পারবে না!",
+     "en": "Gonna drink Mama's special tea now! Ghangor ghang! No mosquito can survive!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l030"
+    },
+    {
+     "who": "mini",
+     "text": "মনে রাখিস, ডেঙ্গু প্রতিরোধে সচেতনতাই সবচেয়ে বড় অ্যান্টিবায়োটিক।",
+     "en": "Remember, awareness is the best prevention against dengue.",
+     "emotion": "calm",
+     "action": "sip",
+     "id": "l031"
+    },
+    {
+     "who": "tommy",
+     "text": "একদম খাঁটি কথা! নিজের বাড়ি পরিষ্কার রাখা সবার নাগরিক দায়িত্ব।",
+     "en": "Spot on! Keeping one's own home clean is everyone's civic duty.",
+     "emotion": "calm",
+     "action": "cross",
+     "id": "l032"
+    },
+    {
+     "who": "bhola",
+     "text": "আর কোথাও জমা পানি দেখলে সাথে সাথে উল্টে ফেলবো!",
+     "en": "And whenever I see stagnant water anywhere, I'll dump it right away!",
+     "emotion": "happy",
+     "action": "wave",
+     "id": "l033"
+    },
+    {
+     "who": "mini",
+     "text": "শুধু জমা পানিই উল্টাস, আবার নিজের চায়ের কাপ উল্টে ফেলিস না!",
+     "en": "Just overturn stagnant water, don't go overturning your tea cup!",
+     "emotion": "laugh",
+     "action": "point",
+     "id": "l034"
+    },
+    {
+     "who": "tommy",
+     "text": "হা হা হা! ভোলা যা পাগল, চায়ের কাপেও হয়তো লার্ভা খুঁজতে যাবে!",
+     "en": "Hahaha! Knowing Bhola, he might even search for larvae in his tea cup!",
+     "emotion": "laugh",
+     "action": "cheer",
+     "id": "l035"
+    }
+   ]
+  }
+ ]
+}
