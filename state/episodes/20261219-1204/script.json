@@ -1,0 +1,372 @@
+{
+ "title": "টেপের পানি খেয়ে ভোলার এ কী হাল?! ফুটানো পানির রহস্য!",
+ "short_title": "ভোলার পেটে ডিনামাইট!",
+ "short_titles": [
+  "টেপের পানি খেয়ে ভোলার পেটে ডিনামাইট?!",
+  "পানি না ফুটিয়ে খেলে কী মারাত্মক বিপদ?!",
+  "জার পানির আসল রহস্য ফাঁস করল মিনি!",
+  "পরিষ্কার পানিতেও কোটি কোটি জীবাণু?!",
+  "পানি কয় মিনিট ফোটানো উচিত? জেনে নাও!",
+  "ভোলার পেট খারাপের মহৌষধ কী ছিল?!"
+ ],
+ "thumb_text": "পেটে ডিনামাইট! টেপের পানি?!",
+ "lesson": "পানি টগবগ করে অন্তত ৫-১০ মিনিট ফুটিয়ে ঢেকে সংরক্ষণ করুন, পানিবাহিত রোগ থেকে বাঁচুন।",
+ "description": "টেপের না ফোটানো পানি খেয়ে ভোলার পেটে শুরু হলো তুলকালাম কাণ্ড! দেখতে পরিষ্কার হলেও সেই পানিতে থাকে অদৃশ্য জীবাণু। মিনি ও টমির সাহায্যে ভোলা কি শিখবে পানি ফোটানোর সঠিক নিয়ম? দেখুন এই শিক্ষণীয় পর্বে।\n#WaterSafety #BoiledWater #BanglaCartoon #HealthTips #BholaTommyMini",
+ "tags": [
+  "Bangla Cartoon",
+  "Water Purification",
+  "Boiling Water",
+  "Bangla Animation",
+  "Bhola Tommy Mini",
+  "Dhaka Mess Life",
+  "Health Awareness",
+  "Diarrhea Prevention",
+  "Funny Cartoon",
+  "Bangla Comedy"
+ ],
+ "title_en": "Bhola Drinks Tap Water?! Why Boiling Water is Essential!",
+ "description_en": "Bhola ends up with severe stomach cramps after drinking direct tap water. Discover why boiling water for 5-10 minutes is crucial to kill hidden germs!\n#WaterSafety #BanglaAnimation #BoiledWater #MessLife #CartoonSeries",
+ "comment_q": "তোমরা কি বাসায় পানি ফুটিয়ে খাও নাকি ফিল্টারের পানি? কমেন্টে জানাও!",
+ "short_scene": 0,
+ "scenes": [
+  {
+   "location": "mess_room",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "ওরে বাবারে! পেটের ভেতর ডিনামাইট ফুটতেছে! বাঁচাও রে!",
+     "en": "Oh god! Feels like dynamite exploding inside my stomach! Save me!",
+     "emotion": "panic",
+     "action": "jump",
+     "id": "l001"
+    },
+    {
+     "who": "tommy",
+     "text": "সকাল থেকে দশবার বাথরুমে দৌড়ালি! মেসের শান্তিটা একবারে শেষ!",
+     "en": "You ran to the bathroom ten times since morning! Mess peace is ruined!",
+     "emotion": "angry",
+     "action": "what",
+     "id": "l002"
+    },
+    {
+     "who": "mini",
+     "text": "ভোলা, বাইরের কোনো বাসি পচা খাবার খেয়েছিস নাকি আবার?",
+     "en": "Bhola, did you eat stale street food again?",
+     "emotion": "confused",
+     "action": "sip",
+     "id": "l003"
+    },
+    {
+     "who": "bhola",
+     "text": "নাহ্ মিনি! খুব পানির পিপাসা পাইছিল, টেপের পানি ঢকঢক করে খাইছি!",
+     "en": "No Mini! I was super thirsty, so I gulped down tap water!",
+     "emotion": "sad",
+     "action": "shrug",
+     "id": "l004"
+    },
+    {
+     "who": "tommy",
+     "text": "কী?! সরাসরি টেপের কাঁচা পানি গিলছিস তুই?! তোর মাথায় ঘিলু নাই?!",
+     "en": "What?! You drank raw tap water directly?! Have you lost your mind?!",
+     "emotion": "angry",
+     "action": "head_hold",
+     "id": "l005"
+    },
+    {
+     "who": "bhola",
+     "text": "পানি তো কাঁচের মতো চকচক করতেছিল! সমস্যা কোথায়?",
+     "en": "The water was sparkling like glass! What's the problem?",
+     "emotion": "confused",
+     "action": "scratch",
+     "id": "l006"
+    },
+    {
+     "who": "mini",
+     "text": "দেখতে পরিষ্কার মানেই নিরাপদ না ভোলা! টেপের পানিতে লাখ লাখ জীবাণু থাকে!",
+     "en": "Looking clear doesn't mean it's safe, Bhola! Tap water holds millions of germs!",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l007"
+    },
+    {
+     "who": "tommy",
+     "text": "ডাক্তার ডাকার আগে ওর মুখে তাড়াতাড়ি স্যালাইনের পানি ঢাল মিনি!",
+     "en": "Quick, pour saline water into his mouth before calling a doctor, Mini!",
+     "emotion": "panic",
+     "action": "point",
+     "id": "l008"
+    }
+   ]
+  },
+  {
+   "location": "tea_stall",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "tommy",
+     "text": "মামা, চা দাও! ভোলার পেটের ব্যথার চিল্লাচিল্লিতে কান ঝালাপালা!",
+     "en": "Mama, give tea! Bhola's screaming gave me an earache!",
+     "emotion": "angry",
+     "action": "shrug",
+     "id": "l009"
+    },
+    {
+     "who": "mini",
+     "text": "স্যালাইন খেয়ে ভোলা এখন একটু সুস্থ হয়েছে মনে হচ্ছে।",
+     "en": "Seems like having saline made Bhola feel a bit better.",
+     "emotion": "calm",
+     "action": "sip",
+     "id": "l010"
+    },
+    {
+     "who": "bhola",
+     "text": "আহ্! স্যালাইন খেয়ে জানটা বাঁচল! কিন্তু পানি ফোটানো এত ঝামেলার ক্যান?",
+     "en": "Ah! Saline saved my life! But why is boiling water such a hassle?",
+     "emotion": "sad",
+     "action": "wave",
+     "id": "l011"
+    },
+    {
+     "who": "tommy",
+     "text": "ঝামেলা মানে?! হাসপাতালে ভর্তি হলে বুঝতি কত ধানে কত চাল!",
+     "en": "Hassle?! You'd know the trouble if you ended up in a hospital bed!",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l012"
+    },
+    {
+     "who": "bhola",
+     "text": "গ্যাস পোড়ে, সময় নষ্ট হয়, আবার ঠান্ডা করতেও দেরি লাগে!",
+     "en": "Wastes gas, wastes time, and takes forever to cool down!",
+     "emotion": "confused",
+     "action": "explain",
+     "id": "l013"
+    },
+    {
+     "who": "mini",
+     "text": "ডায়রিয়া বা টাইফয়েডের চিকিৎসার খরচের চেয়ে গ্যাসের দাম অনেক কম রে ভোলা!",
+     "en": "Gas costs way less than medical treatment for diarrhea or typhoid, Bhola!",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l014"
+    },
+    {
+     "who": "tommy",
+     "text": "একদম ঠিক! পানি ঠিকমতো ফোটালেই কলেরা, জন্ডিস আর ডায়রিয়ার জীবাণু মরে!",
+     "en": "Exactly! Boiling properly kills germs of cholera, jaundice, and diarrhea!",
+     "emotion": "calm",
+     "action": "cross",
+     "id": "l015"
+    },
+    {
+     "who": "bhola",
+     "text": "তাইলে কয় মিনিট ফুটাইলে জীবাণু সব সাফ হবে?",
+     "en": "Then for how many minutes should we boil to wipe out all germs?",
+     "emotion": "surprised",
+     "action": "scratch",
+     "id": "l016"
+    },
+    {
+     "who": "mini",
+     "text": "পানি টগবগ করে ফোটার পর অন্তত ৫ থেকে ১০ মিনিট আগুনে ফোটাতে হবে!",
+     "en": "Keep it boiling for at least 5 to 10 minutes after it starts bubbling!",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l017"
+    },
+    {
+     "who": "tommy",
+     "text": "তারপর পরিষ্কার পাত্রে ঢেকে রাখতে হবে, যাতে আবার ধুলা না পড়ে!",
+     "en": "Then keep it covered in a clean pot so dust doesn't fall in again!",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l018"
+    }
+   ]
+  },
+  {
+   "location": "bazaar",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "মেসে এত না ফুটিয়ে দোকান থেকে বড় নীল জার কিনে নিলেই তো ল্যাঠা চুকে!",
+     "en": "Instead of boiling, let's just buy those big blue water jars from shops!",
+     "emotion": "happy",
+     "action": "explain",
+     "id": "l019"
+    },
+    {
+     "who": "tommy",
+     "text": "খবরদার! ওইসব সস্তা জারের অনেকগুলোতে ওয়াসার নোংরা পানি ভরা থাকে!",
+     "en": "Don't you dare! Many of those cheap jars are filled with dirty supply water!",
+     "emotion": "angry",
+     "action": "what",
+     "id": "l020"
+    },
+    {
+     "who": "bhola",
+     "text": "অ্যাঁ! জারের পানিতেও বাটপারি?! বোতলে তো সুন্দর সিল লাগানো থাকে!",
+     "en": "What! Scams in jar water too?! But they have nice seals on the bottle!",
+     "emotion": "surprised",
+     "action": "shrug",
+     "id": "l021"
+    },
+    {
+     "who": "mini",
+     "text": "জাল সিল লাগানো খুব সহজ ভোলা। অনিরাপদ জার পানি খেয়ে বহু মানুষ মরছে!",
+     "en": "Fake seals are very easy, Bhola. Many people fall sick drinking unsafe jar water!",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l022"
+    },
+    {
+     "who": "tommy",
+     "text": "নিজের চোখে মেসের চুলায় ফোটানো পানির চেয়ে নিরাপদ আর কিছুই নাই!",
+     "en": "Nothing is safer than boiling water yourself on the mess stove!",
+     "emotion": "calm",
+     "action": "cross",
+     "id": "l023"
+    },
+    {
+     "who": "bhola",
+     "text": "আর যদি ফিল্টার দিয়ে ছাকি? ফিল্টারে কি জীবাণু বাঁচে?",
+     "en": "What if we use a filter? Do germs survive inside filters?",
+     "emotion": "confused",
+     "action": "scratch",
+     "id": "l024"
+    },
+    {
+     "who": "mini",
+     "text": "সাধারণ ফিল্টার শুধু ময়লা ছাকে, সব ব্যাকটেরিয়া মারতে ফোটানোই সেরা সমাধান!",
+     "en": "Basic filters only trap dirt; boiling is the best solution to kill all bacteria!",
+     "emotion": "calm",
+     "action": "stop",
+     "id": "l025"
+    },
+    {
+     "who": "tommy",
+     "text": "প্যাঁচাল বন্ধ করে সোজা মেসে চল, নিজে দাঁড়িয়ে তোকে দিয়ে পানি ফুটাব!",
+     "en": "Stop arguing and head to the mess! I will make you boil water yourself!",
+     "emotion": "angry",
+     "action": "point",
+     "id": "l026"
+    }
+   ]
+  },
+  {
+   "location": "rooftop",
+   "present": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "এই দেখো! ঘড়ি ধরে পুরো ১০ মিনিট ফুটিয়ে, ঠান্ডা করে ছাদে আনছি!",
+     "en": "Look! I boiled it for a full 10 minutes by the clock, cooled it, and brought it up!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l027"
+    },
+    {
+     "who": "tommy",
+     "text": "বাহ্ ভোলা! পেটের ঠেলায় আজকে তোর বুদ্ধির গোড়ায় জল পাইছে!",
+     "en": "Bravo Bhola! The stomach pain finally knocked some sense into you!",
+     "emotion": "laugh",
+     "action": "relief",
+     "id": "l028"
+    },
+    {
+     "who": "mini",
+     "text": "চমৎকার! এখন থেকে পানি সবসময় ঢেকে রাখবি আর পরিষ্কার গ্লাসে ঢেলে খাবি।",
+     "en": "Excellent! From now on, keep water covered and drink using clean glasses.",
+     "emotion": "happy",
+     "action": "point",
+     "id": "l029"
+    },
+    {
+     "who": "bhola",
+     "text": "আর কোনোদিন কাঁচা পানি নয়! সুস্থ থাকতে পানি ফুটাবোই! ঘ্যাঙর ঘ্যাং!",
+     "en": "Never raw water again! I will always boil water to stay healthy! Ghangor ghang!",
+     "emotion": "happy",
+     "action": "jump",
+     "id": "l030"
+    },
+    {
+     "who": "tommy",
+     "text": "রাস্তার খোলা শরবতের লোভও আজ থেকে ত্যাগ করলাম!",
+     "en": "I also swear off roadside open juices starting today!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l031"
+    },
+    {
+     "who": "mini",
+     "text": "পানির অপর নাম জীবন, তবে সেই পানি হতে হবে ১০০% বিশুদ্ধ!",
+     "en": "Water is another name for life, but that water must be 100% pure!",
+     "emotion": "happy",
+     "action": "sip",
+     "id": "l032"
+    },
+    {
+     "who": "tommy",
+     "text": "ভোলার পেট ভালো হইছে, এই খুশিতে এখন ঝালমুড়ি আর ফুটানো পানির পার্টি হোক!",
+     "en": "Bhola's tummy is cured! Let's celebrate with spicy puffed rice and boiled water!",
+     "emotion": "happy",
+     "action": "jump",
+     "id": "l033"
+    },
+    {
+     "who": "bhola",
+     "text": "হাহা! পার্টি হবে, কিন্তু পানির বোতল থাকবে খাঁটি ফুটানো পানিতে ভরা!",
+     "en": "Haha! Party on, but the bottles will only be filled with pure boiled water!",
+     "emotion": "laugh",
+     "action": "wave",
+     "id": "l034"
+    }
+   ],
+   "enter": []
+  }
+ ]
+}
