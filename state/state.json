@@ -255,11 +255,13 @@
    "playlist",
    "english_subs",
    "comment"
-  ]
+  ],
+  "comp1": []
  },
  "playlists": {
   "main": "PLSjKeeY1kT-k",
-  "travel": "PLclpvWRJSr_0"
+  "travel": "PLclpvWRJSr_0",
+  "compilation": "PLMuSr0j6kyrc"
  },
  "last_short_day": "2026-12-19",
  "shorts_today": {
@@ -532,5 +534,23 @@
  ],
  "used_places": [
   "sajek"
+ ],
+ "compilations": 1,
+ "last_compilation": "2026-12-19T13:03:53.786486+00:00",
+ "compilation_log": [
+  {
+   "k": 1,
+   "uploads": {
+    "youtube": "JqAgiUtCZbc",
+    "facebook": "1156975293883076"
+   },
+   "items": [
+    "20261215-0449",
+    "20261216-1203",
+    "20261216-1607",
+    "20261218-1404",
+    "20261219-1204"
+   ]
+  }
  ]
 }
