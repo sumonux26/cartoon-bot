@@ -1,0 +1,370 @@
+{
+ "title": "ফ্রিজের বাসি খাবার খেয়ে টমির এ কী হাল?! বাঁচার উপায় কী?",
+ "short_title": "ফ্রিজের বাসি খাবার খেলে কী হয়?!",
+ "short_titles": [
+  "১০ দিনের বাসি বিরিয়ানি খেয়ে টমি শেষ?!",
+  "ফ্রিজে খাবার রাখার মারাত্মক ৩টি ভুল!",
+  "ফ্রিজ কি আসলেই টাইম মেশিন?! ভোলার কাণ্ড!",
+  "বাসি খাবার চেনার সহজ উপায়!",
+  "কাঁচা মাংস আর মিষ্টি একসাথে রাখলে কী হয়?!",
+  "ফ্রিজের খাবার কতদিন পর্যন্ত খাওয়া নিরাপদ?"
+ ],
+ "thumb_text": "ফ্রিজে বাসি বিষ?!",
+ "lesson": "রান্না করা খাবার ফ্রিজে ৩-৪ দিনের বেশি রাখবেন না এবং কাঁচা ও রান্না খাবার আলাদা বক্সে রাখুন।",
+ "description": "মেসের ফ্রিজে রাখা ১০ দিনের বাসি বিরিয়ানি খেয়ে টমির পেটে শুরু হলো তুলকালাম! ফ্রিজ কি আসলেই খাবার চিরকাল ভালো রাখে? জানুন ফ্রিজে খাবার সংরক্ষণ ও বাসি খাবারের মারাত্মক বিপদ সম্পর্কে মিনি ও ভোলার মজার গল্পে।\n#FoodSafety #FridgeRules #BholaCartoons #BanglaCartoon #HealthTips",
+ "tags": [
+  "bangla cartoon",
+  "fridge food safety",
+  "stale food danger",
+  "bhola cartoon",
+  "bengali animation",
+  "funny cartoon dhaka",
+  "food poisoning bangla",
+  "health tips bangla",
+  "education comedy"
+ ],
+ "title_en": "Tommy Got Sick from Stale Food?! Fridge Rules You Must Know!",
+ "description_en": "Tommy eats 10-day-old biryani from the fridge and falls sick! Learn the essential food safety tips and fridge storage guidelines with Bhola, Tommy, and Mini in this hilarious educational cartoon.\n#BanglaAnimation #FoodSafety #ComedyCartoon #FridgeTips #DhakaLife",
+ "comment_q": "আপনি কি কখনো ফ্রিজের বাসি খাবার খেয়ে বিপদে পড়েছেন? কমেন্টে জানান!",
+ "short_scene": 0,
+ "scenes": [
+  {
+   "location": "mess_room",
+   "present": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "enter": [],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "tommy",
+     "text": "ওরে বাবারে! পেটের ভেতর ডিনামাইট ফাটতেছে রে ভোলা!",
+     "en": "Oh my god! It feels like dynamite exploding in my stomach, Bhola!",
+     "emotion": "panic",
+     "action": "head_hold",
+     "id": "l001"
+    },
+    {
+     "who": "bhola",
+     "text": "কী হইছে টমি ভাই? ফ্রিজের ওই স্পেশাল বিরিয়ানি খাইছো নাকি?!",
+     "en": "What happened Tommy bhai? Did you eat that special biryani from the fridge?!",
+     "emotion": "surprised",
+     "action": "point",
+     "id": "l002"
+    },
+    {
+     "who": "tommy",
+     "text": "হ! বাটি চেটেপুটে খাইছি! কবে রান্না করছিলি ওটা?!",
+     "en": "Yes! I licked the bowl clean! When did you cook that?!",
+     "emotion": "angry",
+     "action": "what",
+     "id": "l003"
+    },
+    {
+     "who": "bhola",
+     "text": "ওই তো, খালা গত মাসের পঁচিশ তারিখে দিয়া গেছিল!",
+     "en": "Well, the auntie gave it to us on the 25th of last month!",
+     "emotion": "happy",
+     "action": "shrug",
+     "id": "l004"
+    },
+    {
+     "who": "mini",
+     "text": "কী বললি ভোলা?! দশ দিন আগের বাসি বিরিয়ানি ফ্রিজে ফেলে রাখছিস?!",
+     "en": "What did you say Bhola?! You left 10-day-old stale biryani in the fridge?!",
+     "emotion": "surprised",
+     "action": "stop",
+     "id": "l005"
+    },
+    {
+     "who": "bhola",
+     "text": "আরে মিনি, ফ্রিজ মানে তো টাইম মেশিন! খাবার কি নষ্ট হয়?!",
+     "en": "Hey Mini, the fridge is a time machine! Can food ever spoil in there?!",
+     "emotion": "confused",
+     "action": "scratch",
+     "id": "l006"
+    },
+    {
+     "who": "tommy",
+     "text": "টাইম মেশিন না ছাই! আমারে সোজা হাসপাতালে পাঠাইতি তুই!",
+     "en": "Time machine my foot! You were about to send me straight to the hospital!",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l007"
+    }
+   ]
+  },
+  {
+   "location": "tea_stall",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "টমি ভাই, ডাক্তার তো স্যালাইন দিয়া বাঁচাইলো! রাগ কইরো না।",
+     "en": "Tommy bhai, the doctor saved you with saline! Don't be mad.",
+     "emotion": "sad",
+     "action": "wave",
+     "id": "l008"
+    },
+    {
+     "who": "tommy",
+     "text": "তোর ওই ফ্রিজের ভূতুরে খাবারের কথা ভাবলেই গা শিউরে ওঠে!",
+     "en": "Just thinking about that haunted fridge food gives me chills!",
+     "emotion": "angry",
+     "action": "cross",
+     "id": "l009"
+    },
+    {
+     "who": "mini",
+     "text": "ভোলার ধারণা ফ্রিজে রাখলেই খাবার অমর হয়ে যায়। এটা ভুল।",
+     "en": "Bhola thinks food becomes immortal once placed in the fridge. That's wrong.",
+     "emotion": "calm",
+     "action": "sip",
+     "id": "l010"
+    },
+    {
+     "who": "bhola",
+     "text": "তাইলে বরফ ঠান্ডা থাকলে ব্যাকটেরিয়া বাঁচে ক্যামনে?",
+     "en": "Then how does bacteria survive in ice-cold temperature?",
+     "emotion": "confused",
+     "action": "scratch",
+     "id": "l011"
+    },
+    {
+     "who": "mini",
+     "text": "ফ্রিজ ব্যাকটেরিয়ার বংশবৃদ্ধি থামায় না, শুধু ধীর করে দেয়।",
+     "en": "The fridge doesn't kill bacteria, it only slows down its growth.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l012"
+    },
+    {
+     "who": "tommy",
+     "text": "আর তুই তো ঢাকনা ছাড়া কাঁচা মাছের পাশে মিষ্টি রাইখা দিছিলি!",
+     "en": "And you kept uncovered sweets right next to raw fish!",
+     "emotion": "angry",
+     "action": "point",
+     "id": "l013"
+    },
+    {
+     "who": "bhola",
+     "text": "মিষ্টির ভিতর ইলিশের সুবাস আসবে বইলা ঢাকনা দেই নাই!",
+     "en": "I left it uncovered so the sweets would get an ilish flavor!",
+     "emotion": "happy",
+     "action": "shrug",
+     "id": "l014"
+    },
+    {
+     "who": "mini",
+     "text": "একে বলে ক্রস-কন্টামিনেশন! কাঁচা খাবারের জীবাণু রান্না খাবারে ছড়ায়।",
+     "en": "That's cross-contamination! Raw food germs spread to cooked food.",
+     "emotion": "surprised",
+     "action": "explain",
+     "id": "l015"
+    },
+    {
+     "who": "tommy",
+     "text": "তোর ওই আজব ফ্লেভারের জন্য পেটে বিশ্বযুদ্ধ বাঁধছিল!",
+     "en": "Because of your weird flavor, World War broke out in my stomach!",
+     "emotion": "panic",
+     "action": "head_hold",
+     "id": "l016"
+    },
+    {
+     "who": "bhola",
+     "text": "ইশশ, আমি তো ভাবছিলাম ফ্রিজে ঠান্ডা থাকলেই সব নিরাপদ!",
+     "en": "Oops, I genuinely thought cold fridge meant everything is safe!",
+     "emotion": "sad",
+     "action": "facepalm",
+     "id": "l017"
+    }
+   ]
+  },
+  {
+   "location": "bazaar",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "চলো, একবারে এক মাসের রান্না আর বাজার কইরা ফ্রিজে ঠাসি!",
+     "en": "Come on, let's cook a month's food and cram the fridge full!",
+     "emotion": "happy",
+     "action": "jump",
+     "id": "l018"
+    },
+    {
+     "who": "tommy",
+     "text": "আবার শুরু করলি?! ফ্রিজ কি মেসের গুদামঘর নাকি রে?!",
+     "en": "Starting again?! Is the fridge a mess warehouse or what?!",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l019"
+    },
+    {
+     "who": "mini",
+     "text": "খাবার ঠাসাঠাসি করলে ফ্রিজের ঠান্ডা বাতাস চলাচল করতে পারে না।",
+     "en": "Overcrowding the fridge prevents cold air from circulating properly.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l020"
+    },
+    {
+     "who": "bhola",
+     "text": "তাইলে খাবার ভালো রাখার আসল উপায়টা কী মিনি?",
+     "en": "Then what is the proper way to keep food fresh, Mini?",
+     "emotion": "confused",
+     "action": "point",
+     "id": "l021"
+    },
+    {
+     "who": "mini",
+     "text": "এয়ারটাইট বক্সে রাখবে, আর রান্না খাবার ৩-৪ দিনের বেশি নয়।",
+     "en": "Keep in airtight boxes, and cooked food no more than 3-4 days.",
+     "emotion": "calm",
+     "action": "show_phone",
+     "id": "l022"
+    },
+    {
+     "who": "tommy",
+     "text": "কাঁচা মাছ-মাংস নিচে রাখতে হবে, যাতে রক্ত অন্য খাবারে না পড়ে!",
+     "en": "Raw meat and fish must go at the bottom, so juices don't drip!",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l023"
+    },
+    {
+     "who": "bhola",
+     "text": "ঘ্যাঙর ঘ্যাং! তাইলে ঢাকনাওয়ালা বক্স কিনতে আগে দোকানে চলো!",
+     "en": "Ghangor ghang! Let's hit the store first to buy airtight boxes!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l024"
+    },
+    {
+     "who": "mini",
+     "text": "হ্যাঁ, আর বক্সে তারিখ লিখে রাখলে বাসি হওয়ার ঝুঁকি থাকে না।",
+     "en": "Yes, and labeling the date on boxes prevents eating expired food.",
+     "emotion": "happy",
+     "action": "point",
+     "id": "l025"
+    },
+    {
+     "who": "tommy",
+     "text": "আজকে থেকে আমাদের মেসের ফ্রিজ থাকবে পরিচ্ছন্ন ও ফ্রেশ!",
+     "en": "Starting today, our mess fridge will stay clean and fresh!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l026"
+    }
+   ]
+  },
+  {
+   "location": "rooftop",
+   "present": [
+    "mini",
+    "bhola",
+    "tommy"
+   ],
+   "enter": [],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "tommy",
+     "text": "আহ! ফ্রিজের সব বাসি-পচা আবর্জনা ফেলে দিলাম, কী শান্তি!",
+     "en": "Ah! Threw out all the rotten junk from the fridge, what peace!",
+     "emotion": "happy",
+     "action": "relief",
+     "id": "l027"
+    },
+    {
+     "who": "bhola",
+     "text": "আমার শখের পুরোনো আলুর দমটাও ফেলে দিলা টমি ভাই?!",
+     "en": "You even threw away my beloved old potato curry, Tommy bhai?!",
+     "emotion": "sad",
+     "action": "shrug",
+     "id": "l028"
+    },
+    {
+     "who": "tommy",
+     "text": "ওইটাতে ছত্রাক পইড়া নীল হয়ে গেছিল! মুখে দিলেই মরতি!",
+     "en": "It had grown blue mold on it! One bite would have ended you!",
+     "emotion": "angry",
+     "action": "what",
+     "id": "l029"
+    },
+    {
+     "who": "mini",
+     "text": "গরম খাবার সরাসরি ফ্রিজে ঢোকাবে না, ঠান্ডা করে রাখবে।",
+     "en": "Never put hot food directly in the fridge; let it cool first.",
+     "emotion": "calm",
+     "action": "sip",
+     "id": "l030"
+    },
+    {
+     "who": "bhola",
+     "text": "আর ডিপ ফ্রিজের মাংস একবার গলালে কি আবার জমানো যাবে?",
+     "en": "And once meat from the freezer is thawed, can it be refrozen?",
+     "emotion": "confused",
+     "action": "scratch",
+     "id": "l031"
+    },
+    {
+     "who": "mini",
+     "text": "কখনোই না! বারবার বরফ গলালে বিষাক্ত ব্যাকটেরিয়া বাড়ে।",
+     "en": "Never! Thawing and refreezing repeatedly causes bacteria to surge.",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l032"
+    },
+    {
+     "who": "tommy",
+     "text": "যাক, ভোলার মাথায় শেষমেশ একটু পরিষ্কার নিয়ম ঢুকলো!",
+     "en": "Well, at last some clean common sense entered Bhola's head!",
+     "emotion": "laugh",
+     "action": "none",
+     "id": "l033"
+    },
+    {
+     "who": "bhola",
+     "text": "ঘ্যাঙর ঘ্যাং! সঠিক নিয়মে ফ্রিজ চালাও, পেট ভালো রাখো!",
+     "en": "Ghangor ghang! Use the fridge the right way, keep your tummy healthy!",
+     "emotion": "happy",
+     "action": "jump",
+     "id": "l034"
+    }
+   ]
+  }
+ ]
+}
