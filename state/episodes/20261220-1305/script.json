@@ -1,0 +1,356 @@
+{
+ "title": "পাহাড়পুরে ভোলার ভ্লগ! ১২০০ বছরের দেওয়ালে এ কী কাণ্ড?!",
+ "short_title": "পাহাড়পুরে ভোলার মহাভুল!",
+ "short_titles": [
+  "১২০০ বছরের প্রাচীন দেওয়ালে এ কী করল ভোলা?!",
+  "পাহাড়পুরে টমির প্লাস্টিক কাণ্ড! রক্ষা করল কে?",
+  "সোমপুর বিহারের আসল রহস্য জানাল মিনি!",
+  "পাহাড়পুর ঘুরতে কত খরচ? ভোলার ট্রাভেল গাইড!",
+  "ঐতিহাসিক স্থানে ময়লা ফেললে কী শাস্তি?!",
+  "নওগাঁর বিখ্যাত প্যারা সন্দেশ পেয়ে টমির কাণ্ড!"
+ ],
+ "thumb_text": "১২০০ বছরের রহস্য!",
+ "lesson": "ঐতিহাসিক স্থান আমাদের দেশের গর্ব; সেখানে প্লাস্টিক বা ময়লা না ফেলে পরিচ্ছন্ন রাখা সবার দায়িত্ব।",
+ "description": "নওগাঁর প্রায় ১২০০ বছরের পুরোনো ইউনেস্কো বিশ্ব ঐতিহ্য পাহাড়পুর বৌদ্ধবিহারে ভোলা, মিনি ও টমির মজার ভ্রমণ ভ্লগ! ইতিহাস জানা, কম খরচে ঘোরার উপায় ও পরিবেশ রক্ষার বার্তা নিয়ে জমজমাট পর্ব।\n#Paharpur #TravelVlogBangla #NaogaonHeritage #BholaCartoon #BanglaAnimation",
+ "tags": [
+  "পাহাড়পুর বৌদ্ধবিহার",
+  "সোমপুর মহাবিহার নওগাঁ",
+  "ভোলার ভ্রমণ ভ্লগ",
+  "bangla cartoon",
+  "paharpur vlog",
+  "naogaon tour",
+  "bangla funny video",
+  "unesco world heritage bangladesh",
+  "educational cartoon bangla",
+  "pera sandesh naogaon"
+ ],
+ "title_en": "Bhola's Paharpur Vlog! Ancient Heritage Trouble?!",
+ "description_en": "Bhola, Mini, and Tommy explore the 1200-year-old Somapura Mahavihara in Naogaon! A fun-filled educational tour covering history, travel tips, and heritage preservation.\n#Paharpur #TravelVlogBangla #HeritagePreservation #BanglaCartoon #Animation",
+ "comment_q": "তোমরা কি কখনো নওগাঁর পাহাড়পুর বৌদ্ধবিহারে ঘুরতে গিয়েছ? কমেন্টে জানাও!",
+ "short_scene": 0,
+ "scenes": [
+  {
+   "location": "paharpur",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "tommy",
+     "text": "আরে ভোলা, ভ্লগের চক্করে তুই ১২০০ বছরের পুরোনো দেওয়ালে ধাক্কা দিলি তো!",
+     "en": "Hey Bhola, in your vlogging frenzy you almost crashed into a 1200-year-old wall!",
+     "emotion": "angry",
+     "action": "facepalm",
+     "id": "l001"
+    },
+    {
+     "who": "bhola",
+     "text": "হ্যালো বন্ধুরা! দেখুন, অল্পের জন্য ইতিহাস আর আমার নাক—দুটোই বেঁচে গেল!",
+     "en": "Hello friends! Look, by a whisker both history and my nose survived!",
+     "emotion": "panic",
+     "action": "phone",
+     "id": "l002"
+    },
+    {
+     "who": "mini",
+     "text": "সাবধানে হাঁটো ভোলা! এটা নওগাঁর বিখ্যাত পাহাড়পুর বৌদ্ধবিহার, ইউনেস্কো বিশ্ব ঐতিহ্য।",
+     "en": "Walk carefully Bhola! This is Naogaon's famous Paharpur Buddhist Vihara, a UNESCO World Heritage site.",
+     "emotion": "calm",
+     "action": "stop",
+     "id": "l003"
+    },
+    {
+     "who": "tommy",
+     "text": "বাপরে! ১২০০ বছর আগের ইট এখনও এত শক্ত?! আমি তো ভাবছিলাম মাটির ঢিবি!",
+     "en": "My god! 1200-year-old bricks are still so sturdy?! I thought it was just a dirt mound!",
+     "emotion": "surprised",
+     "action": "what",
+     "id": "l004"
+    },
+    {
+     "who": "bhola",
+     "text": "ঘ্যাঙর ঘ্যাং! বন্ধুরা, এই বিশাল পিরামিডের মতো মন্দিরটা একসময় পুরো এশিয়ায় সেরা ছিল!",
+     "en": "Ghangor ghang! Friends, this massive pyramid-like temple was once famous across all Asia!",
+     "emotion": "happy",
+     "action": "wave",
+     "id": "l005"
+    },
+    {
+     "who": "mini",
+     "text": "হ্যাঁ, অষ্টম শতকে পাল আমলে তৈরি সোমপুর মহাবিহার। সেই যুগে দেশ-বিদেশ থেকে জ্ঞানীরা পড়তে আসতেন।",
+     "en": "Yes, Somapura Mahavihara was built in the 8th century during the Pala era. Scholars came from afar to study here.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l006"
+    },
+    {
+     "who": "tommy",
+     "text": "জ্ঞানীরা আসতেন পড়ার জন্য, আর আমি আসছি বিখ্যাত প্যারা সন্দেশ খাওয়ার জন্য!",
+     "en": "Scholars came to study, and I have come to feast on the famous Pera Sandesh!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l007"
+    },
+    {
+     "who": "bhola",
+     "text": "টমি ভাই খাবার ছাড়া কিচ্ছু বোঝে না! চলুন বিহারের ভেতরটা ঘুরে দেখি!",
+     "en": "Tommy bro cares about nothing but food! Let's go explore inside the vihara!",
+     "emotion": "laugh",
+     "action": "point",
+     "id": "l008"
+    }
+   ]
+  },
+  {
+   "location": "paharpur",
+   "present": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "enter": [],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "বন্ধুরা দেখো! দেওয়ালে পোড়ামাটির ফলক! হাতি, হরিণ কত রকমের নকশা আঁকা!",
+     "en": "Look friends! Terracotta plaques on the walls! Carvings of elephants, deer, and patterns!",
+     "emotion": "surprised",
+     "action": "point",
+     "id": "l009"
+    },
+    {
+     "who": "mini",
+     "text": "এগুলোকেই বলে টেরাকোটা। প্রাচীন বাংলার সাধারণ মানুষ ও পশুপাখির জীবনের নিখুঁত ছবি।",
+     "en": "These are called terracotta. Vivid depictions of the daily lives of ancient Bengal's people and animals.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l010"
+    },
+    {
+     "who": "tommy",
+     "text": "ঘুরতে ঘুরতে রোদে আমার পানির পিপাসা পেয়ে গেল!",
+     "en": "Walking in the sun has made me terribly thirsty!",
+     "emotion": "calm",
+     "action": "shrug",
+     "id": "l011"
+    },
+    {
+     "who": "tommy",
+     "text": "চিপসের প্যাকেট শেষ! এই নাও প্যাকেট, দিলাম ছুঁড়ে ফেলে!",
+     "en": "Finished my chips! Here goes the wrapper, tossing it right here!",
+     "emotion": "happy",
+     "action": "jump",
+     "id": "l012"
+    },
+    {
+     "who": "mini",
+     "text": "খবরদার টমি! বিশ্ব ঐতিহ্যের জায়গায় প্লাস্টিক ফেলা চরম অন্যায় ও আইনত দণ্ডনীয়!",
+     "en": "Stop it Tommy! Littering plastic in a World Heritage site is a serious offense and punishable by law!",
+     "emotion": "angry",
+     "action": "stop",
+     "id": "l013"
+    },
+    {
+     "who": "bhola",
+     "text": "সর্বনাশ! ক্যামেরা চালু ছিল, ভিউয়ার্সরা তো টমি ভাইকে আনফ্রেন্ড করে দেবে!",
+     "en": "Disaster! The camera was rolling, our viewers will unfriend Tommy bro!",
+     "emotion": "panic",
+     "action": "facepalm",
+     "id": "l014"
+    },
+    {
+     "who": "tommy",
+     "text": "ইশ, সরি রে মিনি! খেয়াল ছিল না। ডাস্টবিন কোথায় রে ভোলা?",
+     "en": "Oh, sorry Mini! I wasn't thinking. Where is the trash bin, Bhola?",
+     "emotion": "sad",
+     "action": "head_hold",
+     "id": "l015"
+    },
+    {
+     "who": "mini",
+     "text": "ঐ যে কোণায় ময়লার ঝুড়ি। প্রাচীন ঐতিহ্য টিকিয়ে রাখার দায়িত্ব আমাদের সবার।",
+     "en": "Over there in the corner. Protecting our ancient heritage is the duty of all citizens.",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l016"
+    },
+    {
+     "who": "bhola",
+     "text": "একদম ঠিক! নিজের ময়লা নির্দিষ্ট পাত্রে ফেলুন, পরিবেশ সুন্দর রাখুন!",
+     "en": "Spot on! Always dispose of your trash in designated bins and keep nature clean!",
+     "emotion": "happy",
+     "action": "explain",
+     "id": "l017"
+    }
+   ]
+  },
+  {
+   "location": "paharpur",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "বন্ধুরা জানতে চাচ্ছে, ঢাকা থেকে এখানে কীভাবে সহজে ও কম খরচে আসা যায়?",
+     "en": "Our friends want to know, how to get here from Dhaka comfortably on a budget?",
+     "emotion": "happy",
+     "action": "phone",
+     "id": "l018"
+    },
+    {
+     "who": "mini",
+     "text": "খুব সোজা! ট্রেনে সান্তাহার বা জয়পুরহাট নেমে সিএনজি বা বাসে সরাসরি পাহাড়পুর।",
+     "en": "Very easy! Take a train to Santahar or Joypurhat, then take a CNG or bus straight to Paharpur.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l019"
+    },
+    {
+     "who": "tommy",
+     "text": "আর যারা রাতে থাকতে চায়? তাদের ব্যবস্থা কী?",
+     "en": "And what about travelers wanting an overnight stay? What options exist?",
+     "emotion": "confused",
+     "action": "cross",
+     "id": "l020"
+    },
+    {
+     "who": "mini",
+     "text": "নওগাঁ শহর বা জয়পুরহাটে ভালো আবাসিক হোটেল আছে। সরকারি রেস্টহাউজও পাওয়া যায়।",
+     "en": "Naogaon town and Joypurhat have good hotels. Government guest houses are also an option.",
+     "emotion": "calm",
+     "action": "sip",
+     "id": "l021"
+    },
+    {
+     "who": "tommy",
+     "text": "আর সবচেয়ে জরুরি তথ্য—নওগাঁর বিখ্যাত প্যারা সন্দেশ কখন খাওয়াবি ভোলা?!",
+     "en": "And the most vital question—when are you treating us to Naogaon's famous Pera Sandesh, Bhola?!",
+     "emotion": "happy",
+     "action": "point",
+     "id": "l022"
+    },
+    {
+     "who": "bhola",
+     "text": "আরে ক্ষিধা তো আমারও লাগছে! কিন্তু টিকিট কাউন্টারের নিয়মটা দর্শকদের বলে নেই আগে।",
+     "en": "Hey, I'm hungry too! But let me explain the ticket counter guidelines to the viewers first.",
+     "emotion": "confused",
+     "action": "scratch",
+     "id": "l023"
+    },
+    {
+     "who": "mini",
+     "text": "হ্যাঁ, বিহার আর জাদুঘরের টিকিটের মূল্য খুবই কম। তবে বন্ধের দিন জেনে আসা ভালো।",
+     "en": "Yes, tickets for the vihara and museum are very affordable. Do check the weekly closing day beforehand.",
+     "emotion": "calm",
+     "action": "show_phone",
+     "id": "l024"
+    },
+    {
+     "who": "tommy",
+     "text": "তাহলে এবার মিষ্টির দোকানে চলো! আমার পেট ডাকছে!",
+     "en": "Then let's dash to the sweet shop now! My stomach is rumbling!",
+     "emotion": "happy",
+     "action": "relief",
+     "id": "l025"
+    }
+   ]
+  },
+  {
+   "location": "paharpur",
+   "present": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "enter": [],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "বন্ধুরা, জাদুঘরে পাহাড়পুরের পুরোনো মূর্তি আর মুদ্রা দেখে মনটা ভরে গেল!",
+     "en": "Friends, seeing the ancient idols and coins in the museum was an absolute delight!",
+     "emotion": "happy",
+     "action": "phone",
+     "id": "l026"
+    },
+    {
+     "who": "mini",
+     "text": "মনে রেখো, রোদে ঘুরলে ছাতা আর পানির বোতল সাথে রাখা দরকার। আর জুতো পরে দেওয়াল ডিঙানো নিষেধ।",
+     "en": "Remember, carry an umbrella and water bottle in the sun. And never climb the ancient walls with shoes on.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l027"
+    },
+    {
+     "who": "tommy",
+     "text": "আর ফেরার পথে এক কেজি খাঁটি প্যারা সন্দেশ নিতে যেন ভুল না হয়!",
+     "en": "And on the way back home, never forget to pack a box of authentic Pera Sandesh!",
+     "emotion": "happy",
+     "action": "point",
+     "id": "l028"
+    },
+    {
+     "who": "bhola",
+     "text": "ঘ্যাঙর ঘ্যাং! প্রাচীন বাংলার গর্ব পাহাড়পুর, একবার হলেও সবার ঘুরে যাওয়া উচিত!",
+     "en": "Ghangor ghang! Paharpur is the pride of ancient Bengal, everyone should visit at least once!",
+     "emotion": "happy",
+     "action": "jump",
+     "id": "l029"
+    },
+    {
+     "who": "tommy",
+     "text": "আর ঘুরতে এসে যেখানে সেখানে চিপসের খোসা ফেললে মিনি আপা কান মলে দেবে!",
+     "en": "And if you litter chips wrappers around here, Mini sister will twist your ears!",
+     "emotion": "laugh",
+     "action": "cheer",
+     "id": "l030"
+    },
+    {
+     "who": "mini",
+     "text": "কান শুধু মলবো না, ভিডিওতে লাইভ দেখিয়ে দেব!",
+     "en": "I won't just twist ears, I'll broadcast your mischief live on video!",
+     "emotion": "laugh",
+     "action": "point",
+     "id": "l031"
+    },
+    {
+     "who": "bhola",
+     "text": "আজকের মতো বিদায় বন্ধুরা! চ্যানেলটা সাবস্ক্রাইব করে সাথে থেকো! টা-টা!",
+     "en": "That wraps up our vlog today friends! Subscribe to our channel and stay connected! Bye-bye!",
+     "emotion": "happy",
+     "action": "wave",
+     "id": "l032"
+    }
+   ]
+  }
+ ],
+ "series": "travel"
+}
