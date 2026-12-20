@@ -1,0 +1,379 @@
+{
+ "title": "শীতে গোসল না করার ফাঁদ! ভোলার গরম পানির কাণ্ড!",
+ "short_title": "শীতে ভোলার গোসল ভীতি!",
+ "short_titles": [
+  "শীতে ৫ দিন গোসল ছাড়া ভোলা?!",
+  "হিটার রডে হাত দিয়ে একি করল?!",
+  "শীতে গোসল করতে গিয়ে ভোলার চিৎকার!",
+  "গিজারের বিল বাঁচাতে ভোলার বুদ্ধি!",
+  "বরফ পানিতে ভোলার গোসল আতঙ্ক!",
+  "শীতে নিরাপদে গোসল করার সহজ উপায়!"
+ ],
+ "thumb_text": "শীতে গোসল মিস?!",
+ "lesson": "শীতে সস্তা হিটার এড়িয়ে চলুন এবং বৈদ্যুতিক শক এড়াতে গিজার অফ করে কুসুম গরম পানি ব্যবহার করুন।",
+ "description": "শীতের হিম ঠান্ডা পানিতে গোসল করতে গিয়ে ভোলার নাজেহাল অবস্থা! বিদ্যুৎ বিল আর ঠাণ্ডার ভয়ে ভোলা সস্তা ওয়াটার হিটার ব্যবহার করতে গেলে টমি ও মিনি তাকে দুর্ঘটনার হাত থেকে বাঁচায় এবং শীতে নিরাপদে পানি গরমের সঠিক নিয়ম শেখায়।\n#WinterTips #BholaTommyMini #BanglaAnimation #WinterShower #SafetyFirst",
+ "tags": [
+  "bangla cartoon",
+  "bhola cartoon",
+  "winter bath tips bangla",
+  "winter comedy cartoon",
+  "geyser safety bangla",
+  "bangla funny video",
+  "dhaka cartoon",
+  "bangla educational cartoon",
+  "winter animation bangla"
+ ],
+ "title_en": "Bhola's Winter Shower Phobia! Hot Water Chaos!",
+ "description_en": "Terrified of cold winter showers, Bhola tries dangerous tricks to heat water cheaply! Mini and Tommy step in to teach him safe ways to shower and save power in winter.\n#WinterHacks #BanglaCartoon #FunnyAnimation #WinterStruggles #SafetyTips",
+ "comment_q": "শীতের দিনে তোমরা সত্যি করে বলো তো, কয়দিন পর পর গোসল করো?",
+ "short_scene": 0,
+ "scenes": [
+  {
+   "location": "mess_room",
+   "present": [
+    "mini",
+    "bhola"
+   ],
+   "enter": [
+    "tommy"
+   ],
+   "order": [
+    "mini",
+    "bhola",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "ওরে বাবারে! বরফ গলানো ঠান্ডা পানি! আমার আঙুল তো অবশ হয়ে গেছে!",
+     "en": "Oh father! Ice-cold water! My finger is completely numb!",
+     "emotion": "panic",
+     "action": "jump",
+     "id": "l001"
+    },
+    {
+     "who": "tommy",
+     "text": "সকাল সকাল এই চিল্লানি কিসের রে ভোলা?! মেসের ছাদ ফাটিয়ে ফেলবি?",
+     "en": "What's with this morning shouting, Bhola?! Will you break the roof?",
+     "emotion": "angry",
+     "action": "what",
+     "id": "l002"
+    },
+    {
+     "who": "mini",
+     "text": "ভোলা নিশ্চয়ই পাঁচ দিন পর গোসলের দুঃসাহস দেখানোর ট্রাই করছে!",
+     "en": "Bhola is probably daring to take a shower after five whole days!",
+     "emotion": "calm",
+     "action": "sip",
+     "id": "l003"
+    },
+    {
+     "who": "bhola",
+     "text": "ট্রাই করে দেখি পানি না, যেন বরফের ছুরি! গায়ে ঢাললে হার্ট অ্যাটাক হবে!",
+     "en": "I tried and felt it's not water, it's ice knives! Pouring it will cause a heart attack!",
+     "emotion": "sad",
+     "action": "shrug",
+     "id": "l004"
+    },
+    {
+     "who": "tommy",
+     "text": "এই জন্য তুই চারটা সোয়েটার পরে আস্তর দিয়ে ঘুরছিস? গন্ধে তো টেকা দায়!",
+     "en": "Is that why you're walking around wrapped in four sweaters? The smell is unbearable!",
+     "emotion": "angry",
+     "action": "point",
+     "id": "l005"
+    },
+    {
+     "who": "bhola",
+     "text": "গুmetaগলে দেখলাম শীতে বেশি গোসল করলে নাকি আয়ু কমে যায়!",
+     "en": "I saw on Google that bathing too much in winter reduces lifespan!",
+     "emotion": "confused",
+     "action": "phone",
+     "id": "l006"
+    },
+    {
+     "who": "mini",
+     "text": "আয়ু না, তোর আশেপাশের মানুষের আয়ু কমবে দুর্গন্ধের ঠেলায়! যা, গোসল কর!",
+     "en": "Not lifespan, people around you will lose lifespan from your stench! Go shower!",
+     "emotion": "laugh",
+     "action": "point",
+     "id": "l007"
+    },
+    {
+     "who": "bhola",
+     "text": "না ভাই! আজ যদি গরম পানি না পাই, আমি গঙ্গাজলেও হাত দেব না!",
+     "en": "No way, bro! If I don't get hot water today, I won't even touch holy water!",
+     "emotion": "panic",
+     "action": "wave",
+     "id": "l008"
+    }
+   ]
+  },
+  {
+   "location": "tea_stall",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "মামা, চা দাও! শোনো, আমি গরম পানি নিয়ে এক ফাটাফাটি বুদ্ধি বের করেছি!",
+     "en": "Uncle, tea please! Listen, I've come up with a brilliant idea for hot water!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l009"
+    },
+    {
+     "who": "tommy",
+     "text": "কী বুদ্ধি? আবার মেসের গিজারটা চব্বিশ ঘণ্টা অন করে রাখবি নাকি?",
+     "en": "What idea? Gonna leave the mess geyser on twenty-four hours again?",
+     "emotion": "confused",
+     "action": "cross",
+     "id": "l010"
+    },
+    {
+     "who": "mini",
+     "text": "গত মাসে গিজারের চোটে কিন্তু তিন হাজার টাকা বাড়তি কারেন্ট বিল এসেছে!",
+     "en": "Remember, extra three thousand taka power bill came last month due to the geyser!",
+     "emotion": "calm",
+     "action": "sip",
+     "id": "l011"
+    },
+    {
+     "who": "bhola",
+     "text": "আরে না! ফুটপাত থেকে সস্তায় একটা ওয়াটার হিটার রড এনে বালতিতে ফেলে রাখব!",
+     "en": "Oh no! I'll buy a cheap immersion heater rod from the pavement and drop it in the bucket!",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l012"
+    },
+    {
+     "who": "tommy",
+     "text": "তুই কি পাগল হয়ে গেছিস ভোলা?! ওইসব সস্তা রডে তো কারেন্ট শক মারে!",
+     "en": "Have you gone mad, Bhola?! Those cheap rods give severe electric shocks!",
+     "emotion": "panic",
+     "action": "what",
+     "id": "l013"
+    },
+    {
+     "who": "bhola",
+     "text": "শক মারে মানে? পানি গরম হচ্ছে কি না আঙুল দিয়ে দেখতে হয় না?",
+     "en": "Shocks? Don't we test with a finger to see if the water is hot?",
+     "emotion": "surprised",
+     "action": "scratch",
+     "id": "l014"
+    },
+    {
+     "who": "mini",
+     "text": "ভুলেও না! প্লাগ লাগানো অবস্থায় পানিতে হাত দিলে সোজা যমপুরী পৌঁছাবি!",
+     "en": "Never ever! Touching water while plugged in will send you straight to heaven!",
+     "emotion": "panic",
+     "action": "stop",
+     "id": "l015"
+    },
+    {
+     "who": "tommy",
+     "text": "এই ব্যাঙ তো শীতে বাঁচার লোভে সুইসাইড করার ব্যবস্থা পাকা করে ফেলছিল!",
+     "en": "This frog was arranging suicide just to escape the winter cold!",
+     "emotion": "angry",
+     "action": "head_hold",
+     "id": "l016"
+    },
+    {
+     "who": "bhola",
+     "text": "হায় হায়! তাহলে কম খরচে নিরাপদে গরম পানি কীভাবে করব রে ভাই?!",
+     "en": "Oh no! Then how do I get hot water safely on a low budget, bro?!",
+     "emotion": "panic",
+     "action": "facepalm",
+     "id": "l017"
+    }
+   ]
+  },
+  {
+   "location": "rooftop",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "ছাদে বালতি ভরে সারা দুপুর রোদে রেখেছিলাম, ভাবলাম পানি ফুটবে!",
+     "en": "I kept a bucket full of water in the sun all afternoon, hoping it would boil!",
+     "emotion": "sad",
+     "action": "point",
+     "id": "l018"
+    },
+    {
+     "who": "tommy",
+     "text": "তো? পানি কি গরম হয়েছে? ধোঁয়া উঠছে নাকি?",
+     "en": "So? Did the water get warm? Is steam rising?",
+     "emotion": "confused",
+     "action": "shrug",
+     "id": "l019"
+    },
+    {
+     "who": "bhola",
+     "text": "ধোঁয়া তো দূরের কথা! একঝাঁক পায়রা এসে গোসল করে পানি বরফ বানিয়ে গেছে!",
+     "en": "Steam is far away! A flock of pigeons bathed and made it freezing cold!",
+     "emotion": "sad",
+     "action": "scratch",
+     "id": "l020"
+    },
+    {
+     "who": "mini",
+     "text": "শীতের দুপুরের রোদে পানি কোনোদিন ফুটবে রে বোকা ভোলা?",
+     "en": "Will water ever boil in mild winter afternoon sun, silly Bhola?",
+     "emotion": "laugh",
+     "action": "none",
+     "id": "l021"
+    },
+    {
+     "who": "tommy",
+     "text": "তোকে আর কত সহ্য করব? এখন যদি গোসল না করিস, তোকে মেসে ঢুকতে দেব না!",
+     "en": "How much longer will I tolerate you? If you don't shower now, I won't let you in!",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l022"
+    },
+    {
+     "who": "bhola",
+     "text": "ঠান্ডা পানিতে মরতে পারব না টমি! কোনো বুদ্ধি দে মিনি, বাঁচা আমায়!",
+     "en": "I can't die in cold water Tommy! Give me an idea Mini, save me!",
+     "emotion": "panic",
+     "action": "wave",
+     "id": "l023"
+    },
+    {
+     "who": "mini",
+     "text": "খুব সোজা হিসাব! অতিরিক্ত বিল আর কারেন্ট শক ছাড়াই সুন্দর গোসল হবে।",
+     "en": "It's very simple! You'll get a great shower without extra bills or electric shocks.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l024"
+    },
+    {
+     "who": "bhola",
+     "text": "সত্যি?! কীভাবে মিনি? তাড়াতাড়ি বল!",
+     "en": "Really?! How, Mini? Tell me quickly!",
+     "emotion": "surprised",
+     "action": "jump",
+     "id": "l025"
+    },
+    {
+     "who": "mini",
+     "text": "আগে মেসে চল, তোকে শীতে গোসল আর বিদ্যুৎ বাঁচানোর আসল নিয়ম শিখাই!",
+     "en": "First come to the mess, let me teach you the real rules of winter bathing and saving power!",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l026"
+    }
+   ]
+  },
+  {
+   "location": "mess_room",
+   "present": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "enter": [],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "mini",
+     "text": "শোন ভোলা, গিজার থাকলে গোসলের মাত্র পনেরো মিনিট আগে অন করবি।",
+     "en": "Listen Bhola, if using a geyser, turn it on only fifteen minutes before bathing.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l027"
+    },
+    {
+     "who": "tommy",
+     "text": "আর বাথরুমে ঢোকার আগেই গিজারের মেইন সুইচ অবশ্যই বন্ধ করবি!",
+     "en": "And you must turn off the geyser's main switch before stepping into the bathroom!",
+     "emotion": "calm",
+     "action": "cross",
+     "id": "l028"
+    },
+    {
+     "who": "bhola",
+     "text": "সুইচ বন্ধ করব কেন? পানি ঠান্ডা হয়ে যাবে না?",
+     "en": "Why turn off the switch? Won't the water turn cold?",
+     "emotion": "confused",
+     "action": "scratch",
+     "id": "l029"
+    },
+    {
+     "who": "mini",
+     "text": "বালতিতে গরম পানি থাকবে, কিন্তু ভেতরে হিটিং লাইনে শর্ট সার্কিটের ঝুঁকি থাকবে না!",
+     "en": "Water in the bucket stays hot, but there's zero risk of short-circuit shock!",
+     "emotion": "calm",
+     "action": "stop",
+     "id": "l030"
+    },
+    {
+     "who": "tommy",
+     "text": "আর ফুটন্ত পানি দিবি না! হালকা কুসুম গরম পানিতে ত্বকও ভালো থাকে।",
+     "en": "And don't use boiling water! Lukewarm water is also good for your skin.",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l031"
+    },
+    {
+     "who": "mini",
+     "text": "গোসলের আগে একটু লাফালাফি করে শরীর গরম করবি, আর পানি প্রথমে পায়ে ঢালবি!",
+     "en": "Warm up by jumping a bit before bathing, and pour water on your feet first!",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l032"
+    },
+    {
+     "who": "bhola",
+     "text": "ঘ্যাঙর ঘ্যাং! এই তো দিব্যি আরাম লাগছে, কোনো ঠান্ডাই নাই!",
+     "en": "Ghangor ghang! This feels so comfortable, no cold at all!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l033"
+    },
+    {
+     "who": "tommy",
+     "text": "যাক বাবা! মেসটা শেষমেশ বিষাক্ত গন্ধ থেকে মুক্তি পেল!",
+     "en": "Thank goodness! The mess is finally freed from toxic smells!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l034"
+    },
+    {
+     "who": "bhola",
+     "text": "কাল থেকে আমিও প্রতিদিন শীতে কুসুম গরম পানিতেই গোসল করব!",
+     "en": "From tomorrow, I too will shower every day with lukewarm water!",
+     "emotion": "laugh",
+     "action": "jump",
+     "id": "l035"
+    }
+   ]
+  }
+ ]
+}
