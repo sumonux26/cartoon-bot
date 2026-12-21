@@ -1,0 +1,369 @@
+{
+ "title": "লোকাল বাসে ভোলার পকেট সাফ! বাঁচার উপায় কী?!",
+ "short_title": "বাসে ভোলার পকেটমার!",
+ "short_titles": [
+  "বাসে ভোলার পকেট সাফ?!",
+  "পকেটমার চেনার গোপন ট্রিক!",
+  "কার্ডের পিন লিখে রাখলে কী হয়?!",
+  "লোকাল বাসের ধাক্কাধাক্কির রহস্য!",
+  "পকেটমার থেকে বাঁচার ৫ নিয়ম!",
+  "ভিড়ে ফোন বাঁচানোর সেরা উপায়!"
+ ],
+ "thumb_text": "ভোলার পকেট সাফ!",
+ "lesson": "ভিড়ে ব্যাগ বুকে রাখুন, কার্ডের পিন মুখস্থ রাখুন আর ধাক্কাধাক্কিতে সতর্ক থাকুন।",
+ "description": "লোকাল বাস বা ট্রেনে চলার সময় কীভাবে পকেটমারদের ফাঁদ থেকে নিজের মানিব্যাগ ও মোবাইল ফোন নিরাপদে রাখবেন? দেখুন ভোলার মজার ও শিক্ষণীয় কাণ্ড!\n\n#BanglaCartoon #BholaTommyMini #PublicTransport #Awareness #DhakaLife",
+ "tags": [
+  "bangla cartoon",
+  "bhola tommy mini",
+  "pocketmar theke sabdhan",
+  "dhaka local bus",
+  "safety tips bangla",
+  "funny cartoon animation",
+  "comedy bangla",
+  "bus travel tips"
+ ],
+ "title_en": "Bhola Pickpocketed on Local Bus! How to Stay Safe?!",
+ "description_en": "Learn how to protect your phone and wallet from pickpockets in crowded buses and trains through Bhola's hilarious mishap!\n\n#BanglaCartoon #BholaTommyMini #PickpocketAlert #DhakaBus #Awareness",
+ "comment_q": "বাস বা ট্রেনে আপনার কখনো পকেটমার বা ফোন চুরির অভিজ্ঞতা হয়েছে? কমেন্টে জানান!",
+ "short_scene": 0,
+ "scenes": [
+  {
+   "location": "tea_stall",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "সর্বনাশ হয়ে গেছে রে! আমার মানিব্যাগ আর নতুন ফোন দুইটাই হাওয়া!",
+     "en": "Everything is ruined! My wallet and new phone are both gone!",
+     "emotion": "panic",
+     "action": "jump",
+     "id": "l001"
+    },
+    {
+     "who": "tommy",
+     "text": "কী বলিস?! এইমাত্র তো বাজার থেকে বের হলি, এত তাড়াতাড়ি গেল কই?!",
+     "en": "What?! You just left the bazaar, where did it go so fast?!",
+     "emotion": "surprised",
+     "action": "what",
+     "id": "l002"
+    },
+    {
+     "who": "bhola",
+     "text": "লোকাল বাসে এক সেকেন্ডের ধাক্কাধাক্কি, নেমেই দেখি পকেট পুরো ফাঁকা!",
+     "en": "Just a second of shoving on the local bus, and I stepped off to empty pockets!",
+     "emotion": "sad",
+     "action": "facepalm",
+     "id": "l003"
+    },
+    {
+     "who": "mini",
+     "text": "আহাজারি পরে কর ভোলা, মানিব্যাগে কি এটিএম কার্ড আর এনআইডি ছিল?",
+     "en": "Lament later Bhola, were your ATM card and NID inside the wallet?",
+     "emotion": "calm",
+     "action": "sip",
+     "id": "l004"
+    },
+    {
+     "who": "bhola",
+     "text": "সব ছিল! এমনকী আমার ডেবিট কার্ডের পিন নম্বরও কাগজে লিখে ব্যাগে রাখছিলাম!",
+     "en": "Everything! Even my debit card PIN was written on a paper inside!",
+     "emotion": "panic",
+     "action": "scratch",
+     "id": "l005"
+    },
+    {
+     "who": "tommy",
+     "text": "তুই একটা আস্ত হাঁদারাম! পিন নম্বর কেউ মানিব্যাগে লিখে রাখে?!",
+     "en": "You complete fool! Who writes their PIN number inside a wallet?!",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l006"
+    },
+    {
+     "who": "mini",
+     "text": "টমি, চেঁচামেচি বন্ধ কর! আগে কার্ড ব্লক করতে হবে, বুথে চল!",
+     "en": "Tommy, stop shouting! We must block the card first, let's go to the booth!",
+     "emotion": "calm",
+     "action": "stop",
+     "id": "l007"
+    },
+    {
+     "who": "bhola",
+     "text": "চলো চলো, আমার জমানো টাকাগুলো যেন না তোলে!",
+     "en": "Let's go, let's go, before they withdraw my savings!",
+     "emotion": "panic",
+     "action": "wave",
+     "id": "l008"
+    }
+   ]
+  },
+  {
+   "location": "atm_booth",
+   "present": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "enter": [],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "mini",
+     "text": "আমি হেল্পলাইনে ফোন দিয়ে ভোলার কার্ড সাময়িকভাবে লক করিয়ে দিয়েছি।",
+     "en": "I called the helpline and temporarily locked Bhola's card.",
+     "emotion": "calm",
+     "action": "show_phone",
+     "id": "l009"
+    },
+    {
+     "who": "tommy",
+     "text": "উফ বাঁচা গেল! কিন্তু তোর সিম কার্ডও তো চোরের হাতে চলে গেল!",
+     "en": "Phew, what a relief! But your SIM card is also with the thief!",
+     "emotion": "panic",
+     "action": "relief",
+     "id": "l010"
+    },
+    {
+     "who": "bhola",
+     "text": "সিম নিয়ে কী করবে? সিম দিয়ে তো আর চাল-ডাল কেনা যায় না!",
+     "en": "What will they do with the SIM? You can't buy groceries with a SIM!",
+     "emotion": "confused",
+     "action": "shrug",
+     "id": "l011"
+    },
+    {
+     "who": "mini",
+     "text": "তোর সব ওটিপি তো ওই সিমে আসবে! বিকাশ-নগদ হ্যাক করে টাকা সরাবে!",
+     "en": "All your OTPs will come to that SIM! They'll hack MFS apps and take the money!",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l012"
+    },
+    {
+     "who": "tommy",
+     "text": "ভোলা তো মহা পণ্ডিত! চোরকে একদম থালায় সাজিয়ে সব দিয়ে এসেছে!",
+     "en": "Bhola is a genius! He served everything to the thief on a silver platter!",
+     "emotion": "angry",
+     "action": "cross",
+     "id": "l013"
+    },
+    {
+     "who": "bhola",
+     "text": "আমি তো ভিড়ের মধ্যে পেছনের পকেটে মানিব্যাগ রাখছিলাম রে ভাই...",
+     "en": "Brother, I just kept the wallet in my back pocket in the crowd...",
+     "emotion": "sad",
+     "action": "scratch",
+     "id": "l014"
+    },
+    {
+     "who": "mini",
+     "text": "কাস্টমার কেয়ারে কল দিয়ে সিমটাও বন্ধ করাও এখনই। মেসের ঘরে চল।",
+     "en": "Call customer care and block the SIM right now. Let's head to the mess.",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l015"
+    },
+    {
+     "who": "tommy",
+     "text": "আর থানায় একটা জিডি করতে হবে, নইলে সিম দিয়ে ক্রাইম হলে তুই ফেঁসে যাবি!",
+     "en": "And file a GD at the police station, or you'll be framed if crimes happen with that SIM!",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l016"
+    }
+   ]
+  },
+  {
+   "location": "mess_room",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "জিডি করা আর সিম ব্লক করা শেষ। কিন্তু ভাই, চোরটা নিল কীভাবে?",
+     "en": "Filing GD and blocking SIM are done. But bro, how did the thief take it?",
+     "emotion": "calm",
+     "action": "phone",
+     "id": "l017"
+    },
+    {
+     "who": "mini",
+     "text": "পকেটমাররা কখনো একা কাজ করে না, ওরা পুরো একটা টিম নিয়ে নামে।",
+     "en": "Pickpockets never work alone, they operate as a whole team.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l018"
+    },
+    {
+     "who": "tommy",
+     "text": "হ্যাঁ! একজন গায়ে পড়ে ধাক্কা দেবে, আরেকজন পায়ের ওপর পা তুলে ঝগড়া বাঁধাবে!",
+     "en": "Yes! One pushes into you, another steps on your foot and starts an argument!",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l019"
+    },
+    {
+     "who": "bhola",
+     "text": "আরে ঠিক এইটাই হইছিল! দরজায় একজন আমার পায়ের জুতা মাড়ায়া দিছিল!",
+     "en": "Wait, that's exactly what happened! Someone stepped on my shoe at the door!",
+     "emotion": "surprised",
+     "action": "jump",
+     "id": "l020"
+    },
+    {
+     "who": "mini",
+     "text": "আর তুই যখন ঝগড়া দেখতে ব্যস্ত ছিলি, আরেকজন সুড়সুড় করে পকেট সাফ করেছে!",
+     "en": "And while you were distracted by the dispute, another smoothly emptied your pocket!",
+     "emotion": "laugh",
+     "action": "point",
+     "id": "l021"
+    },
+    {
+     "who": "tommy",
+     "text": "বাসে বা ট্রেনে ওঠার সময় গেটে যে জটলা হয়, সেখানেই বেশিরভাগ পকেট মারে!",
+     "en": "Most pickpocketing happens in the bottleneck crowd while boarding a bus or train!",
+     "emotion": "calm",
+     "action": "head_hold",
+     "id": "l022"
+    },
+    {
+     "who": "bhola",
+     "text": "তাহলে এখন থেকে গণপরিবহনে উঠব কীভাবে? হেঁটে যাব?!",
+     "en": "So how do I ride public transport now? Should I walk?!",
+     "emotion": "confused",
+     "action": "shrug",
+     "id": "l023"
+    },
+    {
+     "who": "mini",
+     "text": "ভয় পেয়ে লাভ নেই, কিছু সহজ নিয়ম মানলেই পকেটমারদের ফাঁদ এড়ানো যায়।",
+     "en": "No use being scared; you can avoid pickpockets by following a few simple rules.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l024"
+    },
+    {
+     "who": "tommy",
+     "text": "ঠিক! পেছনের পকেটে মানিব্যাগ রাখা মানে চোরকে দাওয়াত দেওয়া!",
+     "en": "Right! Keeping a wallet in your back pocket is like inviting the thief!",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l025"
+    },
+    {
+     "who": "bhola",
+     "text": "সামনের পকেটে রাখলেও তো কেটে নিয়ে যেতে পারে ব্লেড দিয়া!",
+     "en": "Even if I keep it in front, they could cut it with a blade!",
+     "emotion": "confused",
+     "action": "scratch",
+     "id": "l026"
+    }
+   ]
+  },
+  {
+   "location": "rooftop",
+   "present": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "enter": [],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "mini",
+     "text": "ব্যাগ সবসময় বুকের সামনে রাখবে, আর চেইন হাত দিয়ে চেপে রাখবে।",
+     "en": "Always hold your backpack in front of your chest, gripping the zipper.",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l027"
+    },
+    {
+     "who": "tommy",
+     "text": "আর পকেটে রাখলে মানিব্যাগ বা ফোন শক্ত করে হাত দিয়ে ধরে দাঁড়িয়ে থাকবে।",
+     "en": "And if in a pocket, keep your hand firmly on your wallet or phone while standing.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l028"
+    },
+    {
+     "who": "bhola",
+     "text": "আর কেউ অযথা ধাক্কা দিলে বা ঝগড়া বাধালে সাথে সাথে পকেটে হাত দেওয়া যাবে না!",
+     "en": "And if someone pushes or picks a fight, don't instantly reach for your pocket!",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l029"
+    },
+    {
+     "who": "mini",
+     "text": "বাহ ভোলা! এটা ঠিক ধরেছিস! চোরেরা দেখে নেয় তুই কোথায় হাত দিচ্ছিস!",
+     "en": "Wow Bhola! Spot on! Thieves look to see where you touch!",
+     "emotion": "happy",
+     "action": "point",
+     "id": "l030"
+    },
+    {
+     "who": "tommy",
+     "text": "আর কার্ডের পিন কখনোই লিখে রাখা যাবে না, মুখস্থ রাখতে হবে!",
+     "en": "And never write down your card PIN, keep it memorized!",
+     "emotion": "laugh",
+     "action": "cheer",
+     "id": "l031"
+    },
+    {
+     "who": "bhola",
+     "text": "ঘ্যাঙর ঘ্যাং! পরের বার বাসে চড়লে পকেটমাররা আমার কাছ থেকে কিছুই পাবে না!",
+     "en": "Ghangor ghang! Next time on the bus, pickpockets won't get a thing from me!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l032"
+    },
+    {
+     "who": "mini",
+     "text": "আগে পুরনো ফোনটার শোক কাটিয়ে ওঠো, তারপর হুংকার দিও!",
+     "en": "First get over the grief of your old phone, then make big claims!",
+     "emotion": "laugh",
+     "action": "sip",
+     "id": "l033"
+    },
+    {
+     "who": "tommy",
+     "text": "চল এখন মামার দোকানে যাই, শোক ভোলার জন্য গরম সিঙ্গাড়া খাওয়া যাক!",
+     "en": "Let's hit Mama's stall now, hot shingaras are the best cure for grief!",
+     "emotion": "happy",
+     "action": "jump",
+     "id": "l034"
+    }
+   ]
+  }
+ ]
+}
