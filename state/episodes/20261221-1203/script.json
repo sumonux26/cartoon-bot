@@ -1,0 +1,379 @@
+{
+ "title": "৫ তারিখেই ভোলার পকেট ফাঁকা! বেতন গেল কই?!",
+ "short_title": "ভোলার বেতন শেষ!",
+ "short_titles": [
+  "বেতন পেয়েই ভোলার কাচ্চি পার্টি!",
+  "মাসের ৫ তারিখেই ব্যালেন্স ৪৭ টাকা?!",
+  "বেতন শেষ, বাড়িওয়ালার তাড়া!",
+  "ভোলার অনলাইন শপিংয়ের ভূত!",
+  "টাকা জমানোর ৫০-৩০-২০ সিক্রেট!",
+  "বেতন পেয়ে কেন পকেট খালি হয়?"
+ ],
+ "thumb_text": "বেতন গেল কই?!",
+ "lesson": "খরচ করার পর যা বাঁচে তা সঞ্চয় নয়; আগে সঞ্চয় করে বাকিটা খরচ করাই বুদ্ধিমানের কাজ।",
+ "description": "মাসের শুরুতে বেতন পেয়েই রাজা, আর পাঁচ তারিখেই ভোলার পকেট ফাঁকা! বাড়িভাড়া দেওয়ার টাকা পর্যন্ত নেই। কীভাবে এই বেহিসাবি খরচ থামিয়ে টাকা জমাতে হয়? শিখুন মিনি আর টমির সাথে।\n#ভোলারকাশি #BanglaAnimation #SavingsTips #MoneyManagement #DhakaLife",
+ "tags": [
+  "bangla cartoon",
+  "bhola cartoon",
+  "funny bangla video",
+  "money saving tips",
+  "dhaka mess life",
+  "bangla funny animation",
+  "salary management",
+  "50 30 20 rule bangla",
+  "student savings",
+  "bangla comedy"
+ ],
+ "title_en": "Bhola Broke on Day 5! Where Did the Salary Go?!",
+ "description_en": "Bhola spends like a king on salary day, only to find 47 taka in his account by day five! Mini teaches the golden rule of budgeting and saving before it's too late.\n#BanglaCartoon #SavingsHacks #DhakaLife #FunnyAnimation #MoneyTips",
+ "comment_q": "মাসের কত তারিখে তোমার পকেট ফাঁকা হয়ে যায়? সত্যি করে কমেন্টে জানাও!",
+ "short_scene": 0,
+ "scenes": [
+  {
+   "location": "atm_booth",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "ঘ্যাঙর ঘ্যাং! মোবাইলে ট্রিং ট্রিং! এক তারিখেই ফুল বেতন একাউন্টে ঢুকে গেছে!",
+     "en": "Ghangor ghang! Phone buzzed! Full salary credited on day one!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l001"
+    },
+    {
+     "who": "tommy",
+     "text": "কী বলিস! দোস্ত, আজকে তো তাহলে পার্টি হবে! কাচ্চি ছাড়া কোনো কথা নাই!",
+     "en": "What?! Dude, party time! Nothing less than Kacchi biryani today!",
+     "emotion": "surprised",
+     "action": "jump",
+     "id": "l002"
+    },
+    {
+     "who": "mini",
+     "text": "থামো টমি! আগে মেসের বাড়িভাড়া আর বিল আলাদা করে রাখো ভোলা।",
+     "en": "Hold on, Tommy! Bhola, set aside the mess rent and bills first.",
+     "emotion": "calm",
+     "action": "stop",
+     "id": "l003"
+    },
+    {
+     "who": "bhola",
+     "text": "আরে মিনি, মাসের সবে শুরু! এখন তো রাজার মতো ওড়ানোর সময়, হিসাব পরে হবে!",
+     "en": "Oh Mini, month just started! Time to spend like a king, math later!",
+     "emotion": "happy",
+     "action": "wave",
+     "id": "l004"
+    },
+    {
+     "who": "tommy",
+     "text": "সাবাশ ব্যাঙের বাচ্চা! চল তাহলে শপিংমলে যাই, ব্র্যান্ডের জুতা কিনতে হবে!",
+     "en": "Way to go! Let's hit the mall then, gotta buy branded sneakers!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l005"
+    },
+    {
+     "who": "mini",
+     "text": "এই বেহিসাবি খরচের ঠেলায় কিন্তু মাসের পাঁচ তারিখেই উপোস দিতে হবে!",
+     "en": "With this reckless spending, you'll be starving by day five!",
+     "emotion": "confused",
+     "action": "point",
+     "id": "l006"
+    },
+    {
+     "who": "bhola",
+     "text": "কিচ্ছু হবে না! পকেট গরম থাকলে মন থাকে ঠান্ডা! চল টমি, কাচ্চি খাই!",
+     "en": "Nothing will happen! Full pockets mean a cool mind! Let's go, Tommy!",
+     "emotion": "laugh",
+     "action": "shrug",
+     "id": "l007"
+    },
+    {
+     "who": "tommy",
+     "text": "হুররে! আজকে ভোলার টাকায় এলাহী কাণ্ড!",
+     "en": "Hurray! Today's grand feast is on Bhola's dime!",
+     "emotion": "happy",
+     "action": "jump",
+     "id": "l008"
+    }
+   ]
+  },
+  {
+   "location": "tea_stall",
+   "present": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "enter": [],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "মামা, দোকানের সবার চা-বিস্কুটের বিল আমি দিব! অনলাইনে আরেকটা হেডফোন অর্ডার দিলাম!",
+     "en": "Uncle, I'll pay for everyone's tea! Just ordered another headphone online!",
+     "emotion": "happy",
+     "action": "phone",
+     "id": "l009"
+    },
+    {
+     "who": "tommy",
+     "text": "তোর তো অলরেডি তিনটা হেডফোন আছে! আবার নতুন কিনলি কেন?",
+     "en": "You already have three headphones! Why buy another one?",
+     "emotion": "calm",
+     "action": "cross",
+     "id": "l010"
+    },
+    {
+     "who": "mini",
+     "text": "ভোলা, মেসের বুয়ার বেতন আর কারেন্ট বিল কালকে দিতে হবে, মনে আছে তো?",
+     "en": "Bhola, the maid's salary and electricity bill are due tomorrow, remember?",
+     "emotion": "calm",
+     "action": "sip",
+     "id": "l011"
+    },
+    {
+     "who": "bhola",
+     "text": "ধুর, মাসের শুরুতে এত প্যানপ্যান ভালো লাগে না! পরে দিয়ে দিবানে।",
+     "en": "Come on, stop nagging so early in the month! I'll pay later.",
+     "emotion": "confused",
+     "action": "scratch",
+     "id": "l012"
+    },
+    {
+     "who": "tommy",
+     "text": "কিন্তু ভোলা, তুই না কালকে একাই পাঁচ হাজার টাকার অনলাইন শপিং করলি?",
+     "en": "Wait Bhola, didn't you spend five thousand on online shopping yesterday?",
+     "emotion": "surprised",
+     "action": "point",
+     "id": "l013"
+    },
+    {
+     "who": "bhola",
+     "text": "অফার ছিল ভাই! ৫০% ছাড়ে না কিনলে তো লস!",
+     "en": "It was on discount! Wouldn't it be a loss if I didn't grab 50% off?",
+     "emotion": "laugh",
+     "action": "shrug",
+     "id": "l014"
+    },
+    {
+     "who": "mini",
+     "text": "ডিসকাউন্টে অপ্রয়োজনীয় জিনিস কেনা মানে টাকা বাঁচানো না, অপচয় করা!",
+     "en": "Buying useless things on discount isn't saving, it's just wasting!",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l015"
+    },
+    {
+     "who": "bhola",
+     "text": "আরে মিনি, টেনশন নিয়ো না! মাসের তো মাত্র চার দিন গেল, অনেক টাকা বাকি!",
+     "en": "Hey Mini, relax! It's only day four, plenty of money left!",
+     "emotion": "happy",
+     "action": "wave",
+     "id": "l016"
+    }
+   ]
+  },
+  {
+   "location": "mess_room",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "tommy",
+     "text": "ভোলা! বাড়িওয়ালা মেসের দরজায় দাঁড়িয়ে চিৎকার করতেছে! ভাড়ার টাকা দে!",
+     "en": "Bhola! Landlord is shouting at the mess door! Hand over the rent!",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l017"
+    },
+    {
+     "who": "bhola",
+     "text": "দিচ্ছি দোস্ত, এত চেঁচাস কেন? দাঁড়াও একাউন্ট ব্যালেন্সটা চেক করি...",
+     "en": "Giving it bro, why yell? Wait, let me check the account balance...",
+     "emotion": "surprised",
+     "action": "phone",
+     "id": "l018"
+    },
+    {
+     "who": "bhola",
+     "text": "হায় হায়! এ কী সর্বনাশ! আমার একাউন্টে মাত্র সাতচল্লিশ টাকা আছে?!",
+     "en": "Oh no! What a disaster! My account has only forty-seven taka left?!",
+     "emotion": "panic",
+     "action": "facepalm",
+     "id": "l019"
+    },
+    {
+     "who": "tommy",
+     "text": "কী বললি?! সাতচল্লিশ টাকা?! তোর পুরো মাসের বেতন শেষ?!",
+     "en": "What did you say?! Forty-seven taka?! Your entire monthly salary is gone?!",
+     "emotion": "surprised",
+     "action": "what",
+     "id": "l020"
+    },
+    {
+     "who": "mini",
+     "text": "মাসের মাত্র পাঁচ দিন গেল! বাকি পঁচিশ দিন তুমি খাবে কী, মেসের বিল দেবে কী দিয়ে?!",
+     "en": "Only five days passed! What will you eat for 25 days, how will you pay bills?!",
+     "emotion": "confused",
+     "action": "point",
+     "id": "l021"
+    },
+    {
+     "who": "bhola",
+     "text": "কিন্তু... আমি তো শুধু একটু খাওয়াদাওয়া আর টুকটাক শপিং করলাম!",
+     "en": "But... I only did some dining out and small shopping!",
+     "emotion": "sad",
+     "action": "scratch",
+     "id": "l022"
+    },
+    {
+     "who": "tommy",
+     "text": "টুকটাক শপিং?! তোর শপিংয়ের চোটে আমরা এখন রাস্তায় বসব!",
+     "en": "Small shopping?! Because of your spree, we'll end up on the street!",
+     "emotion": "angry",
+     "action": "head_hold",
+     "id": "l023"
+    },
+    {
+     "who": "bhola",
+     "text": "ওরে বাবারে! বাড়িওয়ালা তো মেস থেকে বের করে দেবে! আমাকে বাঁচা তোরা!",
+     "en": "Oh lord! The landlord will kick us out! Save me, guys!",
+     "emotion": "panic",
+     "action": "jump",
+     "id": "l024"
+    },
+    {
+     "who": "mini",
+     "text": "শান্ত হও দুজনই! চিৎকার করে এখন কোনো লাভ হবে না।",
+     "en": "Both of you calm down! Screaming won't help right now.",
+     "emotion": "calm",
+     "action": "stop",
+     "id": "l025"
+    },
+    {
+     "who": "tommy",
+     "text": "মেসের বাজারের টাকাও নাই! এখন কি আমরা সারামাস বাতাস খেয়ে বাঁচব?!",
+     "en": "No grocery money either! Are we supposed to live on air all month?!",
+     "emotion": "angry",
+     "action": "cross",
+     "id": "l026"
+    }
+   ]
+  },
+  {
+   "location": "rooftop",
+   "present": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "enter": [],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "আমার সব শেষ! মাসের বাকি দিনগুলো কীভাবে চলবে? ঘ্যাঙর ঘ্যাং কান্না পাচ্ছে!",
+     "en": "I'm ruined! How will I survive the rest of the month? I want to cry!",
+     "emotion": "sad",
+     "action": "facepalm",
+     "id": "l027"
+    },
+    {
+     "who": "mini",
+     "text": "কান্নাকাটি বন্ধ করো ভোলা। এবারের মতো আমার সেভিংস থেকে মেসের ভাড়া দিচ্ছি।",
+     "en": "Stop crying, Bhola. For this time, I'll pay the rent from my savings.",
+     "emotion": "calm",
+     "action": "show_phone",
+     "id": "l028"
+    },
+    {
+     "who": "tommy",
+     "text": "বাঁচালি মিনি! কিন্তু এই ব্যাঙের ছানা তো প্রতি মাসেই এই কাণ্ড করে!",
+     "en": "Lifesaver, Mini! But this little frog pulls this stunt every month!",
+     "emotion": "surprised",
+     "action": "relief",
+     "id": "l029"
+    },
+    {
+     "who": "mini",
+     "text": "কারণ ভোলার বাজেটের কোনো নিয়ম নেই। বেতন পেলে ৫০-৩০-২০ নিয়ম মেনে চলা উচিত।",
+     "en": "Because Bhola has no budget. You should follow the 50-30-20 rule with salary.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l030"
+    },
+    {
+     "who": "bhola",
+     "text": "৫০-৩০-২০ নিয়ম?! সেটা আবার কী রে মিনি?",
+     "en": "50-30-20 rule?! What on earth is that, Mini?",
+     "emotion": "confused",
+     "action": "shrug",
+     "id": "l031"
+    },
+    {
+     "who": "mini",
+     "text": "আয়ের ৫০% জরুরি খরচ, ৩০% নিজের শখ, আর অন্তত ২০% শুরুতেই সঞ্চয় করতে হয়!",
+     "en": "50% for essentials, 30% for wants, and at least 20% saved right away!",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l032"
+    },
+    {
+     "who": "tommy",
+     "text": "অর্থাৎ খরচ করার পর যা বাঁচে তা সঞ্চয় না, আগে সঞ্চয় করে বাকিটা খরচ!",
+     "en": "Meaning, you don't save what's left after spending; save first, spend the rest!",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l033"
+    },
+    {
+     "who": "bhola",
+     "text": "দারুণ বুদ্ধি! আগামী মাস থেকে বেতন ঢুকলেই আগে ২০% ডিপিএসে জমাব!",
+     "en": "Brilliant idea! From next month, I'll put 20% into savings right away!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l034"
+    },
+    {
+     "who": "mini",
+     "text": "আর বাকি দিনগুলো টমির সাথে মেসের আলুভর্তা-ভাত খেয়ে কাটানোর প্রস্তুতি নাও!",
+     "en": "And get ready to spend the rest of the days eating mashed potato and rice with Tommy!",
+     "emotion": "laugh",
+     "action": "sip",
+     "id": "l035"
+    }
+   ]
+  }
+ ]
+}
