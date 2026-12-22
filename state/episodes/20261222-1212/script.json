@@ -1,0 +1,356 @@
+{
+ "title": "১২০ কিমি সৈকতে ভোলার তাণ্ডব! সাগরে ভেসে গেল লুঙ্গি?!",
+ "short_title": "কক্সবাজারে সাগরে ভোলার লুঙ্গি গেল?!",
+ "short_titles": [
+  "কক্সবাজারের ঢেউয়ে ভোলার এ কী হাল?!",
+  "সাগরে লাল নিশান দেখলে কী হয়?",
+  "১২০ কিমি সৈকতে ভুলেও এই কাজ করবেন না!",
+  "কক্সবাজারে মাছ ফ্রাইয়ের দাম কত?!",
+  "সৈকতে প্লাস্টিক ফেললে কী বিপদ?",
+  "কক্সবাজারে কম খরচে ঘোরার আসল উপায়!"
+ ],
+ "thumb_text": "সাগরে ভেসে গেল?!",
+ "lesson": "সাগরে নামার আগে লাল নিশান বা সতর্কবার্তা মানুন এবং সৈকতে প্লাস্টিক ফেলে পরিবেশ নষ্ট করবেন না।",
+ "description": "কক্সবাজার সমুদ্রসৈকতে ভ্লগ করতে গিয়ে বিপদে ভোলা! বিশ্বের দীর্ঘতম সৈকত ভ্রমণের সঠিক নিয়ম, নিরাপত্তা, খাবার ও পরিবেশ সুরক্ষার দরকারি টিপস জানুন তিন বন্ধুর মজার কাণ্ডে।\n#CoxsBazar #TravelVlog #BanglaCartoon #BholaVlog #SeaBeachSafety",
+ "tags": [
+  "Coxs Bazar",
+  "travel vlog",
+  "bangla cartoon",
+  "coxs bazar sea beach",
+  "longest sea beach",
+  "beach safety",
+  "plastic pollution",
+  "funny cartoon bangla",
+  "bhola vlog",
+  "bangladesh tourism"
+ ],
+ "title_en": "Bhola's Cox's Bazar Vlog! Lost in the Giant Waves?!",
+ "description_en": "Bhola, Mini, and Tommy visit the world's longest natural sea beach in Cox's Bazar! Discover essential travel tips, sea safety, and eco-friendly tourism in this hilarious episode.\n#CoxsBazar #TravelVlog #BanglaAnimation #SeaBeach #EcoTourism",
+ "comment_q": "তোমরা কি কখনো কক্সবাজার গিয়েছো? সাগরের ঢেউয়ে কার এমন ভয় লেগেছিল?",
+ "short_scene": 0,
+ "scenes": [
+  {
+   "location": "cox_bazar",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "tommy",
+     "text": "আরে ভোলা থাম! সাগরের ঢেউ তোরে এক টানে ভাসায়া নিবে!",
+     "en": "Bhola stop! The waves will sweep you away in one pull!",
+     "emotion": "panic",
+     "action": "angry",
+     "id": "l001"
+    },
+    {
+     "who": "bhola",
+     "text": "আরে ডরাও ক্যান! লাইভ ভ্লগে এমন তুফান সিন না দেখাইলে ভিউ আসবে কেমনে?!",
+     "en": "Why are you scared? How will I get views without stormy live scenes?!",
+     "emotion": "happy",
+     "action": "phone",
+     "id": "l002"
+    },
+    {
+     "who": "mini",
+     "text": "ভোলা আগে লাল নিশানের মানে বোঝো! ভাটার সময় সাগরে নামা চরম বিপদ!",
+     "en": "Bhola, understand the red flag first! Entering the sea during low tide is very dangerous!",
+     "emotion": "confused",
+     "action": "stop",
+     "id": "l003"
+    },
+    {
+     "who": "tommy",
+     "text": "ভিউয়ের চক্করে জান খোয়াবি নাকি ব্যাটা বলদ?!",
+     "en": "Are you going to lose your life for views, you fool?!",
+     "emotion": "angry",
+     "action": "head_hold",
+     "id": "l004"
+    },
+    {
+     "who": "bhola",
+     "text": "আমারে বাঁচাও! ঢেউ তো আসলেই আমার লুঙ্গি টাইনা নিতেছে!",
+     "en": "Save me! The wave is actually pulling away my lungi!",
+     "emotion": "panic",
+     "action": "jump",
+     "id": "l005"
+    },
+    {
+     "who": "mini",
+     "text": "হাত ধরো! আগে ডাঙায় আসো! জানো এটা বিশ্বের সবচেয়ে দীর্ঘ প্রাকৃতিক বালুকাময় সৈকত?",
+     "en": "Grab my hand! Come ashore! Do you know this is the world's longest natural sandy beach?",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l006"
+    },
+    {
+     "who": "tommy",
+     "text": "কত বড়? এক দৌড়ে শেষ করা যাইব?",
+     "en": "How big? Can it be finished in one sprint?",
+     "emotion": "surprised",
+     "action": "shrug",
+     "id": "l007"
+    },
+    {
+     "who": "mini",
+     "text": "প্রায় ১২০ কিলোমিটার! দৌড় দিলে নিজেই শেষ হবা!",
+     "en": "Around 120 kilometers! If you try running it, you'll be finished!",
+     "emotion": "laugh",
+     "action": "sip",
+     "id": "l008"
+    }
+   ]
+  },
+  {
+   "location": "cox_bazar",
+   "present": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "enter": [],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "tommy",
+     "text": "উফ সাগরের বাতাসে পেটে ছুঁচো ডন মারতেছে! রূপচাঁদা ফ্রাই খাব!",
+     "en": "Ugh, the sea breeze is making me starving! I want Rupchanda fry!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l009"
+    },
+    {
+     "who": "bhola",
+     "text": "হ্যালো বন্ধুরা! টমি ভাই এখন সমুদ্রের টাটকা মাছের বারবিকিউ ওড়াবে!",
+     "en": "Hello friends! Tommy is now going to devour fresh sea fish barbecue!",
+     "emotion": "happy",
+     "action": "phone",
+     "id": "l010"
+    },
+    {
+     "who": "mini",
+     "text": "খাও, তবে দামাদামি না করে আর ফ্রেশ কি না না দেখে নিও না।",
+     "en": "Eat, but don't buy without bargaining and checking if it's fresh.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l011"
+    },
+    {
+     "who": "tommy",
+     "text": "কী বলিস! এক প্লেটের দাম হাঁকালো বারোশো টাকা?!",
+     "en": "What! They asked for 1200 taka for a single plate?!",
+     "emotion": "surprised",
+     "action": "what",
+     "id": "l012"
+    },
+    {
+     "who": "mini",
+     "text": "এই জন্যই বলি, মেন্যুর দাম আর ওজনের হিসাব আগে কনফার্ম করতে হয়।",
+     "en": "That's why I say, always confirm menu prices and weight beforehand.",
+     "emotion": "calm",
+     "action": "show_phone",
+     "id": "l013"
+    },
+    {
+     "who": "bhola",
+     "text": "ঘ্যাঙর ঘ্যাং! আমি তো চিপসের প্যাকেট খাইয়া বাঁচলাম!",
+     "en": "Ghangor ghang! I saved myself by just eating a packet of chips!",
+     "emotion": "happy",
+     "action": "shrug",
+     "id": "l014"
+    },
+    {
+     "who": "tommy",
+     "text": "চিপসের প্যাকেট সৈকতেই ফালায় দিলি কেন রে বোকা?!",
+     "en": "Why did you throw the chips wrapper right on the beach, you dummy?!",
+     "emotion": "angry",
+     "action": "point",
+     "id": "l015"
+    },
+    {
+     "who": "bhola",
+     "text": "সাগরের বাতাস তো নিজে থিকাই উড়াইয়া নিয়া গেল!",
+     "en": "The sea breeze blew it away by itself!",
+     "emotion": "confused",
+     "action": "scratch",
+     "id": "l016"
+    }
+   ]
+  },
+  {
+   "location": "cox_bazar",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "mini",
+     "text": "ভোলা, এই প্লাস্টিক সাগরে গেলে সামুদ্রিক কচ্ছপ আর মাছ মারা পড়বে!",
+     "en": "Bhola, if this plastic enters the sea, sea turtles and fish will die!",
+     "emotion": "angry",
+     "action": "stop",
+     "id": "l017"
+    },
+    {
+     "who": "tommy",
+     "text": "আমরা বেড়াতে এসে দেশটারে ময়লার ভাগাড় বানাব নাকি?!",
+     "en": "Are we here on vacation to turn our country into a dumping ground?!",
+     "emotion": "angry",
+     "action": "cross",
+     "id": "l018"
+    },
+    {
+     "who": "bhola",
+     "text": "আমারে মাফ করো! এখনই কুড়ায়া ডাস্টবিনে ফেলতেছি!",
+     "en": "Forgive me! I am picking it up and tossing it in the dustbin right now!",
+     "emotion": "sad",
+     "action": "facepalm",
+     "id": "l019"
+    },
+    {
+     "who": "mini",
+     "text": "শুধু নিজেরটা না, সৈকতের এই বোতলগুলোও নির্দিষ্ট বিনে ফেলি।",
+     "en": "Not just your own, let's dump these stray bottles into proper bins too.",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l020"
+    },
+    {
+     "who": "tommy",
+     "text": "বাহ! এই তো পরিষ্কার সৈকত দেখতে কত সুন্দর লাগতেছে!",
+     "en": "Wow! Look how beautiful the clean beach looks now!",
+     "emotion": "happy",
+     "action": "relief",
+     "id": "l021"
+    },
+    {
+     "who": "bhola",
+     "text": "বন্ধুরা, সৈকত পরিষ্কার রাখাও কিন্তু দেশপ্রেম!",
+     "en": "Friends, keeping the beach clean is also patriotism!",
+     "emotion": "happy",
+     "action": "phone",
+     "id": "l022"
+    },
+    {
+     "who": "mini",
+     "text": "একদম! প্রকৃতির সৌন্দর্য রক্ষা করা প্রতিটি পর্যটকের দায়িত্ব।",
+     "en": "Exactly! Protecting nature's beauty is every tourist's responsibility.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l023"
+    },
+    {
+     "who": "tommy",
+     "text": "এখন তো ভালো কাজ করার খুশিতে ক্ষুধা দ্বিগুণ লাগতেছে!",
+     "en": "Now I feel twice as hungry out of joy from doing good work!",
+     "emotion": "laugh",
+     "action": "cheer",
+     "id": "l024"
+    }
+   ]
+  },
+  {
+   "location": "cox_bazar",
+   "present": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "enter": [],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "আহ! লাল সূর্যটা সাগরের পানিতে ডুব দিতেছে! কী অপূর্ব!",
+     "en": "Ah! The crimson sun is dipping into the sea waters! How wonderful!",
+     "emotion": "happy",
+     "action": "wave",
+     "id": "l025"
+    },
+    {
+     "who": "mini",
+     "text": "কক্সবাজারের সূর্যাস্ত দেখতেই হাজার হাজার মানুষ ছুটে আসে।",
+     "en": "Thousands of people rush here just to witness Cox's Bazar's sunset.",
+     "emotion": "calm",
+     "action": "sip",
+     "id": "l026"
+    },
+    {
+     "who": "tommy",
+     "text": "আর কম খরচে আসতে চাইলে অফ-সিজনে কিংবা আগে ট্রেন বুকিং দেওয়া বুদ্ধিমানের কাজ।",
+     "en": "And to visit cheaply, booking train tickets early or in off-season is smart.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l027"
+    },
+    {
+     "who": "mini",
+     "text": "সাগরে নামলে লাইফগার্ডের সংকেত মানতে হবে, লাইফ জ্যাকেট পরা ভালো।",
+     "en": "When entering the sea, obey lifeguard signals; wearing life jackets is wise.",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l028"
+    },
+    {
+     "who": "bhola",
+     "text": "আর কোনোভাবেই সৈকতে প্লাস্টিক ফেলা যাবে না!",
+     "en": "And under no circumstance should plastic be thrown on the beach!",
+     "emotion": "happy",
+     "action": "explain",
+     "id": "l029"
+    },
+    {
+     "who": "tommy",
+     "text": "সব বুঝলাম! এখন শুঁটকি ভর্তা আর গরম ভাত খাইতে চলো!",
+     "en": "Understood all! Now let's go eat shutki bhorta and steaming rice!",
+     "emotion": "happy",
+     "action": "jump",
+     "id": "l030"
+    },
+    {
+     "who": "bhola",
+     "text": "ঘ্যাঙর ঘ্যাং! আজকের ভ্লগ এখানেই শেষ! টাটা বন্ধুরা!",
+     "en": "Ghangor ghang! Today's vlog ends right here! Bye bye friends!",
+     "emotion": "happy",
+     "action": "jump",
+     "id": "l031"
+    },
+    {
+     "who": "mini",
+     "text": "নিরাপদে ভ্রমণ করুন, প্রকৃতি ভালোবাসুন।",
+     "en": "Travel safely, love nature.",
+     "emotion": "happy",
+     "action": "jump",
+     "id": "l032"
+    }
+   ]
+  }
+ ],
+ "series": "travel"
+}
