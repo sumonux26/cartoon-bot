@@ -1,0 +1,362 @@
+{
+ "title": "ভোলার ৫০ হাজারের চাকরি?! আগে টাকা চাওয়ার আসল রহস্য!",
+ "short_title": "চাকরির নামে ভোলার টাকা গায়েব?!",
+ "short_titles": [
+  "বিনা পরীক্ষায় ৫০ হাজার টাকার চাকরি?!",
+  "চাকরির ফি দিতে গিয়ে ভোলা শেষ?!",
+  "অনলাইন চাকরির বিজ্ঞাপন নাকি প্রতারণা?!",
+  "বিকাশে টাকা পাঠাতেই নম্বর বন্ধ?!",
+  "চাকরির নামে জামানতের ফাঁদ!",
+  "ভোলার ঘ্যাঙর ঘ্যাং ধোঁকা খেল কীভাবে?!"
+ ],
+ "thumb_text": "চাকরি নাকি বাটপারি?!",
+ "lesson": "চাকরি দেওয়ার নামে আগে টাকা, রেজিস্ট্রেশন ফি বা জামানত চাওয়া ১০০% প্রতারণা।",
+ "description": "অনলাইনে আকর্ষণীয় বেতনের চাকরির বিজ্ঞাপন দেখে ভোলা কি নতুন ফাঁদে পড়ল? জামানত বা রেজিস্ট্রেশন ফির নামে টাকা চাওয়ার সত্যতা প্রকাশ করল মিনি ও টমি। সচেতন হোন এবং প্রতারণা থেকে নিজেকে বাঁচান!\n\n#BanglaCartoon #JobScam #Awareness #BholaMiniTommy #DhakaFun",
+ "tags": [
+  "bangla cartoon",
+  "job scam bd",
+  "fake job circular",
+  "bhola mini tommy",
+  "funny bangla animation",
+  "cyber awareness bd",
+  "online scam bangla",
+  "funny cartoon dhaka"
+ ],
+ "title_en": "Bhola's 50k Job Trap?! The Real Truth Behind Advance Money Scam!",
+ "description_en": "Bhola falls for a fake online job ad promising a high salary with an advance fee! Mini and Tommy reveal how fake job scams work in Bangladesh. Stay aware!\n\n#BanglaCartoon #JobScam #OnlineScam #AnimationBD #FunnyCartoon",
+ "comment_q": "আপনার কাছে কি কখনো চাকরির নামে আগে টাকা চেয়ে মেসেজ বা ফোন এসেছে?",
+ "short_scene": 0,
+ "scenes": [
+  {
+   "location": "tea_stall",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "ঘ্যাঙর ঘ্যাং! লাখ টাকার কপাল আমার! বিনা ইন্টারভিউতেই মাসে ৫০ হাজার টাকার চাকরি!",
+     "en": "Ghangor ghang! I hit the jackpot! Got a 50k salary job without an interview!",
+     "emotion": "happy",
+     "action": "jump",
+     "id": "l001"
+    },
+    {
+     "who": "tommy",
+     "text": "কী বলিস ভোলা?! কোনো পরীক্ষা ছাড়া ৫০ হাজার টাকা বেতন?!",
+     "en": "What are you saying Bhola?! 50k salary without any exam?!",
+     "emotion": "surprised",
+     "action": "what",
+     "id": "l002"
+    },
+    {
+     "who": "mini",
+     "text": "দাঁড়া দাঁড়া, এত নাচিস না! কীসের চাকরি আগে খোলসা করে বল।",
+     "en": "Hold on, don't dance so much! Tell us what job it is first.",
+     "emotion": "calm",
+     "action": "sip",
+     "id": "l003"
+    },
+    {
+     "who": "bhola",
+     "text": "অনলাইনে বিজ্ঞাপন দেখছি! শুধু ঘরে বসে ডেটা এন্ট্রি! কিন্তু...",
+     "en": "Saw an ad online! Just home-based data entry! But...",
+     "emotion": "panic",
+     "action": "phone",
+     "id": "l004"
+    },
+    {
+     "who": "tommy",
+     "text": "কিন্তু কী?! পেট চুক্তি খাওয়া পাবি নাকি?!",
+     "en": "But what?! Will you get free food or what?!",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l005"
+    },
+    {
+     "who": "bhola",
+     "text": "চাকরি পাকা করতে এখনই নাকি ২ হাজার টাকা রেজিস্ট্রেশন ফি দিতে হবে!",
+     "en": "To confirm the job, I have to pay 2 thousand taka registration fee right now!",
+     "emotion": "confused",
+     "action": "scratch",
+     "id": "l006"
+    },
+    {
+     "who": "mini",
+     "text": "খবরদার ভোলা! চাকরির জন্য কোনো বৈধ কোম্পানি আগে টাকা চায় না!",
+     "en": "Watch out Bhola! No legitimate company asks for money before hiring!",
+     "emotion": "calm",
+     "action": "stop",
+     "id": "l007"
+    },
+    {
+     "who": "bhola",
+     "text": "কিন্তু ভাই বলল এখনই টাকা না দিলে সিরিয়াল চলে যাবে!",
+     "en": "But the guy said if I don't pay right now, I'll lose my spot!",
+     "emotion": "panic",
+     "action": "shrug",
+     "id": "l008"
+    }
+   ]
+  },
+  {
+   "location": "mess_room",
+   "present": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "enter": [],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "হ্যালো স্যার? আমি বিকাশ থেকে ২ হাজার টাকা পাঠাই দিছি! নিয়োগপত্র কবে পাব?",
+     "en": "Hello sir? I sent 2 thousand taka via MFS! When will I get the appointment letter?",
+     "emotion": "panic",
+     "action": "call",
+     "id": "l009"
+    },
+    {
+     "who": "tommy",
+     "text": "আরে দূর ভোলা! মানা করলাম তাও টাকাটা পাঠিয়ে দিলি?!",
+     "en": "Oh come on Bhola! I warned you, yet you sent the money?!",
+     "emotion": "angry",
+     "action": "head_hold",
+     "id": "l010"
+    },
+    {
+     "who": "bhola",
+     "text": "স্যার বলতেছে ইউনিফর্ম আর আইডি কার্ডের জন্য আরো ৩ হাজার টাকা লাগবে!",
+     "en": "Sir is saying I need to send 3 thousand more for uniform and ID card!",
+     "emotion": "surprised",
+     "action": "phone",
+     "id": "l011"
+    },
+    {
+     "who": "mini",
+     "text": "দেখলি তো? এটা স্পষ্ট একটা প্রতারকের ফাঁদ! টাকা নিবে আর চম্পট দেবে!",
+     "en": "See that? This is clearly a scammer's trap! They'll take money and vanish!",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l012"
+    },
+    {
+     "who": "bhola",
+     "text": "কিন্তু স্যার তো বলল এই টাকা নাকি পরে বেতনের সাথে ফেরত দেবে!",
+     "en": "But sir said this money will be refunded with the salary later!",
+     "emotion": "panic",
+     "action": "explain",
+     "id": "l013"
+    },
+    {
+     "who": "tommy",
+     "text": "তুই সত্যি একটা বলদ! কোনো চাকরি দিতে টাকা লাগে না, চাকরি তোকে টাকা দেয়!",
+     "en": "You're a real fool! You don't pay to get a job, the job pays you!",
+     "emotion": "angry",
+     "action": "point",
+     "id": "l014"
+    },
+    {
+     "who": "bhola",
+     "text": "হ্যালো? হ্যালো স্যার? আরে! নম্বর বন্ধ দেখাচ্ছে কেন?!",
+     "en": "Hello? Hello sir? Hey! Why is the number showing switched off?!",
+     "emotion": "panic",
+     "action": "call",
+     "id": "l015"
+    },
+    {
+     "who": "mini",
+     "text": "কারণ পাখি উড়ে গেছে! তোকে ব্লক করে উধাও!",
+     "en": "Because the bird has flown away! Blocked you and disappeared!",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l016"
+    },
+    {
+     "who": "bhola",
+     "text": "আমার কষ্টে জমানো ২ হাজার টাকা শেষ! ঘ্যাঙর ঘ্যাং...",
+     "en": "My hard-earned 2 thousand taka is gone! Ghangor ghang...",
+     "emotion": "sad",
+     "action": "facepalm",
+     "id": "l017"
+    },
+    {
+     "who": "tommy",
+     "text": "তোর ঘ্যাঙর ঘ্যাং আমি দেখাচ্ছি! না বুইঝা কেন টাকা দিলি?!",
+     "en": "I'll show you Ghangor ghang! Why did you send money without understanding?!",
+     "emotion": "angry",
+     "action": "facepalm",
+     "id": "l018"
+    }
+   ]
+  },
+  {
+   "location": "atm_booth",
+   "present": [
+    "mini"
+   ],
+   "enter": [
+    "bhola",
+    "tommy"
+   ],
+   "order": [
+    "bhola",
+    "tommy",
+    "mini"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "আর কখনোই কোনো অনলাইনে চাকরির বিজ্ঞাপনে বিশ্বাস করব না!",
+     "en": "I will never trust any online job ad again!",
+     "emotion": "sad",
+     "action": "explain",
+     "id": "l019"
+    },
+    {
+     "who": "tommy",
+     "text": "তোর মত লোভীদের জন্যই এই ভুয়া চক্রগুলো ব্যবসা ফেঁদে বসে!",
+     "en": "It's because of greedy people like you that these fake syndicates run businesses!",
+     "emotion": "angry",
+     "action": "explain",
+     "id": "l020"
+    },
+    {
+     "who": "mini",
+     "text": "আগে কোম্পানি যাচাই করতে হয়। আসল কোম্পানি কখনো কোনো অজুহাতেই আগে টাকা চায় না।",
+     "en": "You must verify the company first. Real companies never ask for money upfront under any excuse.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l021"
+    },
+    {
+     "who": "bhola",
+     "text": "কিন্তু মিনি, বিজ্ঞাপন দেখে তো পুরো আসল কোম্পানির মতই মনে হয়েছিল!",
+     "en": "But Mini, looking at the ad, it felt totally like a real company!",
+     "emotion": "confused",
+     "action": "scratch",
+     "id": "l022"
+    },
+    {
+     "who": "mini",
+     "text": "ওরা বড় বড় কোম্পানির নাম-লোগো চুরি করে ভুয়া পেজ বানায়!",
+     "en": "They steal logos and names of big companies to make fake pages!",
+     "emotion": "calm",
+     "action": "show_phone",
+     "id": "l023"
+    },
+    {
+     "who": "tommy",
+     "text": "আর তোদের মত বোকায় ফাঁদে পড়ে শেষমেশ পকেট খালি করে!",
+     "en": "And fools like you fall into the trap and end up empty-pocketed!",
+     "emotion": "angry",
+     "action": "cross",
+     "id": "l024"
+    },
+    {
+     "who": "bhola",
+     "text": "এখন আমার মাসের খরচের টাকা কই পাব?! টমি ভাই কিছু ধার দিবি?!",
+     "en": "Now where will I get money for monthly expenses?! Tommy brother, will you lend me some?!",
+     "emotion": "panic",
+     "action": "none",
+     "id": "l025"
+    },
+    {
+     "who": "tommy",
+     "text": "তোর হাড়গোড় ভেঙে দেব! আমার খাওয়ার টাকা তোকে দেব নাকি?!",
+     "en": "I'll break your bones! Should I give my food money to you?!",
+     "emotion": "angry",
+     "action": "what",
+     "id": "l026"
+    }
+   ]
+  },
+  {
+   "location": "rooftop",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "বুঝে গেছি ভাই, জামানত বা ফি চাইলে ওটা চাকরি না, ধান্দাবাজি!",
+     "en": "I got it bro, if they ask for deposit or fee, it's not a job, it's a scam!",
+     "emotion": "sad",
+     "action": "shrug",
+     "id": "l027"
+    },
+    {
+     "who": "mini",
+     "text": "একদম ঠিক! চাকরির আবেদন বিনামূল্যে হয়, যোগ্যতা দিয়ে কাজ পেতে হয়।",
+     "en": "Exactly right! Job applications are free, you get work based on skills.",
+     "emotion": "happy",
+     "action": "sip",
+     "id": "l028"
+    },
+    {
+     "who": "tommy",
+     "text": "যাক, ভোলার মাথায় অবশেষে একটু হলেও বুদ্ধি ঢুকছে!",
+     "en": "Glad that Bhola finally got some sense into his head!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l029"
+    },
+    {
+     "who": "bhola",
+     "text": "আর কখনো আগে টাকা চাইলেই সোজা পুলিশ বা সাইবার হেল্পলাইনে রিপোর্ট দেব!",
+     "en": "Whenever someone asks for money upfront, I'll report them straight to the helpline!",
+     "emotion": "happy",
+     "action": "phone",
+     "id": "l030"
+    },
+    {
+     "who": "mini",
+     "text": "হ্যাঁ, সচেতনতাই পারে এই অনলাইন জোচ্চোরদের থামাতে!",
+     "en": "Yes, awareness alone can stop these online fraudsters!",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l031"
+    },
+    {
+     "who": "tommy",
+     "text": "এখন চল, মেসের বাজারটা করে ফেল! তোকে তো আর ভরসা করা যায় না!",
+     "en": "Now come on, let's do the mess grocery! Can't trust you anymore!",
+     "emotion": "laugh",
+     "action": "jump",
+     "id": "l032"
+    },
+    {
+     "who": "bhola",
+     "text": "চল! এবার সত্যি সত্যি ঘ্যাঙর ঘ্যাং!",
+     "en": "Let's go! Now truly Ghangor ghang!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l033"
+    }
+   ]
+  }
+ ]
+}
