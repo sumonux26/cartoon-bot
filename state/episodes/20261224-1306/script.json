@@ -1,0 +1,362 @@
+{
+ "title": "ভোলার লাইভ লোকেশন চেক-ইন! মেসে একি কাণ্ড?!",
+ "short_title": "লাইভ লোকেশন দিলে কী হয়?!",
+ "short_titles": [
+  "ভোলার লাইভ লোকেশনের ফাঁদ!",
+  "মেসের চাবি ফেসবুকে পোস্ট?!",
+  "চোর জানল ভোলা কোথায় আছে!",
+  "সোশ্যাল মিডিয়ায় প্রাইভেসি ফাঁস!",
+  "ভোলার সেলফি দেখে চোর হাজির?!",
+  "অনলাইনে ছবি দিলে সাবধান!"
+ ],
+ "thumb_text": "লাইভ লোকেশনের ফাঁদ!",
+ "lesson": "অনলাইনে কখনোই লাইভ লোকেশন, বাসার ঠিকানা বা ব্যক্তিগত ছবি সবার জন্য উন্মুক্ত করবেন না।",
+ "description": "ভোলার লাইভ লোকেশন চেক-ইন দেওয়ার নেশায় মেস খালি জেনে হাজির অচেনা লোক! অনলাইনে ব্যক্তিগত ছবি ও লোকেশন শেয়ার করার মারাত্মক ঝুঁকি নিয়ে দারুণ সচেতনতামূলক গল্প।\n#CyberSafety #PrivacyMatters #BholaCartoon #OnlineSafety #BanglaAnimation",
+ "tags": [
+  "সাইবার নিরাপত্তা",
+  "সোশ্যাল মিডিয়া প্রাইভেসি",
+  "লাইভ লোকেশন সতর্কতা",
+  "ভোলা কার্টুন",
+  "অনলাইন নিরাপত্তা",
+  "bangla cartoon",
+  "cyber awareness bangla",
+  "dhaka funny cartoon",
+  "social media tips"
+ ],
+ "title_en": "Bhola's Live Check-In! Stalker at the Mess?!",
+ "description_en": "Bhola shares his real-time location and private mess photos online, inviting unexpected danger! Learn the golden rules of social media privacy in this hilarious episode.\n#CyberSafety #PrivacyTips #OnlineSafety #BanglaCartoon #DigitalAwareness",
+ "comment_q": "তোমরা কি বাইরে ঘুরতে গেলে সাথে সাথে লাইভ চেক-ইন দাও? কমেন্টে সত্যিটা বলো!",
+ "short_scene": 0,
+ "scenes": [
+  {
+   "location": "tea_stall",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "ঘ্যাঙর ঘ্যাং! মামার চায়ের দোকানের লাইভ লোকেশন চেক-ইন দিয়ে দিছি!",
+     "en": "Ghangor ghang! Just checked in with our live location at Mama's tea stall!",
+     "emotion": "happy",
+     "action": "phone",
+     "id": "l001"
+    },
+    {
+     "who": "tommy",
+     "text": "মাথা খারাপ নাকি তোর?! ফেসবুকে সবাইকে মেসের ঠিকানা আর লোকেশন জানানোর কী আছে?!",
+     "en": "Are you out of your mind?! Why broadcast our mess address and live location to everyone?!",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l002"
+    },
+    {
+     "who": "mini",
+     "text": "টমি ঠিকই বলছে। তুই সবসময় কোথায় আছিস অচেনাদের রিয়েল টাইমে জানানো বিপজ্জনক।",
+     "en": "Tommy is right. Broadcasting where you are in real-time to strangers is dangerous.",
+     "emotion": "calm",
+     "action": "sip",
+     "id": "l003"
+    },
+    {
+     "who": "bhola",
+     "text": "আরে দোস্ত, ফলোয়ার বাড়ে তো! লাইভ ছবি না দিলে স্মার্ট হওয়া যায় নাকি?",
+     "en": "Hey buddy, it gets me followers! How else do you prove you're cool without live photos?",
+     "emotion": "confused",
+     "action": "shrug",
+     "id": "l004"
+    },
+    {
+     "who": "tommy",
+     "text": "স্মার্ট? দাঁড়া! তোর ফোনে এই মাত্র নোটিফিকেশন আসল কে মেসের সামনে দাঁড়িয়ে আছে?!",
+     "en": "Cool? Wait! What notification just popped up on your phone about someone outside our mess?!",
+     "emotion": "surprised",
+     "action": "point",
+     "id": "l005"
+    },
+    {
+     "who": "bhola",
+     "text": "অ্যাঁ! কমেন্টে অচেনা আইডি লিখছে—তোমরা তো দোকানে, মেসের লক ভাঙতে সুবিধা হবে!",
+     "en": "Huh! A stranger commented: 'Since you're at the tea stall, breaking your lock will be easy'!",
+     "emotion": "panic",
+     "action": "jump",
+     "id": "l006"
+    },
+    {
+     "who": "mini",
+     "text": "সর্বনাশ! চোর জেনে গেছে মেস খালি! এক্ষুনি মেসের দিকে দৌড় দে!",
+     "en": "Disaster! A thief knows our room is empty! Run towards the mess right now!",
+     "emotion": "panic",
+     "action": "stop",
+     "id": "l007"
+    },
+    {
+     "who": "tommy",
+     "text": "তোরে আমি আস্ত চিবিয়ে খাব রে ভোলা! জলদি চল!",
+     "en": "I'm going to chew you alive, Bhola! Let's go, quick!",
+     "emotion": "angry",
+     "action": "head_hold",
+     "id": "l008"
+    }
+   ]
+  },
+  {
+   "location": "mess_room",
+   "present": [
+    "mini",
+    "bhola"
+   ],
+   "enter": [
+    "tommy"
+   ],
+   "order": [
+    "mini",
+    "bhola",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "tommy",
+     "text": "হাঁপাতে হাঁপাতে জান শেষ! ভাগ্যিস তালা ভাঙার আগেই পৌঁছাতে পারলাম!",
+     "en": "Out of breath completely! Lucky we arrived before anyone broke the lock!",
+     "emotion": "panic",
+     "action": "facepalm",
+     "id": "l009"
+    },
+    {
+     "who": "bhola",
+     "text": "ইস, বড্ড ভয় পাইয়া গেছিলাম! চোর ব্যাটা সত্যি আমার চেক-ইন দেখে মেসে আসছিল?!",
+     "en": "Phew, I was terrified! Did the thief really come here tracking my check-in?!",
+     "emotion": "sad",
+     "action": "facepalm",
+     "id": "l010"
+    },
+    {
+     "who": "mini",
+     "text": "শুধু চেক-ইন না, তোর প্রোফাইলটা একটু দেখ ভোলা! কী কী পোস্ট করেছিস?",
+     "en": "Not just the check-in, look at your profile, Bhola! What else have you posted?",
+     "emotion": "calm",
+     "action": "show_phone",
+     "id": "l011"
+    },
+    {
+     "who": "tommy",
+     "text": "কী পোস্ট করছোস আবার?! আমার কোনো গোপন ছবি দিস নাই তো?!",
+     "en": "What else did you post?! You didn't leak any private photos of mine, did you?!",
+     "emotion": "angry",
+     "action": "what",
+     "id": "l012"
+    },
+    {
+     "who": "mini",
+     "text": "দরজার নাম্বার প্লেট, মেসের চাবি, ভেতরের দামি ল্যাপটপ—সব ছবি পাবলিক করা!",
+     "en": "Our door number plate, mess keys, inside view with expensive laptops—all set to public!",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l013"
+    },
+    {
+     "who": "bhola",
+     "text": "আমি তো ভাবছি সুন্দর ব্যাকগ্রাউন্ড, সবাই লাইক দিব...",
+     "en": "I just thought it was a cool background and people would hit like...",
+     "emotion": "confused",
+     "action": "scratch",
+     "id": "l014"
+    },
+    {
+     "who": "tommy",
+     "text": "লাইক না ছাই! চোরকে ডাকাতির পুরো ইনভাইটেশন কার্ড পাঠাইছিস!",
+     "en": "Likes, my foot! You sent an open invitation card for burglars to rob us!",
+     "emotion": "angry",
+     "action": "cross",
+     "id": "l015"
+    },
+    {
+     "who": "bhola",
+     "text": "ডিলিট করে দিচ্ছি রে ভাই! এখনই সব ডিলিট করে দিচ্ছি!",
+     "en": "I'm deleting them right now, bro! Wiping everything off!",
+     "emotion": "panic",
+     "action": "phone",
+     "id": "l016"
+    },
+    {
+     "who": "mini",
+     "text": "শুধু ডিলিট করলেই হয় না। ইন্টারনেটে একবার ছবি গেলে সেটা যে কেউ সেভ করতে পারে।",
+     "en": "Just deleting isn't enough. Once posted online, anyone could have already saved it.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l017"
+    },
+    {
+     "who": "tommy",
+     "text": "ভাবলাম শান্তিমতো চা খাব, এই ব্যাটার সেলফি ঢংয়ে মেস খোয়া যাচ্ছিল!",
+     "en": "I thought I'd enjoy my tea peacefully, but this guy's selfie drama almost got us robbed!",
+     "emotion": "sad",
+     "action": "shrug",
+     "id": "l018"
+    },
+    {
+     "who": "bhola",
+     "text": "ভুল হয়ে গেছে দোস্ত, আমি আসলেই বুঝি নাই এত বড় বিপদ হতে পারে।",
+     "en": "My mistake, buddy. I really had no clue it could lead to such danger.",
+     "emotion": "sad",
+     "action": "explain",
+     "id": "l019"
+    },
+    {
+     "who": "mini",
+     "text": "চল ছাদে যাই, তোকে সোশ্যাল মিডিয়ার প্রাইভেসি সেটিং ঠিক করে দিচ্ছি।",
+     "en": "Let's head to the rooftop, I'll fix your social media privacy settings.",
+     "emotion": "calm",
+     "action": "none",
+     "id": "l020"
+    }
+   ]
+  },
+  {
+   "location": "rooftop",
+   "present": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "tommy",
+     "text": "ছাদের হাওয়াটা দারুণ! কিন্তু ভোলা, তুই আর ফোন হাতে নিবি না!",
+     "en": "The rooftop breeze is great! But Bhola, you better keep your hands off that phone!",
+     "emotion": "calm",
+     "action": "cross",
+     "id": "l021"
+    },
+    {
+     "who": "bhola",
+     "text": "মিনি, সোশ্যাল মিডিয়ায় কি তবে ছবি দেওয়াই অপরাধ?!",
+     "en": "Mini, is posting photos on social media totally forbidden then?!",
+     "emotion": "confused",
+     "action": "shrug",
+     "id": "l022"
+    },
+    {
+     "who": "mini",
+     "text": "অপরাধ না ভোলা, অসাবধানতা বিপদ ডেকে আনে! তিনটা নিয়ম মাথায় রাখবি।",
+     "en": "Not forbidden, but carelessness invites danger! Always remember three rules.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l023"
+    },
+    {
+     "who": "bhola",
+     "text": "বলো বলো, নোট করে নিচ্ছি!",
+     "en": "Tell me, tell me! I'm taking mental notes!",
+     "emotion": "happy",
+     "action": "point",
+     "id": "l024"
+    },
+    {
+     "who": "mini",
+     "text": "প্রথমত, লাইভ লোকেশন কখনও দিবি না। কোথাও ঘুরতে গেলে ফিরে এসে পোস্ট করবি।",
+     "en": "First, never share live locations. Post vacation photos only after returning home.",
+     "emotion": "calm",
+     "action": "show_phone",
+     "id": "l025"
+    },
+    {
+     "who": "tommy",
+     "text": "হ্যাঁ! চোরকে জানানোর দরকার নাই যে তোর বাড়ি এখন খালি পড়ে আছে!",
+     "en": "Exactly! No need to inform thieves that your house is currently empty!",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l026"
+    },
+    {
+     "who": "mini",
+     "text": "দ্বিতীয়ত, বাসা, মেসের চাবি, গাড়ির নম্বর বা আইডি কার্ডের ছবি পোস্ট একদম নিষেধ।",
+     "en": "Second, strictly never post pictures of house keys, vehicle plates, or ID cards.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l027"
+    },
+    {
+     "who": "bhola",
+     "text": "আইডি কার্ড বা চাবির ছবি দেখে কি কেউ ক্ষতি করতে পারে?!",
+     "en": "Can someone really cause harm just by looking at pictures of keys or ID cards?!",
+     "emotion": "surprised",
+     "action": "jump",
+     "id": "l028"
+    },
+    {
+     "who": "mini",
+     "text": "অবশ্যই! চাবির ছবি থেকে ডুপ্লিকেট বানানো যায়, আর আইডি কার্ড দিয়ে ফেক সিম তোলা যায়।",
+     "en": "Definitely! Keys can be 3D duplicated, and ID cards used to register fake SIMs.",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l029"
+    },
+    {
+     "who": "tommy",
+     "text": "আর তৃতীয় নিয়মটা আমি বলি—সারাদিন ফোনের ভেতর মুখ গুঁজে রাখবি না!",
+     "en": "And I'll give the third rule—stop gluing your face to your screen all day!",
+     "emotion": "angry",
+     "action": "facepalm",
+     "id": "l030"
+    },
+    {
+     "who": "mini",
+     "text": "তৃতীয় নিয়ম হলো, ব্যক্তিগত পোস্ট 'পাবলিক' না রেখে শুধু চেনা বন্ধুদের জন্য রাখবি।",
+     "en": "The third rule is: keep personal posts restricted to 'Friends Only', never 'Public'.",
+     "emotion": "laugh",
+     "action": "sip",
+     "id": "l031"
+    },
+    {
+     "who": "bhola",
+     "text": "ঘ্যাঙর ঘ্যাং! এইবার সব প্রাইভেসি অন করে দিছি, অচেনাদের নো এন্ট্রি!",
+     "en": "Ghangor ghang! Locked down all privacy settings now, no entry for strangers!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l032"
+    },
+    {
+     "who": "tommy",
+     "text": "যাক বাবা, শিক্ষা হইছে! এখন চল শান্তিমতো ডিম খিচুড়ি রান্না করি!",
+     "en": "Thank goodness, lesson learned! Now let's cook some egg khichuri peacefully!",
+     "emotion": "happy",
+     "action": "relief",
+     "id": "l033"
+    },
+    {
+     "who": "bhola",
+     "text": "চলো! খিচুড়ির সুন্দর ছবি তুলে সবাইকে... ইয়ে মানে, শুধু বন্ধুদের দেখাব!",
+     "en": "Let's go! I'll take great photos of the khichuri and show everyone... I mean, only friends!",
+     "emotion": "laugh",
+     "action": "jump",
+     "id": "l034"
+    },
+    {
+     "who": "mini",
+     "text": "ভোলার স্বভাব আর কোনোদিন বদলালো না রে!",
+     "en": "Bhola's habits are truly never going to change!",
+     "emotion": "laugh",
+     "action": "jump",
+     "id": "l035"
+    }
+   ],
+   "enter": []
+  }
+ ]
+}
