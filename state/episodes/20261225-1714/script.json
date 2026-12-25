@@ -1,0 +1,370 @@
+{
+ "title": "সেন্টমার্টিনে ভোলার ভ্লগ! সাগরে একি কাণ্ড?!",
+ "short_title": "সেন্টমার্টিনে ভোলার প্লাস্টিক কাণ্ড!",
+ "short_titles": [
+  "সেন্টমার্টিনে ভোলা এ কী করল?!",
+  "প্রবাল দ্বীপে ভোলার জরিমানা?!",
+  "সেন্টমার্টিনে প্লাস্টিক ফেললে কী হয়?!",
+  "ভোলার ব্যাগে সেন্টমার্টিনের প্রবাল?!",
+  "সেন্টমার্টিনে ভুলেও এই কাজ করবেন না!",
+  "ভোলার ভ্লগে সেন্টমার্টিনের আসল রূপ!"
+ ],
+ "thumb_text": "প্রবাল দ্বীপে ভোলা!",
+ "lesson": "সেন্টমার্টিনের প্রবাল ও জীববৈচিত্র্য রক্ষায় প্লাস্টিক বর্জন করুন এবং সৈকত পরিষ্কার রাখুন।",
+ "description": "সেন্টমার্টিন ভ্রমণে গিয়ে ভোলার ভ্লগ করতে গিয়ে ঘটল মজার কাণ্ড! জেনে নিন প্রবাল দ্বীপের সৌন্দর্য রক্ষার জরুরি নিয়ম ও ভ্রমণের সঠিক তথ্য।\n#SaintMartin #BholaVlog #BanglaCartoon #EcoTourism #Bangladesh",
+ "tags": [
+  "saint martin vlog",
+  "bhola cartoon",
+  "bangla cartoon",
+  "bangladesh travel",
+  "coral island",
+  "saint martin travel guide",
+  "funny cartoon bangla",
+  "save saint martin",
+  "travel tips bangla"
+ ],
+ "title_en": "Bhola's Saint Martin Vlog! Coral Island Trouble?!",
+ "description_en": "Bhola visits Saint Martin's Island for a travel vlog and learns the importance of protecting coral reefs and avoiding plastic pollution.\n#SaintMartin #BholaVlog #BanglaCartoon #EcoTourism #SaveCoral",
+ "comment_q": "তোমরা কি কখনো সেন্টমার্টিন গিয়েছ? দ্বীপের কোন জিনিসটা সবচেয়ে ভালো লেগেছে?",
+ "short_scene": 0,
+ "scenes": [
+  {
+   "location": "saint_martin",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "হ্যালো বন্ধুরা! সেন্টমার্টিনের নীল পানি দেখে আমি তো পুরোই কুপোকাত!",
+     "en": "Hello friends! I'm completely blown away by Saint Martin's blue water!",
+     "emotion": "happy",
+     "action": "phone",
+     "id": "l001"
+    },
+    {
+     "who": "tommy",
+     "text": "কুপোকাত পরে হ, আগে চিপসের প্যাকেটটা সাগরে ফেলা বন্ধ কর!",
+     "en": "Get blown away later, stop throwing your chips packet into the sea first!",
+     "emotion": "angry",
+     "action": "point",
+     "id": "l002"
+    },
+    {
+     "who": "bhola",
+     "text": "আরে একটুখানি প্লাস্টিকে সাগরের কী এমন ক্ষতি হবে টমি ভাই?!",
+     "en": "Come on Tommy, how much harm can a tiny piece of plastic do to the ocean?!",
+     "emotion": "confused",
+     "action": "shrug",
+     "id": "l003"
+    },
+    {
+     "who": "mini",
+     "text": "অনেক বড় ক্ষতি ভোলা! সেন্টমার্টিন আমাদের দেশের একমাত্র প্রবাল দ্বীপ!",
+     "en": "Immense harm Bhola! Saint Martin is our country's only coral island!",
+     "emotion": "calm",
+     "action": "stop",
+     "id": "l004"
+    },
+    {
+     "who": "mini",
+     "text": "এখানে প্লাস্টিক ফেললে সামুদ্রিক প্রাণীর দম বন্ধ হয়ে প্রবাল মরে যাবে!",
+     "en": "Throwing plastic here chokes marine life and kills the coral reefs!",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l005"
+    },
+    {
+     "who": "tommy",
+     "text": "আর পরিবেশ নষ্ট করলে সোজা কড়া জরিমানা! তখন বুঝবি মজা!",
+     "en": "And harming the environment means heavy fines! Then you'll learn!",
+     "emotion": "angry",
+     "action": "cross",
+     "id": "l006"
+    },
+    {
+     "who": "bhola",
+     "text": "বাপরে বাপ! ঘ্যাঙর ঘ্যাং! এই আমি পকেটে তুলে রাখলাম!",
+     "en": "Oh my goodness! Ghangor ghang! I'm putting it right back in my pocket!",
+     "emotion": "panic",
+     "action": "jump",
+     "id": "l007"
+    },
+    {
+     "who": "mini",
+     "text": "দ্বীপ সুন্দর রাখার দায়িত্ব সবার, কোনো ময়লা সাগরে ফেলা যাবে না।",
+     "en": "Keeping the island clean is everyone's duty, never dump trash in the sea.",
+     "emotion": "happy",
+     "action": "sip",
+     "id": "l008"
+    }
+   ]
+  },
+  {
+   "location": "saint_martin",
+   "present": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "enter": [],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "বন্ধুরা, দেখছো পায়ের নিচে কী সুন্দর পাথর আর ঝিনুক ছড়িয়ে আছে!",
+     "en": "Friends, look at these beautiful stones and shells scattered beneath our feet!",
+     "emotion": "happy",
+     "action": "phone",
+     "id": "l009"
+    },
+    {
+     "who": "bhola",
+     "text": "ভাবছি মেসের শোকেসে সাজিয়ে রাখতে দুই-চারটা ব্যাগে ভরে নিই!",
+     "en": "Thinking of packing a few in my bag to decorate our mess room showcase!",
+     "emotion": "surprised",
+     "action": "point",
+     "id": "l010"
+    },
+    {
+     "who": "tommy",
+     "text": "খবরদার! ওগুলো সাধারণ পাথর না ভোলা, জীবন্ত প্রবালের অংশ!",
+     "en": "Don't you dare! Those aren't ordinary stones Bhola, they're parts of living coral!",
+     "emotion": "panic",
+     "action": "head_hold",
+     "id": "l011"
+    },
+    {
+     "who": "mini",
+     "text": "ঠিক তাই! সৈকত থেকে প্রবাল বা শামুক-ঝিনুক কুড়িয়ে নেওয়া আইনত দণ্ডনীয়।",
+     "en": "Exactly! Collecting corals or seashells from the beach is illegal and punishable.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l012"
+    },
+    {
+     "who": "bhola",
+     "text": "তাই নাকি মিনি? আমি তো ভেবেছিলাম এগুলো এমনি পড়ে থাকা জিনিস!",
+     "en": "Really Mini? I thought these were just random discarded rocks!",
+     "emotion": "confused",
+     "action": "scratch",
+     "id": "l013"
+    },
+    {
+     "who": "mini",
+     "text": "প্রবাল তৈরি হতে হাজার বছর লাগে। এগুলো নষ্ট হলে দ্বীপটাই ভেঙে পড়বে।",
+     "en": "Corals take thousands of years to form. If damaged, the whole island will erode.",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l014"
+    },
+    {
+     "who": "tommy",
+     "text": "আর তুই সৌন্দর্য দেখতে আসছিস, সাথে করে লুটপাট করে নিয়ে যেতে নয়!",
+     "en": "And you came to admire the beauty, not to loot it away!",
+     "emotion": "angry",
+     "action": "what",
+     "id": "l015"
+    },
+    {
+     "who": "bhola",
+     "text": "ভুল হয়ে গেছে দোস্ত! শুধু ছবি তুলব, একটা প্রবালও ছোঁব না!",
+     "en": "My bad buddy! I will only take photos, won't touch a single coral!",
+     "emotion": "surprised",
+     "action": "wave",
+     "id": "l016"
+    },
+    {
+     "who": "mini",
+     "text": "স্মৃতি হিসেবে ছবি নাও, রেখে যাও কেবল পদচিহ্ন।",
+     "en": "Take only pictures as memories, leave behind only your footprints.",
+     "emotion": "happy",
+     "action": "explain",
+     "id": "l017"
+    }
+   ]
+  },
+  {
+   "location": "saint_martin",
+   "present": [
+    "tommy",
+    "mini",
+    "bhola"
+   ],
+   "enter": [],
+   "order": [
+    "tommy",
+    "mini",
+    "bhola"
+   ],
+   "lines": [
+    {
+     "who": "tommy",
+     "text": "অনেক জ্ঞান হলো! এবার চলো সেন্টমার্টিনের বিখ্যাত ডাব আর তাজা মাছ খাই!",
+     "en": "Enough lecturing! Let's go taste Saint Martin's famous coconut and fresh fish!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l018"
+    },
+    {
+     "who": "bhola",
+     "text": "ক্যামেরা অন! বন্ধুরা, দ্বীপের মিষ্টি ডাব আর কোরাল মাছ না খেলে জীবন বৃথা!",
+     "en": "Camera rolling! Guys, visiting the island without sweet coconut and coral fish is pointless!",
+     "emotion": "happy",
+     "action": "phone",
+     "id": "l019"
+    },
+    {
+     "who": "mini",
+     "text": "খাবার খাওয়ার সময় ওয়ান-টাইম প্লাস্টিকের প্লেট পরিহার করাই ভালো।",
+     "en": "When eating, it is best to avoid single-use plastic plates and cups.",
+     "emotion": "calm",
+     "action": "sip",
+     "id": "l020"
+    },
+    {
+     "who": "tommy",
+     "text": "নিজের রিইউজেবল বোতল সাথে রাখাই সবচেয়ে বুদ্ধিমানের কাজ!",
+     "en": "Carrying your own reusable water bottle is the smartest thing to do!",
+     "emotion": "calm",
+     "action": "relief",
+     "id": "l021"
+    },
+    {
+     "who": "bhola",
+     "text": "আচ্ছা মিনি, সেন্টমার্টিন বেড়াতে আসার সবচেয়ে ভালো সময় কোনটা?",
+     "en": "By the way Mini, what is the best time of year to visit Saint Martin?",
+     "emotion": "confused",
+     "action": "shrug",
+     "id": "l022"
+    },
+    {
+     "who": "mini",
+     "text": "সাধারণত শীতের মৌসুমে সাগর শান্ত থাকে আর পর্যটকবাহী জাহাজ চলাচল করে।",
+     "en": "Usually during the winter season the sea stays calm and passenger ships operate.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l023"
+    },
+    {
+     "who": "tommy",
+     "text": "আর ফেরার সময় জাহাজের টিকিট আর সময় আগেই নিশ্চিত রাখতে হবে!",
+     "en": "And you must confirm your return ship tickets and schedule in advance!",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l024"
+    },
+    {
+     "who": "bhola",
+     "text": "একদম ঠিক! নইলে দ্বীপে আটকা পড়ে মহা বিপদে পড়তে হবে!",
+     "en": "Exactly right! Otherwise getting stranded on the island will be a huge hassle!",
+     "emotion": "panic",
+     "action": "facepalm",
+     "id": "l025"
+    },
+    {
+     "who": "mini",
+     "text": "আর সাগরে নামার আগে অবশ্যই জোয়ার-ভাটার সময় জেনে নিরাপদ এলাকায় থাকবে।",
+     "en": "And always check the tide schedule before swimming and stay in safe zones.",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l026"
+    }
+   ]
+  },
+  {
+   "location": "saint_martin",
+   "present": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "enter": [],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "বন্ধুরা, সেন্টমার্টিনের লাল টুকটুকে সূর্যাস্ত দেখে মনটা জুড়িয়ে গেল!",
+     "en": "Friends, watching the glowing crimson sunset in Saint Martin has refreshed my soul!",
+     "emotion": "happy",
+     "action": "phone",
+     "id": "l027"
+    },
+    {
+     "who": "tommy",
+     "text": "আমার পেটটাও সুস্বাদু তাজা মাছ খেয়ে একদম শান্ত হয়ে গেছে!",
+     "en": "My stomach is also completely satisfied after that delicious fresh fish!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l028"
+    },
+    {
+     "who": "mini",
+     "text": "কিন্তু এই প্রাকৃতিক সৌন্দর্য টিকিয়ে রাখাটাই আমাদের সবার বড় দায়িত্ব।",
+     "en": "However, preserving this natural paradise is our greatest collective responsibility.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l029"
+    },
+    {
+     "who": "bhola",
+     "text": "আজকের এই বিশেষ ভ্লগ থেকে আমরা সবাই কী শিক্ষা পেলাম মিনি?",
+     "en": "What valuable lesson did we all learn from today's special vlog Mini?",
+     "emotion": "confused",
+     "action": "shrug",
+     "id": "l030"
+    },
+    {
+     "who": "mini",
+     "text": "প্রবাল দ্বীপের পরিবেশ বাঁচাতে প্লাস্টিক বর্জন করব, প্রবাল ধ্বংস করব না।",
+     "en": "To save the coral island, we must reject plastics and protect coral life.",
+     "emotion": "happy",
+     "action": "explain",
+     "id": "l031"
+    },
+    {
+     "who": "tommy",
+     "text": "আর যে কোনো পর্যটন স্থানে ময়লা নির্দিষ্ট ডাস্টবিনেই ফেলব!",
+     "en": "And at any tourist destination, we will always throw waste into proper bins!",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l032"
+    },
+    {
+     "who": "bhola",
+     "text": "ঘ্যাঙর ঘ্যাং! প্রকৃতি বাঁচলেই সুন্দর থাকবে আমাদের বাংলাদেশ!",
+     "en": "Ghangor ghang! Only if nature survives will our Bangladesh stay beautiful!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l033"
+    },
+    {
+     "who": "mini",
+     "text": "সবাই সচেতন থাকুন, পরিবেশের প্রতি যত্নশীল হয়ে ভ্রমণ করুন!",
+     "en": "Stay aware everyone, and travel with care for mother nature!",
+     "emotion": "happy",
+     "action": "explain",
+     "id": "l034"
+    }
+   ]
+  }
+ ],
+ "series": "travel"
+}
