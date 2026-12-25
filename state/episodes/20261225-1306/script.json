@@ -1,0 +1,378 @@
+{
+ "title": "ভোলার সারারাত রিল দেখা! সকালে মেসের কাপে এ কী কাণ্ড?!",
+ "short_title": "ভোলার চায়ের কাপে মোবাইল!",
+ "short_titles": [
+  "চায়ের কাপে বিস্কুট ভেবে মোবাইল?!",
+  "সারারাত রিল দেখলে সকালে যা হয়!",
+  "ভোলার টুথপেস্ট বনাম শেভিং ক্রিম!",
+  "ঘুমানোর আগে ফোন দেখলে ঘুম উধাও কেন?",
+  "মেসের ড্রয়ারে ফোন বন্দি ভোলার!",
+  "স্ক্রিন টাইম কমানোর ম্যাজিক ট্রিক!"
+ ],
+ "thumb_text": "চায়ে মোবাইল ডুবাল ভোলা?!",
+ "lesson": "সুস্থ শরীর আর শান্তির ঘুমের জন্য ঘুমানোর অন্তত এক ঘণ্টা আগে মোবাইল ফোন দূরে রাখুন।",
+ "description": "সারারাত শুয়ে শুয়ে মোবাইলে স্ক্রল করে ভোলার সকালে এ কী দশা! ঘুমের অভাবে চায়ের কাপে মোবাইল ভেজানো থেকে শুরু করে ভুল কাণ্ড। দেখুন কীভাবে অতিরিক্ত স্ক্রিন টাইম কমিয়ে ভোলা ফিরে পেল শান্তির ঘুম।\n#ScreenTime #DigitalWellbeing #BanglaCartoon #BholaTommyMini #SleepHygiene",
+ "tags": [
+  "bangla cartoon",
+  "bhola cartoon",
+  "screen addiction",
+  "mobile phone habits",
+  "sleep problems",
+  "funny bangla video",
+  "animation bangladesh",
+  "dhaka mess life"
+ ],
+ "title_en": "Bhola's Late Night Doomscrolling! Tea Stall Chaos Next Morning?!",
+ "description_en": "Staying up all night on his phone leaves Bhola sleep-deprived and dipping his mobile in hot tea! Watch how Mini and Tommy help him beat screen addiction.\n#ScreenTime #DigitalWellbeing #BanglaCartoon #AnimationBangla #HealthySleep",
+ "comment_q": "ঘুমানোর আগে তোমরা কে কে মোবাইলে রিল দেখতে দেখতে রাত কাবার করে ফেলো? সত্যি করে বলো!",
+ "short_scene": 0,
+ "scenes": [
+  {
+   "location": "tea_stall",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "tommy",
+     "text": "ভোলা! চোখ ডলতে ডলতে তুই আমার চায়ের কাপে নিজের মোবাইল ডুবাচ্ছিস কেন?!",
+     "en": "Bhola! Why are you rubbing your eyes and dipping your phone into my tea cup?!",
+     "emotion": "angry",
+     "action": "what",
+     "id": "l001"
+    },
+    {
+     "who": "bhola",
+     "text": "অ্যাঁ! আমি ভাবছি এটা বিস্কুট! চোখ দুইটা যেন আঠা দিয়ে লাগানো...",
+     "en": "Huh! I thought it was a biscuit! My eyes feel glued shut...",
+     "emotion": "confused",
+     "action": "shrug",
+     "id": "l002"
+    },
+    {
+     "who": "mini",
+     "text": "ডুবা তো বটেই! কাল রাত চারটাতেও তোর ফেসবুক আইডি অ্যাক্টিভ দেখাচ্ছিল!",
+     "en": "Serves you right! Your Facebook ID was active even at 4 AM last night!",
+     "emotion": "calm",
+     "action": "sip",
+     "id": "l003"
+    },
+    {
+     "who": "tommy",
+     "text": "চারটা?! সারারাত খালি টুনটুন আর আলোর ঝলকানি! মেস তো না, ভূতের বাড়ি!",
+     "en": "4 AM?! All night it was just bleeps and screen flashes! It's a haunted house, not a mess!",
+     "emotion": "angry",
+     "action": "head_hold",
+     "id": "l004"
+    },
+    {
+     "who": "bhola",
+     "text": "কী করব ভাই, শুয়ে শুয়ে ভাবলাম দুইটা রিল দেখি, দেখতে দেখতে ভোর পাঁচটা!",
+     "en": "What could I do, bro? Thought I'd watch two reels, next thing I knew it was 5 AM!",
+     "emotion": "sad",
+     "action": "facepalm",
+     "id": "l005"
+    },
+    {
+     "who": "mini",
+     "text": "মোবাইলের নীল আলো মস্তিষ্কে সংকেত পাঠায় যে এখনো দিন আছে। ঘুম আসবে কেমনে?",
+     "en": "The phone's blue light signals your brain that it's still daytime. How will sleep come?",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l006"
+    },
+    {
+     "who": "bhola",
+     "text": "ওরে বাবা! সারাদিন মাথা ঝিমঝিম করে, মনে হয় মাথায় ভারী ইট বসানো!",
+     "en": "Oh gosh! My head spins all day, feels like a heavy brick is placed on it!",
+     "emotion": "panic",
+     "action": "jump",
+     "id": "l007"
+    },
+    {
+     "who": "tommy",
+     "text": "রাত জাগবি তো দিনে পাগলামি করবিই! চা খা, আর ফোন এখনই পকেটে ঢোকা!",
+     "en": "Stay awake all night and you'll go mad by day! Drink your tea and pocket that phone!",
+     "emotion": "angry",
+     "action": "point",
+     "id": "l008"
+    }
+   ]
+  },
+  {
+   "location": "mess_room",
+   "present": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "enter": [],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "চোখ ভীষণ জ্বালাপোড়া করতেছে রে মিনি! কাজের একটা কথাও মনে রাখতে পারছি না।",
+     "en": "My eyes are burning badly, Mini! I can't remember a single piece of work.",
+     "emotion": "sad",
+     "action": "scratch",
+     "id": "l009"
+    },
+    {
+     "who": "mini",
+     "text": "ঘুম কম হলে স্মৃতিশক্তি দুর্বল হবেই, কোনো কিছুতেই মন বসে না।",
+     "en": "Poor sleep weakens memory and completely shatters concentration.",
+     "emotion": "calm",
+     "action": "stop",
+     "id": "l010"
+    },
+    {
+     "who": "tommy",
+     "text": "আর মেজাজ খিটখিটে হবে! সকালে টুথপেস্ট ভেবে যে শেভিং ক্রিম দিয়ে ব্রাশ করছিলি?!",
+     "en": "And your temper goes crazy! You brushed with shaving cream thinking it was toothpaste!",
+     "emotion": "angry",
+     "action": "cross",
+     "id": "l011"
+    },
+    {
+     "who": "bhola",
+     "text": "ওইটা শেভিং ক্রিম ছিল?! আমি তো বলি পেস্টে এত বেশি ফেনা হচ্ছে ক্যান!",
+     "en": "That was shaving cream?! I was wondering why the paste tasted so foamy!",
+     "emotion": "surprised",
+     "action": "facepalm",
+     "id": "l012"
+    },
+    {
+     "who": "mini",
+     "text": "ভাগ্যিস গিলে ফেলিস নাই! টানা কম ঘুম কিন্তু শরীরের রোগ প্রতিরোধ ক্ষমতাও কমায়।",
+     "en": "Lucky you didn't swallow it! Continuous sleep deprivation destroys immunity too.",
+     "emotion": "laugh",
+     "action": "none",
+     "id": "l013"
+    },
+    {
+     "who": "bhola",
+     "text": "কিন্তু বিছানায় শুলেই ফোনটা হাতছানি দেয়! আঙুল নিজে নিজেই স্ক্রল করে!",
+     "en": "But as soon as I lie down, the phone tempts me! My finger scrolls on its own!",
+     "emotion": "panic",
+     "action": "phone",
+     "id": "l014"
+    },
+    {
+     "who": "tommy",
+     "text": "আঙুল স্ক্রল করে না ছাই! নোটিফিকেশন বন্ধ করে ড্রয়ারে রাখতে পারিস না?!",
+     "en": "Finger scrolls my foot! Can't you turn off notifications and put it in a drawer?!",
+     "emotion": "angry",
+     "action": "what",
+     "id": "l015"
+    },
+    {
+     "who": "mini",
+     "text": "এটা ডিজিটাল আসক্তি। বিছানায় ফোন নিয়ে ঘুমাতে গেলেই মানুষ এই ফাঁদে পড়ে।",
+     "en": "That's digital addiction. Taking your phone to bed always traps you like this.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l016"
+    },
+    {
+     "who": "bhola",
+     "text": "তাহলে বাঁচার বুদ্ধি কী? আমি কি আর শান্তিমতো ঘুমাইতে পারব না?",
+     "en": "Then what's the way out? Will I never be able to sleep peacefully again?",
+     "emotion": "confused",
+     "action": "shrug",
+     "id": "l017"
+    },
+    {
+     "who": "mini",
+     "text": "নিয়ম মানলেই পারবি। চল ছাদে যাই, ঠাণ্ডা বাতাস আর সমাধান দুটোই পাবি।",
+     "en": "Just follow some rules. Let's head to the roof, you'll get fresh air and solutions.",
+     "emotion": "calm",
+     "action": "show_phone",
+     "id": "l018"
+    }
+   ]
+  },
+  {
+   "location": "rooftop",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "আহা, ছাদের বাতাসটা কী ঠান্ডা! মাথার ভারটা একটু হালকা লাগতেছে রে ভাই।",
+     "en": "Ah, the breeze up here is so cool! My heavy head feels a bit lighter, friends.",
+     "emotion": "calm",
+     "action": "wave",
+     "id": "l019"
+    },
+    {
+     "who": "tommy",
+     "text": "বাতাস ভালো লাগবেই! তবে আসল দাওয়াই মিনি দেবে। মিনি, কড়া নিয়মটা বলে দে!",
+     "en": "Of course you'll like it! But Mini has the real cure. Mini, tell him the strict rules!",
+     "emotion": "calm",
+     "action": "relief",
+     "id": "l020"
+    },
+    {
+     "who": "mini",
+     "text": "এক নম্বর নিয়ম: ঘুমাতে যাওয়ার ঠিক এক ঘণ্টা আগে ফোন আর সব স্ক্রিন বন্ধ।",
+     "en": "Rule number one: turn off your phone and all screens one hour before bedtime.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l021"
+    },
+    {
+     "who": "bhola",
+     "text": "এক ঘণ্টা আগে?! ততক্ষণে বিছানায় শুয়ে আমি করবটা কী?!",
+     "en": "A whole hour before?! What on earth will I do lying in bed until then?!",
+     "emotion": "surprised",
+     "action": "jump",
+     "id": "l022"
+    },
+    {
+     "who": "mini",
+     "text": "বই পড়বি, হালকা গান শুনবি। আর চার্জার থাকবে তোর বিছানা থেকে অন্তত দশ ফুট দূরে!",
+     "en": "Read a book, listen to soft music. And keep the charger ten feet away from bed!",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l023"
+    },
+    {
+     "who": "tommy",
+     "text": "আর রাতে ডু-নট-ডিস্টার্ব অন রাখবি! নোটিফিকেশনের টুংটাং আওয়াজ মেসের কেউ সইবে না!",
+     "en": "And turn on Do-Not-Disturb! Nobody in this mess will tolerate midnight notification pings!",
+     "emotion": "angry",
+     "action": "point",
+     "id": "l024"
+    },
+    {
+     "who": "bhola",
+     "text": "ঘ্যাঙর ঘ্যাং! এইবার বুদ্ধি পেয়েছি! ফোন টেবিলে রেখে সোজা কম্বল মুড়ি দেব!",
+     "en": "Ghangor ghang! Got the trick now! Phone on the table, straight under the blanket!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l025"
+    },
+    {
+     "who": "mini",
+     "text": "আর প্রতিদিন একটা নির্দিষ্ট সময়ে ঘুমাবি আর উঠবি। দেখবি ক্লান্তি উধাও হয়ে গেছে।",
+     "en": "And stick to a fixed sleep and wake time every day. Fatigue will vanish completely.",
+     "emotion": "calm",
+     "action": "none",
+     "id": "l026"
+    },
+    {
+     "who": "tommy",
+     "text": "আজ রাতে যদি তুই লুকিয়ে রিল দেখিস, তোর ফোনের চার্জার দিয়ে আমি ঘুড়ি উড়াব!",
+     "en": "If you secretly watch reels tonight, I'll use your charger cord to fly kites!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l027"
+    }
+   ]
+  },
+  {
+   "location": "mess_room",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "ঘ্যাঙর ঘ্যাং! সুপ্রভাত বন্ধুরা! শরীরটা আজ পাখির মতো হালকা লাগতেছে!",
+     "en": "Ghangor ghang! Good morning, buddies! My body feels light as a bird today!",
+     "emotion": "happy",
+     "action": "jump",
+     "id": "l028"
+    },
+    {
+     "who": "tommy",
+     "text": "অ্যাঁ! তুই সকাল সাতটায় লাফিয়ে উঠেছিস?! আমি তো ভাবলাম ভূত দেখলাম!",
+     "en": "Huh! You woke up jumping at 7 AM?! I thought I was seeing a ghost!",
+     "emotion": "surprised",
+     "action": "what",
+     "id": "l029"
+    },
+    {
+     "who": "bhola",
+     "text": "রাত দশটায় ফোন ড্রয়ারে তালা দিয়ে ঘুমাইছিলাম! এক ঘুমে সকাল, কোনো ক্লান্তি নাই!",
+     "en": "Locked my phone in the drawer at 10 PM! Slept like a log till morning, no fatigue!",
+     "emotion": "happy",
+     "action": "explain",
+     "id": "l030"
+    },
+    {
+     "who": "mini",
+     "text": "দেখলি তো! ভালো ঘুম মনকে তরতাজা রাখে আর মেজাজও ঠান্ডা করে।",
+     "en": "See that! Sound sleep refreshes your mind and keeps your temper in check.",
+     "emotion": "happy",
+     "action": "sip",
+     "id": "l031"
+    },
+    {
+     "who": "bhola",
+     "text": "মাথার ভার একদম গায়েব! আনন্দ উদযাপনে আজ মামার দোকান থেকে পরোটা আমি খাওয়াব!",
+     "en": "My headache is totally gone! To celebrate, parathas from Mama's stall are on me today!",
+     "emotion": "laugh",
+     "action": "cheer",
+     "id": "l032"
+    },
+    {
+     "who": "tommy",
+     "text": "হুররে! কিন্তু খবরদার, আবার পরোটা খেতে খেতে রিল দেখতে শুরু করিস না যেন!",
+     "en": "Hooray! But watch out, don't you start doomscrolling reels while eating parathas!",
+     "emotion": "happy",
+     "action": "relief",
+     "id": "l033"
+    },
+    {
+     "who": "mini",
+     "text": "স্ক্রিন টাইম কমালে জীবনের আসল আনন্দ আর সুস্থ ঘুম দুটোই ফিরে আসে।",
+     "en": "Cutting screen time brings back real life joy and peaceful sleep.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l034"
+    },
+    {
+     "who": "bhola",
+     "text": "একদম খাঁটি কথা! আজ থেকে স্ক্রিন কম, ঘুম জমজমাট!",
+     "en": "Absolute truth! From now on, less screen and super sound sleep!",
+     "emotion": "happy",
+     "action": "wave",
+     "id": "l035"
+    }
+   ]
+  }
+ ]
+}
