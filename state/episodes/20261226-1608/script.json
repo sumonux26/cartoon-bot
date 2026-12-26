@@ -1,0 +1,345 @@
+{
+ "title": "ভোলার ব্যাংক অ্যাকাউন্ট গায়েব?! ভুয়া এসএমএসের ফাঁদ!",
+ "short_title": "নকল ব্যাংক এসএমএস সাবধান!",
+ "short_titles": [
+  "ভোলার অ্যাকাউন্টে এ কী মেসেজ?!",
+  "পিন দিলেই সব টাকা হাওয়া?!",
+  "নকল ব্যাংক এসএমএস চেনার সহজ উপায়!",
+  "ভোলার ২০ হাজার টাকা কি গায়েব?!",
+  "ব্যাংকের মেসেজে ব্যক্তিগত নম্বর কেন?!",
+  "এক ক্লিকেই মেসের টাকা শেষ?!"
+ ],
+ "thumb_text": "ভুয়া ব্যাংক এসএমএস?!",
+ "lesson": "ব্যাংক কখনো এসএমএসে পিন, ওটিপি বা লিংক পাঠায় না; ব্যক্তিগত নম্বর থেকে আসা মেসেজ দেখলেই সতর্ক হোন।",
+ "description": "ব্যাংকের মেসেজ দেখে ভোলার মাথায় হাত! অ্যাকাউন্টের সব টাকা নাকি এখনই কাটা যাবে! মিনি আর টমি কীভাবে ভোলাকে সাইবার প্রতারকদের ফাঁদ থেকে বাঁচাল? জেনে নিন নকল ব্যাংক এসএমএস চেনার উপায়।\n#BankScam #CyberSafety #BanglaCartoon #BholaTommyMini #AwarenessCartoon",
+ "tags": [
+  "bank sms scam",
+  "fake bank message",
+  "bangla cartoon",
+  "bhola tommy mini",
+  "cyber security bangla",
+  "otp pin scam",
+  "educational cartoon",
+  "dhaka mess comedy"
+ ],
+ "title_en": "Bhola's Bank Account Hacked?! The Fake Bank SMS Trap!",
+ "description_en": "Bhola panics after receiving a fake bank SMS warning him of an immediate deduction! Learn with Bhola, Tommy, and Mini how to spot fake bank alerts and protect your PIN.\n#CyberSafety #FakeSMS #BanglaAnimation #BholaCartoons #OnlineFraud",
+ "comment_q": "আপনার ফোনেও কি কখনো এমন ব্যাংক ব্লক বা টাকা কাটার ভুয়া মেসেজ এসেছে?",
+ "short_scene": 0,
+ "scenes": [
+  {
+   "location": "tea_stall",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "মিনি! সর্বনাশ হয়ে গেছে! ব্যাংকে জমানো মেসের সব টাকা নাকি কাটা যাবে!",
+     "en": "Mini! Disaster struck! All our saved mess money will be deducted!",
+     "emotion": "panic",
+     "action": "jump",
+     "id": "l001"
+    },
+    {
+     "who": "tommy",
+     "text": "কী বলিস ব্যাঙ! তুই আবার কী অকাজ করছিস? মেসে খাব কী শুনি?!",
+     "en": "What are you saying, frog! What did you mess up? What will we eat?!",
+     "emotion": "angry",
+     "action": "what",
+     "id": "l002"
+    },
+    {
+     "who": "bhola",
+     "text": "আমি কিছু করিনি রে টমি! এই দ্যাখ মোবাইলে ব্যাংকের জরুরি মেসেজ আসছে!",
+     "en": "I did nothing, Tommy! Look at this urgent bank SMS on my phone!",
+     "emotion": "panic",
+     "action": "phone",
+     "id": "l003"
+    },
+    {
+     "who": "mini",
+     "text": "দে তো ফোনটা, আগে পড়ে দেখি। এতো লাফালাফি করিস না ভোলা।",
+     "en": "Give me the phone, let me read it first. Don't jump so much, Bhola.",
+     "emotion": "calm",
+     "action": "sip",
+     "id": "l004"
+    },
+    {
+     "who": "bhola",
+     "text": "মেসেজে বলছে এখনই লিংকে পিন না দিলে অ্যাকাউন্ট সারা জীবনের জন্য বন্ধ!",
+     "en": "The SMS says if I don't enter my PIN on this link, account is closed forever!",
+     "emotion": "panic",
+     "action": "explain",
+     "id": "l005"
+    },
+    {
+     "who": "tommy",
+     "text": "দেরি করিস না ভোলা! চল ব্যাংকের বুথে যাই, আগে সব টাকা তুলে ফেলি!",
+     "en": "Don't delay, Bhola! Let's rush to the ATM booth and cash out everything!",
+     "emotion": "panic",
+     "action": "point",
+     "id": "l006"
+    },
+    {
+     "who": "mini",
+     "text": "আরে থাম তোরা! এই মেসেজের প্রেরকের নম্বরটা কেমন যেন অদ্ভুত!",
+     "en": "Hold on, both of you! The sender's number on this SMS looks weird!",
+     "emotion": "confused",
+     "action": "stop",
+     "id": "l007"
+    },
+    {
+     "who": "bhola",
+     "text": "সন্দেহ করার সময় নাই মিনি! টাকা গেলে না খেয়ে মরব! জলদি বুথে চল!",
+     "en": "No time for doubt, Mini! If the money is gone, we starve! Run to the booth!",
+     "emotion": "panic",
+     "action": "wave",
+     "id": "l008"
+    }
+   ]
+  },
+  {
+   "location": "atm_booth",
+   "present": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "enter": [],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "কার্ড ঢুকাচ্ছি টমি! আগে ব্যালেন্স চেক করে সব টাকা ক্যাশ করে ফেলি!",
+     "en": "Inserting my card, Tommy! Let's check balance and withdraw all cash!",
+     "emotion": "panic",
+     "action": "phone",
+     "id": "l009"
+    },
+    {
+     "who": "tommy",
+     "text": "তাড়াতাড়ি চাপ বোতাম! মেসেজের সময় পার হলে এক পয়সাও পাবি না!",
+     "en": "Press the buttons fast! If time expires, you won't get a single penny!",
+     "emotion": "angry",
+     "action": "jump",
+     "id": "l010"
+    },
+    {
+     "who": "mini",
+     "text": "টমি, তুই তো ভোলার চেয়েও বোকা! আগে স্ক্রিনে ব্যালেন্স দ্যাখ!",
+     "en": "Tommy, you're sillier than Bhola! Check the balance on screen first!",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l011"
+    },
+    {
+     "who": "bhola",
+     "text": "আরে! ব্যালেন্স তো পুরো বিশ হাজার টাকাই অক্ষত দেখাচ্ছে!",
+     "en": "Wait! The balance shows all twenty thousand taka totally intact!",
+     "emotion": "surprised",
+     "action": "point",
+     "id": "l012"
+    },
+    {
+     "who": "tommy",
+     "text": "অ্যাঁ?! টাকা কাটে নাই?! তাহলে মেসেজে অমন ভয় দেখাল কেন রে?!",
+     "en": "Huh?! Money wasn't cut?! Then why did they scare us like that in the SMS?!",
+     "emotion": "confused",
+     "action": "head_hold",
+     "id": "l013"
+    },
+    {
+     "who": "mini",
+     "text": "কারণ ওটা ব্যাংকের মেসেজই না! ওটা ছিল ধান্দাবাজ প্রতারকের ফাঁদ!",
+     "en": "Because that wasn't a bank message at all! It was a scammer's trap!",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l014"
+    },
+    {
+     "who": "bhola",
+     "text": "ব্যাংকের না?! কিন্তু মেসেজে তো বড় করে লেখা 'ব্যাংক অ্যালার্ট'!",
+     "en": "Not from the bank?! But the text clearly says 'Bank Alert'!",
+     "emotion": "confused",
+     "action": "scratch",
+     "id": "l015"
+    },
+    {
+     "who": "mini",
+     "text": "যে কেউ চাইলেই অমন নাম লিখে ভুয়া এসএমএস বানিয়ে পাঠাতে পারে!",
+     "en": "Anyone can write a fake label and send such a phishing SMS!",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l016"
+    },
+    {
+     "who": "tommy",
+     "text": "কী বলিস রে মিনি?! ওই বাটপাড়টারে পাইলে আজকে কান মলে দিতাম!",
+     "en": "What are you saying, Mini?! If I caught that crook, I'd twist his ears!",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l017"
+    },
+    {
+     "who": "mini",
+     "text": "মেসের ঘরে চল, তোদের বুঝিয়ে বলছি কীভাবে ভুয়া এসএমএস চিনতে হয়।",
+     "en": "Let's head to the mess room, I'll explain how to identify fake bank SMS.",
+     "emotion": "calm",
+     "action": "none",
+     "id": "l018"
+    }
+   ]
+  },
+  {
+   "location": "mess_room",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "মিনি, আমার তো বুক এখনও ধড়ফড় করতেছে! কীভাবে বুঝলি ওটা ভুয়া?",
+     "en": "Mini, my heart is still pounding! How did you realize it was fake?",
+     "emotion": "panic",
+     "action": "explain",
+     "id": "l019"
+    },
+    {
+     "who": "mini",
+     "text": "প্রথম লক্ষণ: আসল ব্যাংকের মেসেজে মাস্কিং নাম থাকে, সাধারণ ১১ ডিজিটের নম্বর না।",
+     "en": "First sign: Real bank SMS has an official masking name, not a personal 11-digit number.",
+     "emotion": "calm",
+     "action": "show_phone",
+     "id": "l020"
+    },
+    {
+     "who": "tommy",
+     "text": "দাঁড়া, এসএমএসটা দেখি! হ্যারে, এটা তো ০১৭ দিয়ে শুরু পার্সোনাল নম্বর!",
+     "en": "Wait, let me see! Hey, this really is a personal number starting with 017!",
+     "emotion": "surprised",
+     "action": "point",
+     "id": "l021"
+    },
+    {
+     "who": "bhola",
+     "text": "হায় হায়! আমি তো ভয়ে প্রেরকের নম্বরের দিকে খেয়ালই করিনি!",
+     "en": "Oh no! In sheer panic, I didn't even notice the sender's number!",
+     "emotion": "sad",
+     "action": "facepalm",
+     "id": "l022"
+    },
+    {
+     "who": "mini",
+     "text": "দ্বিতীয় লক্ষণ: কোনো ব্যাংক কখনো এসএমএসে পিন, ওটিপি বা পাসওয়ার্ড চায় না।",
+     "en": "Second sign: No bank ever asks for your PIN, OTP, or password via SMS.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l023"
+    },
+    {
+     "who": "tommy",
+     "text": "আর মেসেজে ভয় দেখিয়ে তোকে লিংকে ঢুকে পিন দিতে বলছিল!",
+     "en": "And the message used fear to force you into entering your PIN on a link!",
+     "emotion": "angry",
+     "action": "cross",
+     "id": "l024"
+    },
+    {
+     "who": "mini",
+     "text": "তৃতীয় লক্ষণ: লিংকের চেহারা দ্যাখ, হিজিবিজি বানান! ব্যাংকের আসল সাইট না।",
+     "en": "Third sign: Look at that link, weird scrambled spelling! Not the bank's real website.",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l025"
+    },
+    {
+     "who": "bhola",
+     "text": "যদি আমি সরল মনে ওই লিংকে পিন দিয়ে দিতাম, তাহলে কী হতো?",
+     "en": "If I had naively entered my PIN into that link, what would have happened?",
+     "emotion": "confused",
+     "action": "scratch",
+     "id": "l026"
+    },
+    {
+     "who": "mini",
+     "text": "তাহলে তোর অ্যাকাউন্টের সব টাকা সত্যি সত্যিই প্রতারকেরা চুরি করে নিত!",
+     "en": "Then scammers would have genuinely stolen every single taka from your account!",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l027"
+    },
+    {
+     "who": "tommy",
+     "text": "সর্বনাশ! তার মানে তুই এক ক্লিকেই আমাদের মেসের চাল-ডালের টাকা ওড়াতাস?!",
+     "en": "Disaster! That means in one click you almost wiped out our grocery budget?!",
+     "emotion": "angry",
+     "action": "what",
+     "id": "l028"
+    },
+    {
+     "who": "bhola",
+     "text": "বড় বাঁচা বেঁচে গেলাম! আর কোনোদিন যাচাই ছাড়া লিংকে ক্লিক করব না!",
+     "en": "What a narrow escape! I will never click unverified links again!",
+     "emotion": "sad",
+     "action": "shrug",
+     "id": "l029"
+    },
+    {
+     "who": "mini",
+     "text": "মনে রাখিস, এমন এসএমএস পেলেই সাথে সাথে ব্যাংকের অফিশিয়াল হেল্পলাইনে ফোন দিবি।",
+     "en": "Remember, whenever you get such an SMS, immediately call the bank's official helpline.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l030"
+    },
+    {
+     "who": "tommy",
+     "text": "আর পিন বা ওটিপি কাউকে দেওয়া মানে নিজের গলায় নিজে দড়ি দেওয়া!",
+     "en": "And sharing your PIN or OTP is like inviting your own ruin!",
+     "emotion": "calm",
+     "action": "relief",
+     "id": "l031"
+    },
+    {
+     "who": "bhola",
+     "text": "টাকা বেঁচে গেছে! ঘ্যাঙর ঘ্যাং! চল টমি, আনন্দ করে জিলাপি খাই!",
+     "en": "The money is saved! Ghangor ghang! Come on Tommy, let's celebrate with jilapi!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l032"
+    },
+    {
+     "who": "tommy",
+     "text": "জিলাপির কথায় রাগ ভুলে গেলাম! চল আগে দোকানে যাই!",
+     "en": "At the mention of jilapi, my anger vanishes! Let's rush to the sweet shop!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l033"
+    }
+   ]
+  }
+ ]
+}
