@@ -877,6 +877,9 @@
    "playlist",
    "english_subs",
    "comment"
+  ],
+  "comp2": [
+   "playlist"
   ]
  },
  "playlists": {
@@ -1530,8 +1533,8 @@
   "cox_bazar",
   "saint_martin"
  ],
- "compilations": 1,
- "last_compilation": "2026-12-19T13:03:53.786486+00:00",
+ "compilations": 2,
+ "last_compilation": "2026-12-26T17:04:20.301872+00:00",
  "compilation_log": [
   {
    "k": 1,
@@ -1545,6 +1548,20 @@
     "20261216-1607",
     "20261218-1404",
     "20261219-1204"
+   ]
+  },
+  {
+   "k": 2,
+   "uploads": {
+    "youtube": "kiZ73HZf2Ec",
+    "facebook": "1953437549360885"
+   },
+   "items": [
+    "20261223-1704",
+    "20261224-1306",
+    "20261225-1306",
+    "20261225-1714",
+    "20261226-1608"
    ]
   }
  ]
