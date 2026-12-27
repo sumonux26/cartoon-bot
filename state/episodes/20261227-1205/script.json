@@ -1,0 +1,354 @@
+{
+ "title": "ছাদ থেকে লাফ?! ভাইরাল হতে গিয়ে ভোলার এ কী কাণ্ড!",
+ "short_title": "ভাইরাল হতে ছাদ থেকে লাফ?!",
+ "short_titles": [
+  "ছাদের কার্নিশে ভোলার এ কী কাণ্ড?!",
+  "লাইকের লোভে বোম্বাই মরিচ চিবানো?!",
+  "ভাইরাল হতে গিয়ে হাসপাতালে ভর্তি?!",
+  "অন্ধ হয়ে ছাদের রেলিঙে ভোলার নাচ?!",
+  "ভিউয়ের নেশায় জান নিয়ে টানাটানি?!",
+  "ভাইরাল চ্যালেঞ্জের নামে চরম পাগলামি!"
+ ],
+ "thumb_text": "ছাদ থেকে লাফ?!",
+ "lesson": "সস্তা লাইক বা ভিউর লোভে জীবনের ঝুঁকি নিয়ে কোনো বিপজ্জনক চ্যালেঞ্জে জড়াবেন না।",
+ "description": "ইন্টারনেটে রাতারাতি ভাইরাল হওয়ার লোভে ভোলা শুরু করল বিপজ্জনক সব চ্যালেঞ্জ! ছাদের রেলিং থেকে বোম্বাই মরিচ চিবানো—কী হলো শেষ পর্যন্ত? দেখুন ভোলার চোখ খুলে দেওয়া এই মজার পর্ব।\n#BholaCartoons #ViralChallenge #BanglaAnimation #DhakaLife #FunnyComedy",
+ "tags": [
+  "bangla cartoon",
+  "funny bangla video",
+  "viral challenge bangla",
+  "bhola animation",
+  "dhaka comedy",
+  "bangladesh cartoon",
+  "social media stunt",
+  "bengali animated series"
+ ],
+ "title_en": "Jumping Off the Roof?! Bhola's Crazy Viral Stunt!",
+ "description_en": "Bhola risks his life doing dangerous internet challenges just for viral views and likes! Watch Mini and Tommy teach him a life-saving lesson in this hilarious episode.\n#BanglaCartoon #ViralChallengeFail #DhakaComedy #FunnyAnimation #SocialAwareness",
+ "comment_q": "ভিউ পাওয়ার জন্য ইন্টারনেটে কাউকে এমন বিপজ্জনক স্টান্ট করতে দেখেছেন?",
+ "short_scene": 0,
+ "scenes": [
+  {
+   "location": "rooftop",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "tommy",
+     "text": "ভোলা! তুই অন্ধের মতো চোখ বেঁধে পিছন ফিরে কোথায় হাঁটতেছিস?!",
+     "en": "Bhola! Where are you walking blindfolded backwards?!",
+     "emotion": "panic",
+     "action": "what",
+     "id": "l001"
+    },
+    {
+     "who": "bhola",
+     "text": "আরে ডিস্টার্ব করিস না টমি! এটা ‘ব্লাইন্ড রুফটপ চ্যালেঞ্জ’! মিলিয়ন ভিউ হবে!",
+     "en": "Don't disturb me Tommy! This is the 'Blind Rooftop Challenge'! A million views!",
+     "emotion": "happy",
+     "action": "phone",
+     "id": "l002"
+    },
+    {
+     "who": "mini",
+     "text": "ভোলা থাম! আর এক পা ফেললেই তিন তলা নিচে ড্রেনে ল্যান্ড করবি!",
+     "en": "Bhola stop! One more step and you will land in the drain three floors down!",
+     "emotion": "panic",
+     "action": "stop",
+     "id": "l003"
+    },
+    {
+     "who": "bhola",
+     "text": "ঘ্যাঙর ঘ্যাং! লাইভে দশ হাজার মানুষ দেখতেছে! ছাদের কার্নিশে নাচব!",
+     "en": "Ghangor ghang! Ten thousand people are watching live! I will dance on the ledge!",
+     "emotion": "happy",
+     "action": "jump",
+     "id": "l004"
+    },
+    {
+     "who": "tommy",
+     "text": "ভিউ পাওয়ার জন্য জানটা দিবি নাকি বলদ ব্যাঙ?! জলদি নিচে নাম!",
+     "en": "Will you sacrifice your life for views, you silly frog?! Get down right now!",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l005"
+    },
+    {
+     "who": "mini",
+     "text": "হাত বাড়া বলছি! মোবাইল পকেটে রেখে আগে রেলিঙে শক্ত করে ধর!",
+     "en": "Give me your hand! Put your phone away and grab the railing tightly!",
+     "emotion": "panic",
+     "action": "point",
+     "id": "l006"
+    },
+    {
+     "who": "bhola",
+     "text": "ওরে বাবারে! পা পিছলে গেল রে! বাঁচা তোরা!",
+     "en": "Oh my goodness! My foot slipped! Save me!",
+     "emotion": "panic",
+     "action": "wave",
+     "id": "l007"
+    },
+    {
+     "who": "tommy",
+     "text": "ধরলাম! আরেকটুর জন্য আজকে তোর আলুভর্তা হতো!",
+     "en": "Got you! A second late and you would have turned into mashed potato!",
+     "emotion": "calm",
+     "action": "head_hold",
+     "id": "l008"
+    }
+   ]
+  },
+  {
+   "location": "mess_room",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "tommy",
+     "text": "তোর মাথায় কি ঘিলু বলতে কিছু নাই? ছাদে ওইসব বাঁদরামি কে করতে বলছে?!",
+     "en": "Don't you have a brain? Who told you to pull off such monkey tricks on the roof?!",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l009"
+    },
+    {
+     "who": "bhola",
+     "text": "তোরা বুঝিস না! ইন্টারনেটে এই চ্যালেঞ্জ করলেই নাকি রাতারাতি সেলিব্রিটি!",
+     "en": "You guys don't get it! Doing this challenge makes you an overnight celebrity!",
+     "emotion": "confused",
+     "action": "explain",
+     "id": "l010"
+    },
+    {
+     "who": "mini",
+     "text": "সেলিব্রিটি না ভোলা, এটা সরাসরি হাসপাতালে যাওয়ার শর্টকাট রাস্তা!",
+     "en": "Not a celebrity Bhola, that is a shortcut to the hospital!",
+     "emotion": "calm",
+     "action": "sip",
+     "id": "l011"
+    },
+    {
+     "who": "bhola",
+     "text": "কিন্তু বিদেশি এক ভাই তো ট্রেন লাইনে শুয়ে এক মিলিয়ন লাইক পাইছে!",
+     "en": "But a foreigner got a million likes just by lying on the train tracks!",
+     "emotion": "surprised",
+     "action": "phone",
+     "id": "l012"
+    },
+    {
+     "who": "mini",
+     "text": "সেগুলো এডিটিং আর ক্যামেরার ট্রিক! নকল করতে গিয়ে কত মানুষ মরছে জানিস?",
+     "en": "Those are CGI and camera tricks! Do you know how many died copying them?",
+     "emotion": "calm",
+     "action": "show_phone",
+     "id": "l013"
+    },
+    {
+     "who": "tommy",
+     "text": "লাইক আর ভিউ দিয়ে কি তোর ভাঙা হাড় জোড়া লাগবে রে উজবুক?!",
+     "en": "Will likes and views heal your broken bones, you fool?!",
+     "emotion": "angry",
+     "action": "point",
+     "id": "l014"
+    },
+    {
+     "who": "bhola",
+     "text": "তাহলে আমি ভাইরাল হব কেমনে? আমার ভিডিওতে তো কেউ রিয়্যাক্ট দেয় না!",
+     "en": "Then how will I go viral? Nobody even reacts to my videos!",
+     "emotion": "sad",
+     "action": "scratch",
+     "id": "l015"
+    },
+    {
+     "who": "mini",
+     "text": "ভালো কন্টেন্ট বানা, বুদ্ধি দিয়ে কাজ কর। জীবনের ঝুঁকি নিয়ে সস্তা ভিউ চেয়ে লাভ কী?",
+     "en": "Make good content, use your brain. What is the point of cheap views risking your life?",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l016"
+    },
+    {
+     "who": "bhola",
+     "text": "আচ্ছা, তাহলে ছাদ বাদ! আমি বাজারে গিয়ে ঝাল বোম্বাই মরিচের চ্যালেঞ্জ করব!",
+     "en": "Alright, no roof then! I will do a ghost pepper challenge in the bazaar!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l017"
+    },
+    {
+     "who": "tommy",
+     "text": "কী বললি?! পেট ফুটো করে হাসপাতালে স্যালাইন নিবি নাকি?!",
+     "en": "What did you say?! Want to burn a hole in your stomach and end up on IV fluids?!",
+     "emotion": "surprised",
+     "action": "what",
+     "id": "l018"
+    },
+    {
+     "who": "mini",
+     "text": "ভোলা, এই পাগলামি বন্ধ না করলে তোর ফোন কিন্তু আজই বাজেয়াপ্ত হবে!",
+     "en": "Bhola, stop this madness or your phone will be confiscated today!",
+     "emotion": "angry",
+     "action": "stop",
+     "id": "l019"
+    },
+    {
+     "who": "bhola",
+     "text": "না না, ফোন নিস না! তোরা আমার প্রতিভার কদরই বুঝলি না!",
+     "en": "No no, don't take my phone! You guys just don't appreciate my talent!",
+     "emotion": "panic",
+     "action": "shrug",
+     "id": "l020"
+    }
+   ]
+  },
+  {
+   "location": "tea_stall",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "উফ রে মাগো! মুখ দিয়ে ধোঁয়া বের হচ্ছে! পানি দে কেউ, পানি দে!",
+     "en": "Oh mom! Smoke is coming out of my mouth! Someone give me water!",
+     "emotion": "panic",
+     "action": "wave",
+     "id": "l021"
+    },
+    {
+     "who": "tommy",
+     "text": "কী হলো আবার?! তুই কি জলন্ত কয়লা চিবাইয়া খাইছিস নাকি?!",
+     "en": "What happened again?! Did you chew on burning coal?!",
+     "emotion": "surprised",
+     "action": "what",
+     "id": "l022"
+    },
+    {
+     "who": "mini",
+     "text": "এই নে ঠান্ডা পানি খা আগে! আবার কী অনাসৃষ্টি গিলছিস তুই?",
+     "en": "Drink this cold water first! What nonsense did you swallow again?",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l023"
+    },
+    {
+     "who": "bhola",
+     "text": "লাইভ ভিডিওর জন্য পাঁচটা আস্ত বোম্বাই মরিচ একসাথে চিবাইয়া ফেলছি!",
+     "en": "For a live video, I chewed five whole ghost peppers all at once!",
+     "emotion": "sad",
+     "action": "facepalm",
+     "id": "l024"
+    },
+    {
+     "who": "tommy",
+     "text": "মারহাবা! এখন পেটে আগুন জ্বলুক, আর হাসপাতালে গিয়া স্যালাইনের লাইভ করিস!",
+     "en": "Brilliant! Now let your stomach burn, go live from the hospital bed!",
+     "emotion": "angry",
+     "action": "cross",
+     "id": "l025"
+    },
+    {
+     "who": "bhola",
+     "text": "আমারে বাঁচা টমি, কলিজাটা জ্বলে ছারখার হয়ে গেল রে!",
+     "en": "Save me Tommy, my entire chest is burning up!",
+     "emotion": "panic",
+     "action": "jump",
+     "id": "l026"
+    },
+    {
+     "who": "mini",
+     "text": "মামা, ওরে একটু ঠান্ডা দুধ দাও তো! সস্তা ভিউর লোভে পেটে আলসার বাঁধালি!",
+     "en": "Uncle, please give him some cold milk! You invited stomach ulcers for cheap views!",
+     "emotion": "confused",
+     "action": "explain",
+     "id": "l027"
+    },
+    {
+     "who": "bhola",
+     "text": "লাইভে তো মানুষ কমেন্ট করতেছিল— ‘আরেকটা খাও, হিরো ভাই!’",
+     "en": "People in the live chat were commenting— 'Eat one more, hero brother!'",
+     "emotion": "sad",
+     "action": "phone",
+     "id": "l028"
+    },
+    {
+     "who": "tommy",
+     "text": "দর্শকরা তোর তামাশা দেখে হাততালি দিবে, তুই হাসপাতালে গেলে কেউ দেখতে আসবে না!",
+     "en": "Viewers will applaud your circus, but nobody will visit you in the hospital!",
+     "emotion": "angry",
+     "action": "explain",
+     "id": "l029"
+    },
+    {
+     "who": "mini",
+     "text": "একদম সত্যি। সোশ্যাল মিডিয়ার হাততালি ক্ষণিকের, কিন্তু জীবনের ক্ষতিটা স্থায়ী!",
+     "en": "Exactly. Social media applause is temporary, but harm to life is permanent!",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l030"
+    },
+    {
+     "who": "bhola",
+     "text": "আর কোনোদিন এমন ফালতু বিপজ্জনক চ্যালেঞ্জের ফাঁদে পা দিব না ভাই!",
+     "en": "I will never fall into the trap of such dangerous challenges again, brother!",
+     "emotion": "sad",
+     "action": "shrug",
+     "id": "l031"
+    },
+    {
+     "who": "tommy",
+     "text": "আগে কান ধরে দশবার ওঠবস কর! নইলে মরিচের গুড়াও খাওয়াব!",
+     "en": "Hold your ears and do squats ten times first! Or I'll feed you chili powder too!",
+     "emotion": "angry",
+     "action": "point",
+     "id": "l032"
+    },
+    {
+     "who": "bhola",
+     "text": "ঘ্যাঙর ঘ্যাং! কান ধরছি! জীবনের চেয়ে বড় কোনো ভাইরাল ভিডিও নাই!",
+     "en": "Ghangor ghang! Holding my ears! No viral video is bigger than life!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l033"
+    },
+    {
+     "who": "mini",
+     "text": "বুদ্ধি ফিরে আসছে দেখে শান্তি পেলাম। সুস্থ থাকাই আসল হিরোগিরি!",
+     "en": "Relieved to see your senses return. Staying healthy is real heroism!",
+     "emotion": "happy",
+     "action": "sip",
+     "id": "l034"
+    }
+   ]
+  }
+ ]
+}
