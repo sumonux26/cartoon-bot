@@ -1,0 +1,353 @@
+{
+ "title": "ক্লিকেই লোন পেয়ে ভোলার এ কী হাল?! ঋণ অ্যাপের ফাঁদ!",
+ "short_title": "লোন অ্যাপের ফাঁদে ভোলা!",
+ "short_titles": [
+  "১ মিনিটে লোন পেয়ে ভোলার কাণ্ড!",
+  "ভুয়ো লোন অ্যাপের খপ্পরে ভোলা!",
+  "ব্ল্যাকমেইলের মুখে ভোলার পরিবার!",
+  "লোন অ্যাপ থেকে সাবধান!",
+  "এক ক্লিকেই সর্বনাশ ভোলার!",
+  "ঋণ নিয়ে বিপদে ভোলা!"
+ ],
+ "thumb_text": "ঋণ অ্যাপের ফাঁদ!",
+ "lesson": "যাচাই ছাড়া অজানা লোন অ্যাপে ফোনের পারমিশন দিলে ব্ল্যাকমেইলিং ও চরম বিপদের ঝুঁকি থাকে।",
+ "description": "সহজ ঋণের ফাঁদে পড়ে বিপদে ভোলা! চটকদার লোন অ্যাপের আসল রূপ এবং ব্ল্যাকমেইলিং থেকে বাঁচার উপায় দেখুন এই পর্বে।\n\n#LoanAppScam #CyberCrime #BanglaCartoon #BholaTommyMini #DhakaLife",
+ "tags": [
+  "bangla cartoon",
+  "loan app scam",
+  "cyber security bangladesh",
+  "bhola tommy mini",
+  "funny cartoon bangla",
+  "loan trap",
+  "educational cartoon",
+  "dhaka animation"
+ ],
+ "title_en": "Bhola Caught in Loan App Trap?! The Online Scam!",
+ "description_en": "Bhola falls into an instant loan app trap and gets blackmailed! Learn how illegal loan apps operate and how to protect your personal data in this funny episode.\n\n#LoanAppScam #CyberAwareness #BengaliAnimation #DhakaMess #SafetyTips",
+ "comment_q": "আপনার বা পরিচিত কারও মোবাইলে কি কখনো এমন ভুয়ো লোনের অফার এসেছে?",
+ "short_scene": 0,
+ "scenes": [
+  {
+   "location": "tea_stall",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "মামা, স্পেশাল তিন কাপ চা দাও! আজ সব বিল আমার! ঘ্যাঙর ঘ্যাং!",
+     "en": "Uncle, three special teas please! Today the bill is on me!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l001"
+    },
+    {
+     "who": "tommy",
+     "text": "আরে তুই হঠাৎ কোটিপতি হলি কবে থেকে? পকেটে তো মাছি উড়ত!",
+     "en": "Since when did you become a millionaire? Your pockets were empty!",
+     "emotion": "surprised",
+     "action": "what",
+     "id": "l002"
+    },
+    {
+     "who": "bhola",
+     "text": "এই যে দেখো, মোবাইলে একটা অ্যাপ নামালাম, এক মিনিটে পাঁচ হাজার টাকা লোন দিল!",
+     "en": "Look here, downloaded an app and got a 5000 taka loan in one minute!",
+     "emotion": "happy",
+     "action": "phone",
+     "id": "l003"
+    },
+    {
+     "who": "mini",
+     "text": "কোনো কাগজপত্র ছাড়া এক মিনিটে লোন? তুই কি পারমিশন চেক করেছিস?",
+     "en": "Loan in a minute with no documents? Did you check app permissions?",
+     "emotion": "confused",
+     "action": "sip",
+     "id": "l004"
+    },
+    {
+     "who": "bhola",
+     "text": "আরে ধুর! অত পড়ার সময় আছে? যা যা চাইছে সব 'অ্যালাউ' করে দিছি!",
+     "en": "Oh come on! Who reads all that? I just allowed everything it asked for!",
+     "emotion": "calm",
+     "action": "shrug",
+     "id": "l005"
+    },
+    {
+     "who": "tommy",
+     "text": "সর্বনাশ! কন্ট্যাক্ট লিস্ট আর গ্যালারির পারমিশনও দিয়ে দিলি?!",
+     "en": "Disaster! Did you grant permissions to contacts and photos too?!",
+     "emotion": "panic",
+     "action": "facepalm",
+     "id": "l006"
+    },
+    {
+     "who": "mini",
+     "text": "ভুয়ো লোন অ্যাপের ফাঁদে পা দিয়ে দিলি না তো ভোলা? সুদের হার দেখেছিস?",
+     "en": "Did you fall for a fake loan app trap, Bhola? Checked the interest rate?",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l007"
+    },
+    {
+     "who": "bhola",
+     "text": "আরে প্যারা নিও না তো! সাত দিন পর অল্প কিছু টাকা ফেরত দিলেই হবে!",
+     "en": "Chill out! I just have to repay a tiny amount after seven days!",
+     "emotion": "happy",
+     "action": "wave",
+     "id": "l008"
+    }
+   ]
+  },
+  {
+   "location": "mess_room",
+   "present": [
+    "mini",
+    "tommy"
+   ],
+   "enter": [
+    "bhola"
+   ],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "ওরে ভাইরে ভাই! আমাকে বাঁচাও! আমার জীবন শেষ হয়ে গেল!",
+     "en": "Oh brothers, save me! My life is ruined!",
+     "emotion": "panic",
+     "action": "call",
+     "id": "l009"
+    },
+    {
+     "who": "tommy",
+     "text": "চিৎকার করছিস কেন?! কী হয়েছে খুলে বলবি তো!",
+     "en": "Why are you screaming?! Tell us what happened clearly!",
+     "emotion": "angry",
+     "action": "angry",
+     "id": "l010"
+    },
+    {
+     "who": "bhola",
+     "text": "লোন নেওয়ার মাত্র চার দিন হইছে, এখনই ওরা ফোন করে দশ হাজার টাকা চাইছে!",
+     "en": "It's only been four days, and they're demanding 10,000 taka already!",
+     "emotion": "sad",
+     "action": "facepalm",
+     "id": "l011"
+    },
+    {
+     "who": "mini",
+     "text": "চার দিনে পাঁচ হাজারের বদলে দশ হাজার?! এটা তো ডাকাতি!",
+     "en": "10,000 against 5,000 in just four days?! That's pure robbery!",
+     "emotion": "surprised",
+     "action": "stop",
+     "id": "l012"
+    },
+    {
+     "who": "bhola",
+     "text": "টাকা না দিলে আমার ছবি বিকৃত করে কন্ট্যাক্ট লিস্টের সবাইকে পাঠাবে বলছে!",
+     "en": "They said they'll morph my photos and send to all my contacts if I don't pay!",
+     "emotion": "panic",
+     "action": "phone",
+     "id": "l013"
+    },
+    {
+     "who": "tommy",
+     "text": "কী! এত বড় সাহস! তোর ফোনের সব নাম্বার ওরা নিয়ে নিছে?!",
+     "en": "What! Such audacity! Did they steal all the numbers from your phone?!",
+     "emotion": "angry",
+     "action": "what",
+     "id": "l014"
+    },
+    {
+     "who": "bhola",
+     "text": "আমার ছোট মামা একটু আগে ফোন দিয়ে কান্নাকাটি করতেছে, তাকেও নাকি হুমকি দিছে!",
+     "en": "My uncle just called crying, apparently they threatened him too!",
+     "emotion": "sad",
+     "action": "scratch",
+     "id": "l015"
+    },
+    {
+     "who": "tommy",
+     "text": "তুই তো পুরো বংশের বারোটা বাজিয়ে দিলি গাধা!",
+     "en": "You just ruined the reputation of your entire lineage, you fool!",
+     "emotion": "angry",
+     "action": "head_hold",
+     "id": "l016"
+    },
+    {
+     "who": "mini",
+     "text": "মাথা গরম করিস না টমি। আগে ওদের সাথে সব কথা বলা বন্ধ কর।",
+     "en": "Don't lose your temper Tommy. Bhola, stop communicating with them first.",
+     "emotion": "calm",
+     "action": "none",
+     "id": "l017"
+    },
+    {
+     "who": "bhola",
+     "text": "আমি বরং আরেকটা অ্যাপ থেকে দশ হাজার লোন নিয়ে এদের মুখ বন্ধ করি!",
+     "en": "Maybe I should borrow 10,000 from another app to shut them up!",
+     "emotion": "panic",
+     "action": "jump",
+     "id": "l018"
+    },
+    {
+     "who": "mini",
+     "text": "ভুলেও না! এক গর্ত ঢাকতে গিয়ে আরেকটা বড় খাদে পড়বি!",
+     "en": "Never do that! You will fall into a deeper pit trying to fill one hole!",
+     "emotion": "angry",
+     "action": "stop",
+     "id": "l019"
+    },
+    {
+     "who": "tommy",
+     "text": "তাহলে এখন উপায় কী? মামার মান-সম্মান তো গেল রে মিনি!",
+     "en": "Then what's the solution? His uncle's dignity is on the line, Mini!",
+     "emotion": "confused",
+     "action": "shrug",
+     "id": "l020"
+    },
+    {
+     "who": "mini",
+     "text": "ছাদে চল, মাথা ঠান্ডা করে এখনই ব্যবস্থা নিতে হবে।",
+     "en": "Let's head to the rooftop, we need to take action with a cool head.",
+     "emotion": "calm",
+     "action": "point",
+     "id": "l021"
+    }
+   ]
+  },
+  {
+   "location": "rooftop",
+   "present": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "enter": [],
+   "order": [
+    "bhola",
+    "mini",
+    "tommy"
+   ],
+   "lines": [
+    {
+     "who": "bhola",
+     "text": "আমার সব চেনা মানুষজনকে মেসেজ পাঠাচ্ছে মিনি! আমি কী করব এখন?!",
+     "en": "They are messaging everyone I know Mini! What should I do now?!",
+     "emotion": "sad",
+     "action": "facepalm",
+     "id": "l022"
+    },
+    {
+     "who": "mini",
+     "text": "প্রথম কাজ হলো, ওই অবৈধ অ্যাপটা এখনই আনইনস্টল কর আর ওদের নাম্বার ব্লক কর।",
+     "en": "First step: uninstall that illegal app right now and block their numbers.",
+     "emotion": "calm",
+     "action": "show_phone",
+     "id": "l023"
+    },
+    {
+     "who": "tommy",
+     "text": "কিন্তু যে নাম্বারগুলো নিয়ে নিছে, সেগুলার কী হবে?",
+     "en": "But what about the phone numbers they have already stolen?",
+     "emotion": "angry",
+     "action": "cross",
+     "id": "l024"
+    },
+    {
+     "who": "mini",
+     "text": "ভোলা, তোর সোশ্যাল মিডিয়ায় আর আত্মীয়দের গ্রুপে পোস্ট দে যে তোর ফোন হ্যাক হয়েছে।",
+     "en": "Bhola, post on your social media and family groups that your phone got hacked.",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l025"
+    },
+    {
+     "who": "bhola",
+     "text": "সবাই জানলে তো মানসম্মান ধুলোয় মিশে যাবে রে মিনি!",
+     "en": "If everyone knows, my dignity will be dragged through the mud, Mini!",
+     "emotion": "confused",
+     "action": "scratch",
+     "id": "l026"
+    },
+    {
+     "who": "mini",
+     "text": "গোপন রাখলে ব্ল্যাকমেলাররা তোকে সারাজীবন ব্লাকমেইল করে নিঃস্ব বানাবে!",
+     "en": "If you hide it, the blackmailers will extort you forever and leave you broke!",
+     "emotion": "calm",
+     "action": "none",
+     "id": "l027"
+    },
+    {
+     "who": "tommy",
+     "text": "একদম ঠিক! ভয় পেয়ে টাকা দিলে এরা বারবার টাকা চাইতেই থাকবে!",
+     "en": "Exactly right! If you pay out of fear, they will keep demanding more!",
+     "emotion": "angry",
+     "action": "point",
+     "id": "l028"
+    },
+    {
+     "who": "bhola",
+     "text": "তাহলে আমি সবাইকে সত্যিটা জানিয়ে সতর্ক করে দেই?",
+     "en": "So should I tell everyone the truth and warn them?",
+     "emotion": "calm",
+     "action": "explain",
+     "id": "l029"
+    },
+    {
+     "who": "mini",
+     "text": "হ্যাঁ, আর এই সব স্ক্রিনশট ও প্রমাণ নিয়ে সাইবার হেল্পলাইনে অভিযোগ করবি।",
+     "en": "Yes, and report to the cyber helpline with all screenshots and evidence.",
+     "emotion": "calm",
+     "action": "show_phone",
+     "id": "l030"
+    },
+    {
+     "who": "tommy",
+     "text": "বাঁচালি মিনি! সহজ শর্তে ঋণ দেওয়ার নামে এরা আসলে বাটপার চক্র!",
+     "en": "You saved the day Mini! They are pure con artists disguised as lenders!",
+     "emotion": "happy",
+     "action": "relief",
+     "id": "l031"
+    },
+    {
+     "who": "bhola",
+     "text": "শিক্ষা হয়ে গেছে ভাই! আর জীবনে কোনো সন্দেহজনক লোন অ্যাপে হাত দিব না!",
+     "en": "Learned my lesson! I'll never touch any suspicious loan app in my life!",
+     "emotion": "happy",
+     "action": "cheer",
+     "id": "l032"
+    },
+    {
+     "who": "tommy",
+     "text": "আর ভুলেও কিন্তু না বুঝে ফোনের কন্ট্যাক্ট পারমিশন দিবি না!",
+     "en": "And never ever give contact permissions without understanding!",
+     "emotion": "laugh",
+     "action": "shrug",
+     "id": "l033"
+    },
+    {
+     "who": "bhola",
+     "text": "একদম কান ধরলাম! এখন থেকে কষ্ট করে চলব, তাও ফাঁদে পা দিব না! ঘ্যাঙর ঘ্যাং!",
+     "en": "I hold my ears in vow! I'll manage strictly, but never fall into traps!",
+     "emotion": "happy",
+     "action": "jump",
+     "id": "l034"
+    }
+   ]
+  }
+ ]
+}
