@@ -4,16 +4,10 @@ import json, re, base64
 import gemini as G
 
 NARRATOR_VOICES = ['Algenib', 'Charon', 'Orus', 'Fenrir']          # deep male voices, first that works is kept
-NARRATOR_STYLE = 'a deep-voiced, grave male narrator of true mystery stories: low, hushed, suspenseful, at a measured, unhurried pace, every word clear'
-# three ways of asking; the pipeline moves to the next one when a take comes back far too long (the model read the instructions aloud)
-def _ask(lines, variant):
-    body = '\n\n'.join(l['text'] for l in lines)
-    if variant == 0:
-        return ('Speak in natural standard Bangladeshi Bangla as ' + NARRATOR_STYLE + '. Read the following paragraphs one after another, '
-                'with a long silent pause of about two seconds between paragraphs. Read only the Bangla text below.\n\n' + body)
-    if variant == 1:
-        return 'Say in a deep, grave, hushed male narrator voice, slowly, with a long pause between paragraphs:\n\n' + body
-    return body
+# The TTS models read instructions aloud when they come with the text (measured: every take got 5-10 s of extra speech),
+# so the narrator gets ONLY the Bangla text, one scene per call; the voice itself (deep, gravelly) carries the style.
+def _ask(lines, variant=0):
+    return '\n\n'.join(l['text'] for l in lines)
 MOODS = ['calm', 'tense', 'shock', 'reveal', 'sad']; MOTIONS = ['in', 'out', 'left', 'right', 'up', 'down']
 WEATHER = ['none', 'rain', 'fog', 'dust']; FOCUS = ['left', 'center', 'right']
 SFX = ['knock', 'scrape', 'thud', 'impact', 'door', 'steps', 'heartbeat', 'whisper', 'clock', 'wind', 'thunder', 'bell', 'static', 'paper', 'water', 'growl', 'riser']

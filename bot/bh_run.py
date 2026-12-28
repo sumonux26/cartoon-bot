@@ -62,28 +62,24 @@ def speech_rate(x, lines):
     sec = sum(b - a for a, b in voice.segments(x)) or 1e-6
     return sum(len(l['text'].replace(' ', '')) for l in lines) / sec
 
+VOICE_REV = 2
 def stage_voice(st, eid):
-    ep = script(eid); vd = os.path.join(edir(eid), 'voice'); os.makedirs(vd, exist_ok=True)
-    have = [(sc, os.path.join(vd, sc['id'] + '.wav')) for sc in ep['scenes'] if os.path.exists(os.path.join(vd, sc['id'] + '.wav'))]
-    bad = [sc['id'] for sc, p in have if not (5.5 <= speech_rate(bh_engine.A.read_wav(p), [sc]) <= 20)]
-    if bad:                                                              # saved takes far too long or short: the whole reading is done again
-        log('unusable saved takes', bad, '-> reading all scenes again')
-        for sc, p in have: os.remove(p)
-    todo = [sc for sc in ep['scenes'] if not os.path.exists(os.path.join(vd, sc['id'] + '.wav'))]
-    batch = CFG.get('tts_batch', 3); i = 0; variant = st['episodes'][eid].get('tts_variant', 0)
-    while i < len(todo):
-        chunk = todo[i:i + batch]; log('narrator', [c['id'] for c in chunk], 'variant', variant)
-        pcm, rate = bh_gemini.tts(chunk, variant)                         # may raise QuotaExhausted -> resume on a later run
-        r = speech_rate(voice.pcm_to_float(pcm, rate), chunk)
-        if not (6.0 <= r <= 19):
-            log('take rejected: %.1f letters/s (the model did not read just the text)' % r)
-            if variant >= 2: raise RuntimeError('narrator keeps returning unusable takes')
-            variant += 1; st['episodes'][eid]['tts_variant'] = variant; save(st); continue
-        if not voice.split_take('narrator', pcm, rate, chunk, vd):
-            if len(chunk) == 1: raise RuntimeError('could not process ' + chunk[0]['id'])
-            log('could not split the take, retrying with fewer scenes'); batch = max(1, len(chunk) // 2); continue
-        i += len(chunk)
-    st['episodes'][eid]['stage'] = 'images'; save(st)
+    ep = script(eid); vd = os.path.join(edir(eid), 'voice'); os.makedirs(vd, exist_ok=True); meta = st['episodes'][eid]
+    if meta.get('voice_rev') != VOICE_REV:                               # takes made by an older, faulty way of asking are read again
+        for f in os.listdir(vd):
+            if f.endswith('.wav') and not os.path.isdir(os.path.join(SEED, meta.get('topic', '')[5:], 'voice')): os.remove(os.path.join(vd, f))
+        meta['voice_rev'] = VOICE_REV; save(st)
+    for sc in ep['scenes']:
+        out = os.path.join(vd, sc['id'] + '.wav')
+        if os.path.exists(out): continue
+        for attempt in range(3):
+            pcm, rate = bh_gemini.tts([sc])                               # may raise QuotaExhausted -> resume on a later run
+            r = speech_rate(voice.pcm_to_float(pcm, rate), [sc]); ok = 7.0 <= r <= 17.0
+            log('narrator', sc['id'], '%.1f letters/s' % r, 'ok' if ok else 'rejected')
+            if ok or (attempt == 2 and 5.5 <= r <= 20): break
+        else: raise RuntimeError('narrator keeps returning unusable takes for ' + sc['id'])
+        voice.split_take('narrator', pcm, rate, [sc], vd)
+    meta['stage'] = 'images'; save(st)
 
 def stage_images(st, eid):
     ep = script(eid); idir = os.path.join(edir(eid), 'img'); os.makedirs(idir, exist_ok=True)
