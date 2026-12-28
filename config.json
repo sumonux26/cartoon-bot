@@ -26,5 +26,28 @@
  "compilation_every_days": 7,
  "travel_every": 4,
  "news_every": 3,
- "short_gap_hours": 3
+ "short_gap_hours": 3,
+ "bhoot": {
+  "channel_name": "ভয়ের মানচিত্র",
+  "privacy": "public",
+  "facebook": true,
+  "episodes_per_day": 1,
+  "episode_hours_bd": [
+   18,
+   23
+  ],
+  "min_hours_between": 6,
+  "short_after_hours": 3,
+  "tts_batch": 3,
+  "extra_tags": [
+   "ভূতের গল্প",
+   "সত্য ঘটনা",
+   "রহস্য",
+   "ভয়ের মানচিত্র",
+   "Bangla horror story",
+   "bhuter golpo",
+   "real ghost story bangla",
+   "অমীমাংসিত রহস্য"
+  ]
+ }
 }
