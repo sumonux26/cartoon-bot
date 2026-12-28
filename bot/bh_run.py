@@ -57,13 +57,28 @@ def stage_script(st):
     st['episodes'][eid] = {'title': ep['title'], 'topic': topic, 'stage': 'voice', 'created': now().isoformat(), 'model': model, 'forced': FORCE or DRY, 'hold': DRY}
     st['current'] = eid; save(st); log('script ok:', ep['title'], len(ep['scenes']), 'scenes'); return eid
 
+def speech_rate(x, lines):
+    """Bangla letters per second of actual speech; the narrator normally does 8-14"""
+    sec = sum(b - a for a, b in voice.segments(x)) or 1e-6
+    return sum(len(l['text'].replace(' ', '')) for l in lines) / sec
+
 def stage_voice(st, eid):
-    ep = script(eid); vd = os.path.join(edir(eid), 'voice')
+    ep = script(eid); vd = os.path.join(edir(eid), 'voice'); os.makedirs(vd, exist_ok=True)
+    have = [(sc, os.path.join(vd, sc['id'] + '.wav')) for sc in ep['scenes'] if os.path.exists(os.path.join(vd, sc['id'] + '.wav'))]
+    bad = [sc['id'] for sc, p in have if not (5.5 <= speech_rate(bh_engine.A.read_wav(p), [sc]) <= 20)]
+    if bad:                                                              # saved takes far too long or short: the whole reading is done again
+        log('unusable saved takes', bad, '-> reading all scenes again')
+        for sc, p in have: os.remove(p)
     todo = [sc for sc in ep['scenes'] if not os.path.exists(os.path.join(vd, sc['id'] + '.wav'))]
-    batch = CFG.get('tts_batch', 3); i = 0
+    batch = CFG.get('tts_batch', 3); i = 0; variant = st['episodes'][eid].get('tts_variant', 0)
     while i < len(todo):
-        chunk = todo[i:i + batch]; log('narrator', [c['id'] for c in chunk])
-        pcm, rate = bh_gemini.tts(chunk)                                  # may raise QuotaExhausted -> resume on a later run
+        chunk = todo[i:i + batch]; log('narrator', [c['id'] for c in chunk], 'variant', variant)
+        pcm, rate = bh_gemini.tts(chunk, variant)                         # may raise QuotaExhausted -> resume on a later run
+        r = speech_rate(voice.pcm_to_float(pcm, rate), chunk)
+        if not (6.0 <= r <= 19):
+            log('take rejected: %.1f letters/s (the model did not read just the text)' % r)
+            if variant >= 2: raise RuntimeError('narrator keeps returning unusable takes')
+            variant += 1; st['episodes'][eid]['tts_variant'] = variant; save(st); continue
         if not voice.split_take('narrator', pcm, rate, chunk, vd):
             if len(chunk) == 1: raise RuntimeError('could not process ' + chunk[0]['id'])
             log('could not split the take, retrying with fewer scenes'); batch = max(1, len(chunk) // 2); continue
@@ -147,6 +162,7 @@ def main():
     st = load(); log('Bangla text shaping (raqm):', bh_engine.RAQM)
     try:
         eid = st.get('current')
+        if eid and DRY and st['episodes'][eid]['stage'] == 'render': st['episodes'][eid]['stage'] = 'voice'    # a test run checks everything again
         if not eid and (FORCE or DRY or due(st)): eid = stage_script(st)
         if eid:
             stg = st['episodes'][eid]['stage']

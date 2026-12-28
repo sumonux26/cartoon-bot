@@ -4,8 +4,16 @@ import json, re, base64
 import gemini as G
 
 NARRATOR_VOICES = ['Algenib', 'Charon', 'Orus', 'Fenrir']          # deep male voices, first that works is kept
-NARRATOR_STYLE = ('Speak in natural Bangladeshi Bengali. A deep, grave male horror narrator. Low, hushed, suspenseful tone. '
-                  'Measured, unhurried pace with a clear pause after every sentence. Pronounce every word clearly.')
+NARRATOR_STYLE = 'a deep-voiced, grave male narrator of true mystery stories: low, hushed, suspenseful, at a measured, unhurried pace, every word clear'
+# three ways of asking; the pipeline moves to the next one when a take comes back far too long (the model read the instructions aloud)
+def _ask(lines, variant):
+    body = '\n\n'.join(l['text'] for l in lines)
+    if variant == 0:
+        return ('Speak in natural standard Bangladeshi Bangla as ' + NARRATOR_STYLE + '. Read the following paragraphs one after another, '
+                'with a long silent pause of about two seconds between paragraphs. Read only the Bangla text below.\n\n' + body)
+    if variant == 1:
+        return 'Say in a deep, grave, hushed male narrator voice, slowly, with a long pause between paragraphs:\n\n' + body
+    return body
 MOODS = ['calm', 'tense', 'shock', 'reveal', 'sad']; MOTIONS = ['in', 'out', 'left', 'right', 'up', 'down']
 WEATHER = ['none', 'rain', 'fog', 'dust']; FOCUS = ['left', 'center', 'right']
 SFX = ['knock', 'scrape', 'thud', 'impact', 'door', 'steps', 'heartbeat', 'whisper', 'clock', 'wind', 'thunder', 'bell', 'static', 'paper', 'water', 'growl', 'riser']
@@ -107,10 +115,9 @@ def validate(ep):
     return ep
 
 _voice_ok = {}
-def tts(lines):
+def tts(lines, variant=0):
     """narrator reads the scenes one after another with long pauses between them. Returns (pcm s16le bytes, sample rate)."""
-    text = (NARRATOR_STYLE + ' Read the following paragraphs one after another, with a long silent pause of about two seconds between paragraphs. '
-            'Read only the Bengali text below.\n\n' + '\n\n'.join(l['text'] for l in lines))
+    text = _ask(lines, variant)
     last = None
     for m in G.TTS_MODELS:
         m = m.strip()
