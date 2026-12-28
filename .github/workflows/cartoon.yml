@@ -1,11 +1,16 @@
 name: cartoon-bot
+# ভয়ের মানচিত্র — story channel bot (same repo and secrets as the old cartoon bot; the old code stays in bot/ unused)
 on:
   schedule:
-    - cron: '23 * * * *'   # hourly check (GitHub skips some scheduled runs); the bot itself decides if work is due
+    - cron: '23 * * * *'   # hourly check; the bot itself decides if work is due
   workflow_dispatch:
     inputs:
       force:
-        description: 'Start a new episode now'
+        description: 'Start a new episode now / publish a waiting test episode'
+        type: boolean
+        default: false
+      dry:
+        description: 'Test only: render and store the files, post nothing'
         type: boolean
         default: false
 permissions:
@@ -16,12 +21,12 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - name: Is there work to do?
         id: due
-        run: python3 bot/due.py ${{ inputs.force && '--force' || '' }} >> "$GITHUB_OUTPUT"
+        run: python3 bot/bh_due.py ${{ inputs.force && '--force' || '' }} ${{ inputs.dry && '--dry' || '' }} >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         if: steps.due.outputs.work == 'yes'
         with: { python-version: '3.12' }
@@ -29,15 +34,10 @@ jobs:
         if: steps.due.outputs.work == 'yes'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg libegl1 libegl-mesa0 libgl1-mesa-dri libgles2 libcairo2 libfribidi0 libraqm0 unzip
+          sudo apt-get install -y -qq ffmpeg libfribidi0 libraqm0
       - name: Python packages
         if: steps.due.outputs.work == 'yes'
-        run: pip install -q -r requirements.txt
-      - name: Rhubarb lip sync
-        if: steps.due.outputs.work == 'yes'
-        run: |
-          curl -sL -o rb.zip https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.13.0/Rhubarb-Lip-Sync-1.13.0-Linux.zip
-          unzip -q rb.zip -d tools && echo "RHUBARB=$PWD/tools/Rhubarb-Lip-Sync-1.13.0-Linux/rhubarb" >> "$GITHUB_ENV"
+        run: pip install -q numpy opencv-python-headless pillow requests scipy
       - name: Make / continue episode
         if: steps.due.outputs.work == 'yes'
         env:
@@ -47,21 +47,16 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          TOGETHER_API_KEY: ${{ secrets.TOGETHER_API_KEY }}
           GH_TOKEN: ${{ github.token }}
-        run: python bot/run.py ${{ inputs.force && '--force' || '' }}
+        run: python bot/bh_run.py ${{ inputs.force && '--force' || '' }} ${{ inputs.dry && '--dry' || '' }}
       - name: Save progress
         if: always() && steps.due.outputs.work == 'yes'
         run: |
           git config user.name "cartoon-bot"
           git config user.email "cartoon-bot@users.noreply.github.com"
-          git add state
+          git add state/bhoot.json state/bhoot
           git commit -m "bot progress $(date -u +%F_%H%M)" || true
           git push || (git pull --rebase && git push) || true
-      - name: Keep finished videos (14 days)
-        if: always() && steps.due.outputs.work == 'yes'
-        uses: actions/upload-artifact@v4
-        with:
-          name: videos-${{ github.run_id }}
-          path: out/*.mp4
-          if-no-files-found: ignore
-          retention-days: 14
