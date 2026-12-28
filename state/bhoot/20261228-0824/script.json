@@ -1,0 +1,303 @@
+{
+ "title": "পুলিশের সামনেই চেয়ার নিজে সরে গেল! এনফিল্ডের ভুতুড়ে বাড়ি",
+ "short_title": "পুলিশের চোখের সামনে চেয়ারটা নিজে সরে গেল",
+ "thumb_text": "চেয়ারটা নিজে সরে গেল",
+ "thumb_hi": "নিজে সরে গেল",
+ "thumb_scene": 2,
+ "place": "লন্ডন, এনফিল্ড",
+ "year": "১৯৭৭",
+ "description": "১৯৭৭ সাল, লন্ডনের এনফিল্ড। এক সাধারণ বাড়িতে দেয়ালে শব্দ, আসবাব নিজে নিজে সরে যাওয়া, আর এগারো বছরের এক মেয়ের গলায় এক বুড়ো মানুষের কণ্ঠ। পুলিশ অফিসার নিজে লিখে সাক্ষ্য দিয়েছিলেন। সত্যিই ভূত, নাকি বাচ্চাদের খেলা?\n\n#ভূতেরগল্প #সত্যঘটনা #রহস্য #EnfieldPoltergeist #BanglaHorror",
+ "tags": [
+  "ভূতের গল্প",
+  "সত্য ঘটনা",
+  "রহস্য",
+  "এনফিল্ড",
+  "Enfield Poltergeist",
+  "Bangla horror story",
+  "ভৌতিক কাহিনি",
+  "অমীমাংসিত রহস্য",
+  "bhuter golpo",
+  "real ghost story bangla"
+ ],
+ "sources": [
+  "Society for Psychical Research (Psi Encyclopedia): The Enfield Poltergeist",
+  "Wikipedia: Enfield poltergeist",
+  "BBC Hauntings (2024)"
+ ],
+ "comment_q": "আপনার কী মনে হয় — সত্যিই ভূত, নাকি বাচ্চাদের খেলা?",
+ "scenes": [
+  {
+   "id": "s01",
+   "text": "রাত একটা। লন্ডনের এক সাধারণ বাড়ি।",
+   "caption": "রাত ১টা · লন্ডন",
+   "hi": "১টা",
+   "mood": "calm",
+   "motion": "in",
+   "focus": "right",
+   "weather": "rain",
+   "sfx": [],
+   "image": ""
+  },
+  {
+   "id": "s02",
+   "text": "অন্ধকার ঘরে টর্চ হাতে দাঁড়িয়ে আছেন একজন পুলিশ অফিসার। তাঁর সামনে একটা চেয়ার।",
+   "caption": "",
+   "mood": "tense",
+   "motion": "in",
+   "focus": "center",
+   "weather": "dust",
+   "sfx": [
+    "steps"
+   ],
+   "image": "",
+   "hi": ""
+  },
+  {
+   "id": "s03",
+   "text": "কেউ ছোঁয়নি। তবু চেয়ারটা নিজে নিজে সরে গেল। প্রায় চার ফুট।",
+   "caption": "কেউ ছোঁয়নি।",
+   "hi": "ছোঁয়নি।",
+   "mood": "shock",
+   "motion": "right",
+   "focus": "right",
+   "weather": "dust",
+   "sfx": [
+    "scrape",
+    "thud"
+   ],
+   "image": ""
+  },
+  {
+   "id": "s04",
+   "text": "পরে তিনি লিখে সাক্ষ্য দিয়েছিলেন, আমি নিজের চোখে দেখেছি।",
+   "caption": "“আমি নিজের চোখে দেখেছি।”",
+   "hi": "নিজের চোখে",
+   "mood": "calm",
+   "motion": "in",
+   "focus": "center",
+   "weather": "none",
+   "sfx": [
+    "paper",
+    "clock"
+   ],
+   "image": ""
+  },
+  {
+   "id": "s05",
+   "text": "সালটা উনিশশো সাতাত্তর। লন্ডনের এনফিল্ড।",
+   "card": {
+    "big": "১৯৭৭",
+    "small": "লন্ডন, এনফিল্ড"
+   },
+   "mood": "calm",
+   "motion": "in",
+   "focus": "center",
+   "weather": "rain",
+   "sfx": [
+    "impact"
+   ],
+   "image": "",
+   "caption": "",
+   "hi": ""
+  },
+  {
+   "id": "s06",
+   "text": "এই বাড়িতে থাকতেন এক মা, আর তাঁর চার সন্তান।",
+   "caption": "এক মা, চার সন্তান",
+   "hi": "চার সন্তান",
+   "mood": "calm",
+   "motion": "in",
+   "focus": "center",
+   "weather": "none",
+   "sfx": [
+    "static"
+   ],
+   "image": ""
+  },
+  {
+   "id": "s07",
+   "text": "আগস্টের শেষ রাতে বাচ্চাদের ঘরের দেয়াল থেকে শব্দ এল। ঠক। ঠক। ঠক।",
+   "caption": "ঠক! ঠক! ঠক!",
+   "hi": "ঠক! ঠক! ঠক!",
+   "mood": "tense",
+   "motion": "left",
+   "focus": "left",
+   "weather": "none",
+   "sfx": [
+    "knock"
+   ],
+   "image": ""
+  },
+  {
+   "id": "s08",
+   "text": "তারপর ভারী একটা আলমারি নিজে থেকেই সরে এল।",
+   "caption": "আলমারি নিজেই সরে এল",
+   "hi": "নিজেই",
+   "mood": "shock",
+   "motion": "in",
+   "focus": "left",
+   "weather": "none",
+   "sfx": [
+    "scrape",
+    "thud"
+   ],
+   "image": ""
+  },
+  {
+   "id": "s09",
+   "text": "মা ঠেলে সরিয়ে দিলেন। সেটা আবার ফিরে এল।",
+   "caption": "আবার ফিরে এল",
+   "hi": "আবার",
+   "mood": "tense",
+   "motion": "in",
+   "focus": "center",
+   "weather": "none",
+   "sfx": [
+    "scrape",
+    "thud"
+   ],
+   "image": ""
+  },
+  {
+   "id": "s10",
+   "text": "ভয়ে সবাই ছুটলেন প্রতিবেশীর বাড়ি। ডাকা হল পুলিশ।",
+   "caption": "ডাকা হল পুলিশ",
+   "hi": "পুলিশ",
+   "mood": "calm",
+   "motion": "right",
+   "focus": "center",
+   "weather": "rain",
+   "sfx": [
+    "steps"
+   ],
+   "image": ""
+  },
+  {
+   "id": "s11",
+   "text": "এরপর এলেন তদন্তকারীরা। তাঁরা সেই বাড়িতে কাটালেন এক বছরেরও বেশি।",
+   "caption": "এক বছরেরও বেশি",
+   "hi": "বেশি",
+   "mood": "calm",
+   "motion": "right",
+   "focus": "left",
+   "weather": "dust",
+   "sfx": [
+    "clock"
+   ],
+   "image": ""
+  },
+  {
+   "id": "s12",
+   "text": "আর টেপে যা ধরা পড়ল, তা আরও ভয়ের।",
+   "caption": "টেপে যা ধরা পড়ল…",
+   "hi": "টেপে",
+   "mood": "tense",
+   "motion": "in",
+   "focus": "center",
+   "weather": "none",
+   "sfx": [
+    "static"
+   ],
+   "image": ""
+  },
+  {
+   "id": "s13",
+   "text": "এগারো বছরের একটা মেয়ের গলা দিয়ে কথা বলছিল এক বুড়ো মানুষ।",
+   "caption": "মেয়ের গলায় এক বুড়ো মানুষ",
+   "hi": "বুড়ো মানুষ",
+   "mood": "reveal",
+   "motion": "out",
+   "focus": "left",
+   "weather": "none",
+   "sfx": [
+    "growl"
+   ],
+   "image": ""
+  },
+  {
+   "id": "s14",
+   "text": "সে বলল, আমার নাম বিল। আমি এই বাড়িতেই মারা গেছি। নিচতলার কোণের চেয়ারটায়।",
+   "caption": "“আমি এই বাড়িতেই মারা গেছি।”",
+   "hi": "মারা গেছি।",
+   "mood": "tense",
+   "motion": "in",
+   "focus": "center",
+   "weather": "dust",
+   "sfx": [
+    "whisper"
+   ],
+   "image": ""
+  },
+  {
+   "id": "s15",
+   "text": "সেই টেপ রেডিওতে বাজানো হল। আর এক লোক শুনে চমকে উঠলেন।",
+   "caption": "টেপ বাজল রেডিওতে",
+   "hi": "রেডিওতে",
+   "mood": "calm",
+   "motion": "in",
+   "focus": "center",
+   "weather": "none",
+   "sfx": [
+    "static"
+   ],
+   "image": ""
+  },
+  {
+   "id": "s16",
+   "img": "s14",
+   "text": "তিনি বললেন, এ তো আমার বাবা। তিনি ঠিক ওই চেয়ারেই মারা গিয়েছিলেন।",
+   "caption": "“এ তো আমার বাবা!”",
+   "hi": "আমার বাবা!",
+   "mood": "shock",
+   "motion": "out",
+   "focus": "center",
+   "weather": "dust",
+   "sfx": [
+    "riser"
+   ],
+   "image": ""
+  },
+  {
+   "id": "s17",
+   "text": "তাহলে সত্যিই ভূত?",
+   "caption": "তাহলে সত্যিই ভূত?",
+   "hi": "ভূত?",
+   "mood": "shock",
+   "motion": "out",
+   "focus": "center",
+   "weather": "none",
+   "sfx": [],
+   "image": ""
+  },
+  {
+   "id": "s18",
+   "img": "s17",
+   "text": "কিন্তু মেয়েরা নিজেরাই স্বীকার করেছিল, কিছু ঘটনা তারা বানিয়েছিল।",
+   "caption": "কিছু ঘটনা তারা বানিয়েছিল",
+   "hi": "বানিয়েছিল",
+   "mood": "sad",
+   "motion": "in",
+   "focus": "left",
+   "weather": "none",
+   "sfx": [
+    "paper"
+   ],
+   "image": ""
+  },
+  {
+   "id": "s19",
+   "img": "s05",
+   "text": "কোনটা সত্যি, আর কোনটা খেলা? আজও কেউ জানে না।",
+   "caption": "আজও কেউ জানে না।",
+   "hi": "কেউ জানে না।",
+   "mood": "tense",
+   "motion": "in",
+   "focus": "center",
+   "weather": "rain",
+   "sfx": [
+    "wind"
+   ],
+   "image": ""
+  }
+ ]
+}

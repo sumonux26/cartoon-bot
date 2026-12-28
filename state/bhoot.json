@@ -1,0 +1,26 @@
+{
+ "current": "20261228-0824",
+ "episodes": {
+  "20261228-0824": {
+   "title": "পুলিশের সামনেই চেয়ার নিজে সরে গেল! এনফিল্ডের ভুতুড়ে বাড়ি",
+   "topic": "seed:enfield",
+   "stage": "render",
+   "created": "2026-12-28T08:24:10.263442+00:00",
+   "model": "seed",
+   "forced": true,
+   "hold": true,
+   "dur": 280.6,
+   "test": {
+    "video": "https://github.com/sumonux26/cartoon-bot/releases/download/media/test_20261228-0824.mp4",
+    "short": "https://github.com/sumonux26/cartoon-bot/releases/download/media/test_20261228-0824_short.mp4",
+    "thumb": "https://github.com/sumonux26/cartoon-bot/releases/download/media/test_20261228-0824_thumb.jpg"
+   }
+  }
+ },
+ "used_topics": [],
+ "used_seeds": [
+  "enfield"
+ ],
+ "last_published": null,
+ "shorts": []
+}
