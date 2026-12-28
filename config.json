@@ -49,6 +49,7 @@
    "অমীমাংসিত রহস্য"
   ],
   "voice_pitch": 1.0,
-  "auto": false
+  "auto": true,
+  "hold_auto": true
  }
 }
