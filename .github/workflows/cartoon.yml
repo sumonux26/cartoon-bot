@@ -34,10 +34,10 @@ jobs:
         if: steps.due.outputs.work == 'yes'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg libfribidi0 libraqm0
+          sudo apt-get install -y -qq ffmpeg libfribidi0 libraqm0 libcairo2
       - name: Python packages
         if: steps.due.outputs.work == 'yes'
-        run: pip install -q numpy opencv-python-headless pillow requests scipy
+        run: pip install -q numpy opencv-python-headless pillow requests scipy cairocffi
       - name: Make / continue episode
         if: steps.due.outputs.work == 'yes'
         env:
