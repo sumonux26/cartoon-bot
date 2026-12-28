@@ -24,6 +24,7 @@ def edir(eid): return os.path.join(SD, eid)
 def script(eid): return json.load(open(os.path.join(edir(eid), 'script.json')))
 
 def due(st):
+    if not CFG.get('auto', True): return False            # scheduled posting is switched off in config.json; only manual runs work
     h0, h1 = CFG.get('episode_hours_bd', [18, 23]); bd = datetime.datetime.now(BD)
     if not (h0 <= bd.hour < h1): return False
     today = sum(1 for m in st['episodes'].values() if not m.get('forced') and datetime.datetime.fromisoformat(m['created']).astimezone(BD).date() == bd.date())
@@ -37,13 +38,11 @@ def stage_script(st):
     seeds = sorted(s for s in (os.listdir(SEED) if os.path.isdir(SEED) else []) if os.path.exists(os.path.join(SEED, s, 'script.json')) and s not in st['used_seeds'])
     if seeds:                                   # ready-made episodes (script + pictures) come first
         s = seeds[0]; ep = bh_gemini.validate(json.load(open(os.path.join(SEED, s, 'script.json'))))
-        os.makedirs(os.path.join(d, 'voice'), exist_ok=True); shutil.copytree(os.path.join(SEED, s, 'img'), os.path.join(d, 'img'))
+        os.makedirs(os.path.join(d, 'voice'), exist_ok=True); os.makedirs(os.path.join(d, 'img'), exist_ok=True)
+        if os.path.isdir(os.path.join(SEED, s, 'img')): shutil.copytree(os.path.join(SEED, s, 'img'), os.path.join(d, 'img'), dirs_exist_ok=True)
         if os.path.isdir(os.path.join(SEED, s, 'voice')): shutil.copytree(os.path.join(SEED, s, 'voice'), os.path.join(d, 'voice'), dirs_exist_ok=True)
         st['used_seeds'].append(s); topic, model = 'seed:' + s, 'seed'
     else:
-        if not bh_images.enabled():
-            log('no picture service is set up (repo secrets CF_ACCOUNT_ID + CF_API_TOKEN) and no ready-made episode is left in seed/ -> nothing to do')
-            st['blocked_until'] = (now() + datetime.timedelta(hours=6)).isoformat(); save(st); return None
         topics = json.load(open(os.path.join(ROOT, 'bh_topics.json'))); left = [t for t in topics if t not in st['used_topics']]
         if not left: log('all topics used; add more to bh_topics.json'); st['used_topics'] = []; left = topics
         nt = os.path.join(ROOT, 'next_topics.json')    # topics Sumon asks for come first
@@ -63,7 +62,7 @@ def speech_rate(x, lines):
     sec = sum(b - a for a, b in voice.segments(x)) or 1e-6
     return sum(len(l['text'].replace(' ', '')) for l in lines) / sec
 
-VOICE_REV = 2
+VOICE_REV = 3
 def stage_voice(st, eid):
     ep = script(eid); vd = os.path.join(edir(eid), 'voice'); os.makedirs(vd, exist_ok=True); meta = st['episodes'][eid]
     if meta.get('voice_rev') != VOICE_REV:                               # takes made by an older, faulty way of asking are read again
@@ -85,7 +84,7 @@ def stage_voice(st, eid):
 def stage_images(st, eid):
     ep = script(eid); idir = os.path.join(edir(eid), 'img'); os.makedirs(idir, exist_ok=True)
     for k, sc in enumerate(ep['scenes']):
-        if sc.get('img'): continue
+        if sc.get('img') or sc.get('set'): continue          # code-drawn scenes need no picture file
         try: bh_engine.img_path(idir, sc['id']); continue
         except RuntimeError: pass
         m = bh_images.make(sc.get('image') or ep['title'], os.path.join(idir, sc['id'] + '.jpg'), seed=1000 + k)   # may raise ImagesUnavailable

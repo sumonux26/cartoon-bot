@@ -13,7 +13,7 @@ else:
     q = st.get('shorts') or []
     if q and q[0]['after'] <= now.isoformat(): work = True
     h0, h1 = cfg.get('episode_hours_bd', [18, 23])
-    if h0 <= bd.hour < h1:
+    if cfg.get('auto', True) and h0 <= bd.hour < h1:
         today = sum(1 for m in st.get('episodes', {}).values() if not m.get('forced') and datetime.datetime.fromisoformat(m['created']).astimezone(BD).date() == bd.date())
         lp = st.get('last_published')
         if today < cfg.get('episodes_per_day', 1) and (not lp or (now - datetime.datetime.fromisoformat(lp)).total_seconds() >= cfg.get('min_hours_between', 6) * 3600): work = True

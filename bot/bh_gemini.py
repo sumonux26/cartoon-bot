@@ -4,12 +4,15 @@ import json, re, base64
 import gemini as G
 
 NARRATOR_VOICES = ['Algenib', 'Charon', 'Orus', 'Fenrir']          # deep male voices, first that works is kept
-# The TTS models read instructions aloud when they come with the text (measured: every take got 5-10 s of extra speech),
-# so the narrator gets ONLY the Bangla text, one scene per call; the voice itself (deep, gravelly) carries the style.
+# Measured on gemini-3.8-flash-tts: instructions sent with the text are read aloud, EXCEPT in this layout (the one AI Studio uses):
+# "## Style:\n<style>\n\n## Transcript:\n<text>"  -> only the transcript is spoken, in the asked style (deep, about 93 Hz).
+NARRATOR_STYLE = ('Speak in natural Bangladeshi Bengali. A seasoned storyteller telling a true ghost story late at night: a deep, grave male voice, low and hushed, suspenseful. '
+                  'Measured, unhurried pace with a clear pause after every sentence, and a slightly longer pause before a frightening detail. Pronounce every word clearly.')
 def _ask(lines, variant=0):
-    return '\n\n'.join(l['text'] for l in lines)
+    return '## Style:\n' + NARRATOR_STYLE + '\n\n## Transcript:\n' + '\n\n'.join(l['text'] for l in lines)
 MOODS = ['calm', 'tense', 'shock', 'reveal', 'sad']; MOTIONS = ['in', 'out', 'left', 'right', 'up', 'down']
-WEATHER = ['none', 'rain', 'fog', 'dust']; FOCUS = ['left', 'center', 'right']
+WEATHER = ['none', 'rain', 'fog', 'dust', 'snow']; FOCUS = ['left', 'center', 'right']
+import bh_kit as KIT
 SFX = ['knock', 'scrape', 'thud', 'impact', 'door', 'steps', 'heartbeat', 'whisper', 'clock', 'wind', 'thunder', 'bell', 'static', 'paper', 'water', 'growl', 'riser']
 
 def _text(js):
@@ -45,12 +48,20 @@ RULES = """
   ৫) সন্দেহবাদীদের ব্যাখ্যা বা স্বীকারোক্তি সৎভাবে বলবে।
   ৬) শেষ দৃশ্য: একটি খোলা প্রশ্ন, যাতে দর্শক ভাবতে থাকে।
 - নিষেধ: রক্তারক্তি বা বীভৎস বর্ণনা, শিশুদের ওপর নির্যাতনের বিবরণ, কোনো ধর্ম/জাতি/দেশকে অপমান, রাজনীতি, আত্মহত্যার পদ্ধতি, কাউকে অপরাধী বলে রায় দেওয়া — এসব নয়। জীবিত সাধারণ মানুষের পুরো নাম এড়িয়ে চলো ("এক মা", "এগারো বছরের মেয়ে")।
-- image = সেই দৃশ্যের ছবির বর্ণনা, ইংরেজিতে, ২৫-৫০ শব্দ: জায়গা, যুগ (দশক), দেশ অনুযায়ী ঘরবাড়ি/পোশাক, কোন জিনিস কোথায়, আলো (টর্চ, চাঁদ, মোমবাতি, জানালার আলো), আবহাওয়া। মানুষ থাকলে শুধু পেছন থেকে বা কালো ছায়ামূর্তি হিসেবে — কখনো মুখ দেখা যাবে না, আর কোনো বাস্তব মানুষের নাম image-এ লিখবে না। ছবিতে কোনো লেখা থাকবে না। রক্ত বা মৃতদেহ নয়। প্রতিটি দৃশ্যের ছবি আলাদা হবে (ভিন্ন কোণ/জায়গা/জিনিস)।
+- ছবি: প্রতিটি দৃশ্যের ছবি কোড দিয়ে আঁকা হয় (রাতের ছায়াচিত্র — মানুষ কালো ছায়ামূর্তি)। তুমি শুধু নিচের তালিকা থেকে বেছে দেবে, বর্ণনার সাথে মিলিয়ে:
+  set (জায়গা) অবশ্যই এর একটি: sea (খোলা সমুদ্র, দূরে দ্বীপ ও বাতিঘর), coast (পাথুরে উপকূল, ঘাট), house (একটা বাড়ির বাইরে), street (শহরের রাস্তা, সারি সারি বাড়ি), village (গ্রাম, কুঁড়েঘর, তালগাছ), forest (বন), room (ঘরের ভেতর), corridor (লম্বা বারান্দা/হলওয়ে, শেষে দরজা), graveyard (কবরস্থান, গির্জা), mountain (বরফঢাকা পাহাড়), road (নির্জন রাস্তা, গাড়ি), castle (দুর্গ/প্রাসাদ/ধ্বংসাবশেষ), desk (টেবিলের ওপর একটা জিনিসের কাছ থেকে দেখা — প্রমাণ, চিঠি, ছবি, রেকর্ডার), sky (রাতের আকাশ), map (পুরোনো মানচিত্রে জায়গাটা চিহ্নিত — শুধু card-এর দৃশ্যে)
+  variant (ঐচ্ছিক): house-এ cottage/mansion/town/hut; forest-এ pine/bare; castle-এ ruin/fort; sea-তে old (পালতোলা জাহাজ)
+  prop (দৃশ্যের মূল জিনিস, একটি): none, chair, table, bed, clock, cupboard, mirror, cradle, doll, radio, phone, candle, book, letter, photo, recorder, car, carriage, boat, ship, well, tent, lighthouse, tree, coat
+  actors (০ থেকে ৩ জন): man, woman, child, old, officer, figure (figure = রহস্যময় ছায়ামূর্তি)। সমুদ্র, desk, map-এ actors দেবে না।
+  action: stand, walk, run, lantern (লণ্ঠন হাতে খোঁজা), sit
+  event (যা ঘটবে, একটি): none, lightning (বিদ্যুৎ চমক), door_opens (দরজা নিজে খুলে যায়), light_flicker (আলো কেঁপে নিভে যায়), object_moves (prop নিজে সরে যায়), shadow_appears (ছায়ামূর্তি দেখা দেয়), lights_in_sky (আকাশে অদ্ভুত আলো), vanish (মানুষগুলো মিলিয়ে যায়), fog_rolls (কুয়াশা ঘনিয়ে আসে)
+  light: on বা off (ঘরের বাতি/বাতিঘরের আলো জ্বলছে কি না)
+  পরপর দুই দৃশ্যে একই set + একই prop দেবে না; গল্প যেখানে যায় ছবিও সেখানে যাবে। পুরো ভিডিওতে অন্তত ৫ রকম set ব্যবহার করবে। shadow_appears সর্বোচ্চ ৩ বার।
 - caption = পর্দায় বড় করে দেখানোর জন্য সেই দৃশ্যের মূল কথা, ২ থেকে ৫ শব্দ, বাংলায় (না লাগলে খালি "")। hi = caption-এর যে শব্দটা হলুদ হবে (caption-এর ভেতর থেকে হুবহু)।
 - card = শুধু সাল-জায়গার দৃশ্যে: {"big": "সাল বাংলা অঙ্কে, যেমন ১৯৭৭", "small": "শহর, দেশ"}। অন্য দৃশ্যে card দেবে না।
 - mood অবশ্যই এর একটি: calm (সাধারণ বর্ণনা), tense (উত্তেজনা বাড়ছে), shock (হঠাৎ চমক — পুরো ভিডিওতে সর্বোচ্চ ৪ বার), reveal (অন্ধকার থেকে কিছু প্রকাশ পাচ্ছে), sad
 - motion: in, out, left, right, up, down (ক্যামেরা নড়া; পরপর একই দেবে না)। focus: left, center, right (ছবির মূল জিনিস কোন দিকে)।
-- weather: none, rain, fog, dust (ঘরের ভেতর হলে none বা dust)।
+- weather: none, rain, fog, snow, dust (ঘরের ভেতর হলে none বা dust)।
 - sfx = সেই দৃশ্যের শব্দ, ০ থেকে ২টি, শুধু এই তালিকা থেকে: knock, scrape, thud, impact, door, steps, heartbeat, whisper, clock, wind, thunder, bell, static, paper, water, growl, riser
 - শিরোনাম: ৭০ অক্ষরের মধ্যে, কৌতূহল জাগানো, সত্যি (মিথ্যা বা অতিরঞ্জিত নয়)। thumb_text = থাম্বনেইলের ২ থেকে ৪ শব্দ; thumb_hi = তার যে অংশ লাল বাক্সে থাকবে; thumb_scene = যে দৃশ্যের ছবি থাম্বনেইল হবে (০ থেকে গোনা; সবচেয়ে চোখে পড়ার মতো একটি জিনিসওয়ালা দৃশ্য)।
 """
@@ -62,7 +73,7 @@ SCHEMA = """
  "tags": ["১০-১২টি ট্যাগ, বাংলা ও ইংরেজি মিলিয়ে"],
  "sources": ["তথ্যসূত্রের নাম (লিংক নয়)"],
  "comment_q": "দর্শকদের জন্য একটি প্রশ্ন",
- "scenes": [{"text": "বর্ণনা", "image": "English picture description", "caption": "", "hi": "", "mood": "calm", "motion": "in", "focus": "center", "weather": "none", "sfx": []}]}
+ "scenes": [{"text": "বর্ণনা", "set": "house", "variant": "", "prop": "none", "actors": [], "action": "stand", "event": "none", "light": "on", "caption": "", "hi": "", "mood": "calm", "motion": "in", "weather": "none", "sfx": []}]}
 """
 
 def write_script(topic, facts, recent_titles):
@@ -83,6 +94,14 @@ def validate(ep):
         if len(text) < 6: continue
         n = len(scenes) + 1; sc['id'] = f's{n:02d}' if not re.fullmatch(r's\d\d', str(sc.get('id', ''))) else sc['id']; sc['text'] = text[:320]
         sc['image'] = str(sc.get('image', '')).strip()[:700]
+        if sc.get('set') or not sc['image']:               # code-drawn scene
+            if sc.get('set') not in KIT.SETS: sc['set'] = 'house'
+            if sc.get('prop') not in KIT.PROPS: sc['prop'] = 'none'
+            sc['actors'] = [a for a in (sc.get('actors') or []) if a in KIT.ACTORS][:3]
+            if sc.get('action') not in KIT.ACTIONS: sc['action'] = 'stand'
+            if sc.get('event') not in KIT.EVENTS: sc['event'] = 'none'
+            if sc.get('light') not in ('on', 'off'): sc.pop('light', None)
+            sc['variant'] = str(sc.get('variant') or '')[:12]
         sc['caption'] = str(sc.get('caption') or '').strip()[:60]; sc['hi'] = str(sc.get('hi') or '').strip()[:40]
         if sc.get('mood') not in MOODS: sc['mood'] = 'calm'
         if sc.get('motion') not in MOTIONS: sc['motion'] = MOTIONS[n % 6]

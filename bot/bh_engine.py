@@ -248,11 +248,14 @@ def timeline(ep, voice_dir, fmt='wide', limit=None):
 
 def _job(a):
     it, img, out, fmt, title, first = a
-    pl = plate(img); n = int(round(it['dur'] * FPS)); size = '1080x1920' if fmt == 'short' else '%dx%d' % (W, H); tmp = out + '.tmp.mp4'
+    if img is None: import bh_kit
+    pl = plate(img) if img else None; n = int(round(it['dur'] * FPS)); size = '1080x1920' if fmt == 'short' else '%dx%d' % (W, H); tmp = out + '.tmp.mp4'
     p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', size, '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '23',
                           '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-r', str(FPS), tmp], stdin=subprocess.PIPE)
     for i in range(n):
-        t = i / FPS; fr = scene_image(it['sc'], pl, t, it['dur'], it['k'], first); fr = grain(vignette(fr), i + it['k'] * 13, 0.3)
+        t = i / FPS
+        if pl is None: fr = dim(bh_kit.frame(it['sc'], t, it['dur'], it['k']), ramp(t, 0.0, 0.9 if first else 0.14) * 0.9 + 0.1); fr = grain(vignette(fr), i + it['k'] * 13, 0.26)
+        else: fr = scene_image(it['sc'], pl, t, it['dur'], it['k'], first); fr = grain(vignette(fr), i + it['k'] * 13, 0.3)
         fr = to_short(fr, it['sc'], t, it['dur'], title, it.get('tail', 0.0)) if fmt == 'short' else overlays_wide(fr, it['sc'], t, it['dur'])
         p.stdin.write(cv2.cvtColor(fr, cv2.COLOR_BGR2RGB).tobytes())
     p.stdin.close()
@@ -261,7 +264,7 @@ def _job(a):
 
 def _end_job(a):
     img, out, q, dur = a
-    pl = plate(img); n = int(round(dur * FPS)); tmp = out + '.tmp.mp4'
+    pl = plate(img) if isinstance(img, str) else img; n = int(round(dur * FPS)); tmp = out + '.tmp.mp4'
     p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '23',
                           '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-r', str(FPS), tmp], stdin=subprocess.PIPE)
     for i in range(n): p.stdin.write(cv2.cvtColor(grain(vignette(end_card(pl, i / FPS, dur, q)), i, 0.3), cv2.COLOR_BGR2RGB).tobytes())
@@ -269,11 +272,16 @@ def _end_job(a):
     if p.wait() != 0: raise RuntimeError('ffmpeg failed on end card')
     os.replace(tmp, out); return out
 
-def img_path(img_dir, sid):
+def img_path(img_dir, sid, must=True):
     for ext in ('.jpg', '.png', '.jpeg', '.webp'):
-        p = os.path.join(img_dir, sid + ext)
+        p = os.path.join(img_dir or '', sid + ext)
         if os.path.exists(p): return p
-    raise RuntimeError('missing picture for scene ' + sid)
+    if must: raise RuntimeError('missing picture for scene ' + sid)
+    return None
+def kit_plate(sc, k=0, t=None):
+    """a still of a code-drawn scene, as a plate (for the end card and the thumbnail)"""
+    import bh_kit
+    fr = bh_kit.frame(dict(sc, motion='in'), 3.2 if t is None else t, 6.0, k); return cv2.resize(fr, (PW, PH), interpolation=cv2.INTER_CUBIC)
 
 def render(ep, voice_dir, img_dir, out, fmt='wide', work=None):
     """returns duration in seconds"""
@@ -287,14 +295,14 @@ def render(ep, voice_dir, img_dir, out, fmt='wide', work=None):
         voice_dir = vfx
     items, total = timeline(ep, voice_dir, fmt, limit=55.0 if fmt == 'short' else None)
     title = wrap(ep.get('short_title') or ep['title'], 66, 980)
-    jobs = [(it, img_path(img_dir, it['sc'].get('img') or it['sc']['id']), os.path.join(work, '%s_%s.mp4' % (fmt, it['sc']['id'])), fmt, title, i == 0) for i, it in enumerate(items)]
+    jobs = [(it, img_path(img_dir, it['sc'].get('img') or it['sc']['id'], must=not it['sc'].get('set')), os.path.join(work, '%s_%s.mp4' % (fmt, it['sc']['id'])), fmt, title, i == 0) for i, it in enumerate(items)]
     todo = [j for j in jobs if not os.path.exists(j[2])]
     END = 4.5
     with mp.get_context('fork').Pool(max(1, min(4, os.cpu_count() or 2))) as pool:
         r = pool.map_async(_job, todo, chunksize=1); endf = None
         if fmt == 'wide':
             endf = os.path.join(work, 'wide_end.mp4')
-            if not os.path.exists(endf): pool.apply(_end_job, ((jobs[-1][1], endf, ep.get('comment_q', ''), END),))
+            if not os.path.exists(endf): pool.apply(_end_job, ((jobs[-1][1] or kit_plate(items[-1]['sc'], items[-1]['k']), endf, ep.get('comment_q', ''), END),))
         r.get()
     files = [j[2] for j in jobs] + ([endf] if endf else [])
     tl = [dict(it) for it in items]
@@ -309,7 +317,8 @@ def render(ep, voice_dir, img_dir, out, fmt='wide', work=None):
 def thumbnail(ep, img_dir, out):
     """1280x720: one strong picture + 2-4 big words, one of them in a red box"""
     sc = ep['scenes'][min(len(ep['scenes']) - 1, max(0, int(ep.get('thumb_scene', 0) or 0)))]
-    pl = plate(img_path(img_dir, sc.get('img') or sc['id'])); fr = cam(pl, 0.5, 0.5, 1.0); fr = cv2.convertScaleAbs(fr, alpha=1.25, beta=6)
+    ip = img_path(img_dir, sc.get('img') or sc['id'], must=not sc.get('set'))
+    pl = plate(ip) if ip else kit_plate(dict(sc, mood='calm'), ep['scenes'].index(sc), 4.2); fr = cam(pl, 0.5, 0.5, 1.0); fr = cv2.convertScaleAbs(fr, alpha=1.25, beta=6)
     g = 1 - 0.62 * np.clip((np.linspace(0, 1, H) - 0.30) / 0.70, 0, 1) ** 1.2
     fr = (fr.astype(np.float32) * g[:, None, None]).astype(np.uint8)
     txt = (ep.get('thumb_text') or ep['title']).strip(); hi = (ep.get('thumb_hi') or '').strip(); words = txt.split()
