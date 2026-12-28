@@ -13,6 +13,7 @@ W, H, FPS = 1920, 1080, 30
 PW, PH = 2112, 1188
 YEL, RED, WHT, PALE = (255, 214, 64), (238, 62, 52), (255, 255, 255), (232, 226, 210)
 CHANNEL = 'ভয়ের মানচিত্র'
+VOICE_PITCH = 0.88          # narrator pitch (1.0 = as recorded; lower = deeper), speed stays the same
 MOODS = ('calm', 'tense', 'shock', 'reveal', 'sad'); MOTIONS = ('in', 'out', 'left', 'right', 'up', 'down')
 WEATHER = ('none', 'rain', 'fog', 'dust'); FOCUS = {'left': 0.32, 'center': 0.5, 'right': 0.68}
 
@@ -277,6 +278,13 @@ def img_path(img_dir, sid):
 def render(ep, voice_dir, img_dir, out, fmt='wide', work=None):
     """returns duration in seconds"""
     work = work or (out + '_parts'); os.makedirs(work, exist_ok=True)
+    if abs(VOICE_PITCH - 1) > 0.005:          # deeper narrator: lower the pitch, keep the speed
+        vfx = os.path.join(work, 'voice'); os.makedirs(vfx, exist_ok=True)
+        for sc in ep['scenes']:
+            src, dst = os.path.join(voice_dir, sc['id'] + '.wav'), os.path.join(vfx, sc['id'] + '.wav')
+            if not os.path.exists(dst):
+                subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', src, '-af', 'asetrate=48000*%.4f,aresample=48000,atempo=%.4f' % (VOICE_PITCH, 1 / VOICE_PITCH), '-ar', '48000', '-ac', '1', dst], check=True)
+        voice_dir = vfx
     items, total = timeline(ep, voice_dir, fmt, limit=55.0 if fmt == 'short' else None)
     title = wrap(ep.get('short_title') or ep['title'], 66, 980)
     jobs = [(it, img_path(img_dir, it['sc'].get('img') or it['sc']['id']), os.path.join(work, '%s_%s.mp4' % (fmt, it['sc']['id'])), fmt, title, i == 0) for i, it in enumerate(items)]

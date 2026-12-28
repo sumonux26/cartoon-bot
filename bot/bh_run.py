@@ -12,6 +12,7 @@ BD = datetime.timezone(datetime.timedelta(hours=6))
 FORCE, DRY = '--force' in sys.argv, '--dry' in sys.argv
 voice.FX['narrator'] = 'highpass=f=60'
 bh_engine.CHANNEL = CFG.get('channel_name', bh_engine.CHANNEL)
+bh_engine.VOICE_PITCH = float(CFG.get('voice_pitch', bh_engine.VOICE_PITCH))
 
 def log(*a): print(time.strftime('%H:%M:%S'), *a, flush=True)
 def now(): return datetime.datetime.now(datetime.timezone.utc)
@@ -107,7 +108,8 @@ def stage_publish(st, eid):
     if DRY:
         short = os.path.join(OUT, eid + '_short.mp4')
         if not os.path.exists(short): bh_engine.render(ep, vd, idir, short, fmt='short')
-        meta['test'] = {'video': upload.public_url(wide, f'test_{eid}.mp4'), 'short': upload.public_url(short, f'test_{eid}_short.mp4'), 'thumb': upload.public_url(thumb, f'test_{eid}_thumb.jpg')}
+        tag = now().strftime('%H%M')
+        meta['test'] = {'video': upload.public_url(wide, f'test_{eid}_{tag}.mp4'), 'short': upload.public_url(short, f'test_{eid}_{tag}_short.mp4'), 'thumb': upload.public_url(thumb, f'test_{eid}_{tag}_thumb.jpg')}
         meta['hold'] = True; save(st); log('DRY RUN: nothing posted. Test files:', json.dumps(meta['test'])); return
     if not upload.yt_enabled(): log('YouTube is not connected; episode kept ready'); return
     up = meta.setdefault('uploads', {}); errors = []

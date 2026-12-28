@@ -171,7 +171,7 @@ def mix(timeline, total, out, seed=0):
     M *= (0.30 - 0.19 * act)[:, None]; F *= (1.0 - 0.38 * act)[:, None]
     F[-int(1.2 * SR):] *= np.linspace(1, 0, int(1.2 * SR))[:, None]
     m = np.tanh((F * 0.55 + M + V[:, None]) * 1.1) / 1.1
-    p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
+    p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.71:attack=3:release=60:level=0',
                           '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', out], stdin=subprocess.PIPE)
     p.stdin.write(m.astype(np.float32).tobytes()); p.stdin.close()
     if p.wait() != 0: raise RuntimeError('audio encode failed')
