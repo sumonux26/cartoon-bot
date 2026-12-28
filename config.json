@@ -48,6 +48,7 @@
    "real ghost story bangla",
    "অমীমাংসিত রহস্য"
   ],
-  "voice_pitch": 0.88
+  "voice_pitch": 1.0,
+  "auto": false
  }
 }
