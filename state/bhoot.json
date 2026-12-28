@@ -1,8 +1,23 @@
 {
- "current": null,
- "episodes": {},
+ "current": "20261228-1316",
+ "episodes": {
+  "20261228-1316": {
+   "title": "বাতিঘরের তিন রক্ষী এক রাতে উধাও! ফ্ল্যানান দ্বীপের রহস্য",
+   "topic": "seed:flannan",
+   "stage": "voice",
+   "created": "2026-12-28T13:16:07.509754+00:00",
+   "model": "seed",
+   "forced": true,
+   "hold": true,
+   "voice_rev": 3,
+   "fails": 1
+  }
+ },
  "used_topics": [],
- "used_seeds": ["enfield"],
+ "used_seeds": [
+  "enfield",
+  "flannan"
+ ],
  "last_published": null,
  "shorts": []
 }
