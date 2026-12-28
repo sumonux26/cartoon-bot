@@ -1,0 +1,36 @@
+{
+ "plain": {
+  "dur": 5.8,
+  "speech": 3.8,
+  "letters_per_s": 17.4,
+  "f0": 138
+ },
+ "transcript": {
+  "dur": 6.0,
+  "speech": 4.0,
+  "letters_per_s": 17.0,
+  "f0": 121
+ },
+ "style_transcript": {
+  "dur": 9.7,
+  "speech": 4.7,
+  "letters_per_s": 14.2,
+  "f0": 93
+ },
+ "style_instructions": {
+  "dur": 25.5,
+  "speech": 14.7,
+  "letters_per_s": 4.5,
+  "f0": 82
+ },
+ "director": {
+  "error": "gemini-3.8-flash-tts: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://"
+ },
+ "system": {
+  "error": "gemini-3.8-flash-tts: 400 {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Developer instruction is not enabled for this model\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
+ },
+ "system_transcript": {
+  "error": "gemini-3.8-flash-tts: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://"
+ },
+ "_model": "gemini-3.8-flash-tts"
+}
