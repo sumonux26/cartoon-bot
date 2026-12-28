@@ -9,11 +9,11 @@
    "model": "seed",
    "forced": true,
    "hold": true,
-   "dur": 103.2,
+   "dur": 103.3,
    "test": {
-    "video": "https://github.com/sumonux26/cartoon-bot/releases/download/media/test_20261228-0824.mp4",
-    "short": "https://github.com/sumonux26/cartoon-bot/releases/download/media/test_20261228-0824_short.mp4",
-    "thumb": "https://github.com/sumonux26/cartoon-bot/releases/download/media/test_20261228-0824_thumb.jpg"
+    "video": "https://github.com/sumonux26/cartoon-bot/releases/download/media/test_20261228-0824_0909.mp4",
+    "short": "https://github.com/sumonux26/cartoon-bot/releases/download/media/test_20261228-0824_0909_short.mp4",
+    "thumb": "https://github.com/sumonux26/cartoon-bot/releases/download/media/test_20261228-0824_0909_thumb.jpg"
    },
    "tts_variant": 2,
    "voice_rev": 2
