@@ -1,0 +1,24 @@
+name: tts-test
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy requests
+      - name: Narrator prompt experiment
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python bot/bh_ttstest.py
+      - name: Save result
+        if: always()
+        run: |
+          git config user.name "cartoon-bot"
+          git config user.email "cartoon-bot@users.noreply.github.com"
+          git add state/tts_test.json
+          git commit -m "tts test $(date -u +%F_%H%M)" || true
+          git push || (git pull --rebase && git push) || true
