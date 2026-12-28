@@ -8,7 +8,7 @@ now = datetime.datetime.now(datetime.timezone.utc); BD = datetime.timezone(datet
 work = False
 if '--force' in sys.argv or '--dry' in sys.argv: work = True
 elif st.get('blocked_until', '') > now.isoformat(): work = False
-elif st.get('current'): work = not (st['episodes'].get(st['current'], {}).get('hold'))
+elif st.get('current'): m = st['episodes'].get(st['current'], {}); work = not (m.get('hold') and m.get('test'))
 else:
     q = st.get('shorts') or []
     if q and q[0]['after'] <= now.isoformat(): work = True

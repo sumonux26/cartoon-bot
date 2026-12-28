@@ -54,7 +54,8 @@ def stage_script(st):
         ep = bh_gemini.validate(ep); ep['facts'] = facts[:6000]
         os.makedirs(os.path.join(d, 'voice'), exist_ok=True); os.makedirs(os.path.join(d, 'img'), exist_ok=True); st['used_topics'].append(topic)
     json.dump(ep, open(os.path.join(d, 'script.json'), 'w'), ensure_ascii=False, indent=1)
-    st['episodes'][eid] = {'title': ep['title'], 'topic': topic, 'stage': 'voice', 'created': now().isoformat(), 'model': model, 'forced': FORCE or DRY, 'hold': DRY}
+    st['episodes'][eid] = {'title': ep['title'], 'topic': topic, 'stage': 'voice', 'created': now().isoformat(), 'model': model, 'forced': FORCE or DRY,
+                           'hold': DRY or (model != 'seed' and not FORCE and CFG.get('hold_auto', False))}   # hold = make test files, wait for approval (a force run)
     st['current'] = eid; save(st); log('script ok:', ep['title'], len(ep['scenes']), 'scenes'); return eid
 
 def speech_rate(x, lines):
@@ -99,7 +100,7 @@ def description(ep, yt=None):
 
 def tags(ep): return list(dict.fromkeys((ep.get('tags') or []) + CFG.get('extra_tags', [])))
 
-def stage_publish(st, eid):
+def stage_publish(st, eid, DRY=DRY):
     ep = script(eid); meta = st['episodes'][eid]; d = edir(eid); vd, idir = os.path.join(d, 'voice'), os.path.join(d, 'img')
     os.makedirs(OUT, exist_ok=True); wide, thumb = os.path.join(OUT, eid + '_episode.mp4'), os.path.join(OUT, eid + '_thumb.jpg')
     if not os.path.exists(wide): log('render episode'); meta['dur'] = round(bh_engine.render(ep, vd, idir, wide), 1); log('rendered', meta['dur'], 's')
@@ -159,6 +160,7 @@ def main():
     st = load(); log('Bangla text shaping (raqm):', bh_engine.RAQM)
     try:
         eid = st.get('current')
+        if eid and FORCE and st['episodes'][eid].get('hold'): st['episodes'][eid]['hold'] = False; log('approved: the waiting episode will be published'); save(st)
         if eid and DRY and st['episodes'][eid]['stage'] == 'render': st['episodes'][eid]['stage'] = 'voice'    # a test run checks everything again
         if not eid and (FORCE or DRY or due(st)): eid = stage_script(st)
         if eid:
@@ -166,7 +168,10 @@ def main():
             if stg == 'voice': stage_voice(st, eid); stg = 'images'
             if stg == 'images': stage_images(st, eid); stg = 'render'
             if stg == 'render':
-                if st['episodes'][eid].get('hold') and not (FORCE or DRY): log('test episode is waiting for approval; run with force=true to publish it')
+                m = st['episodes'][eid]
+                if m.get('hold') and not (FORCE or DRY):
+                    if m.get('test'): log('test episode is waiting for approval; run with force=true to publish it')
+                    else: stage_publish(st, eid, DRY=True)                # first make the test files, then wait
                 else: stage_publish(st, eid)
             st.pop('blocked_until', None)
         elif not stage_short(st): log('nothing to do right now')
