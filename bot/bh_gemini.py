@@ -132,7 +132,7 @@ def tts(lines, variant=0):
     """narrator reads the scenes one after another with long pauses between them. Returns (pcm s16le bytes, sample rate)."""
     text = _ask(lines, variant)
     last = None
-    for m in G.TTS_MODELS:
+    for m in G.TTS_MODELS[:1]:      # only the main narrator model: the fallback models read the style aloud / sound different; when its free quota is out, wait
         m = m.strip()
         if not m or m in G._dead: continue
         for v in ([_voice_ok[m]] if m in _voice_ok else NARRATOR_VOICES):
