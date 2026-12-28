@@ -1,0 +1,31 @@
+{
+ "title": "বাতিঘরের তিন রক্ষী এক রাতে উধাও! ফ্ল্যানান দ্বীপের রহস্য",
+ "short_title": "ঝড়ের রাতে বাতিঘরের তিন রক্ষী উধাও",
+ "thumb_text": "তিন রক্ষী উধাও",
+ "thumb_hi": "উধাও",
+ "thumb_scene": 0,
+ "place": "ফ্ল্যানান দ্বীপ, স্কটল্যান্ড",
+ "year": "১৯০০",
+ "description": "১৯০০ সালের ডিসেম্বর। স্কটল্যান্ডের নির্জন ফ্ল্যানান দ্বীপের বাতিঘরে থাকতেন তিনজন রক্ষী। এক ঝড়ের রাতে বাতিঘরের আলো নিভে গেল। এগারো দিন পর উদ্ধারকারী নৌকা এসে দেখল — দরজা বন্ধ, ঘড়ি থেমে আছে, বিছানা এলোমেলো, কিন্তু তিনজনের একজনও নেই। কী হয়েছিল সেই রাতে?\n\n#রহস্য #সত্যঘটনা #বাতিঘর #FlannanIsles #অমীমাংসিতরহস্য",
+ "tags": ["রহস্য", "সত্য ঘটনা", "অমীমাংসিত রহস্য", "বাতিঘর", "ফ্ল্যানান দ্বীপ", "Flannan Isles", "lighthouse mystery", "Bangla mystery", "ভৌতিক কাহিনি", "unsolved mystery bangla"],
+ "sources": ["National Records of Scotland: The Flannan Islands Lighthouse", "Northern Lighthouse Board (Muirhead report, 1901)", "Wikipedia: Flannan Isles Lighthouse"],
+ "comment_q": "আপনার কী মনে হয় — বিশাল ঢেউ, নাকি অন্য কিছু?",
+ "scenes": [
+  {"id": "s01", "text": "ঝড়ের রাতে একটা জাহাজ একটা নির্জন দ্বীপের পাশ দিয়ে যাচ্ছিল। নাবিকেরা অবাক হয়ে দেখল, বাতিঘরের আলো জ্বলছে না।", "set": "sea", "prop": "ship", "event": "lightning", "weather": "rain", "caption": "বাতিঘরের আলো জ্বলছে না", "hi": "জ্বলছে না", "mood": "tense", "motion": "in", "sfx": ["thunder", "wind"]},
+  {"id": "s02", "text": "সালটা উনিশশো। স্কটল্যান্ডের ফ্ল্যানান দ্বীপ।", "set": "map", "card": {"big": "১৯০০", "small": "ফ্ল্যানান দ্বীপ, স্কটল্যান্ড"}, "mood": "calm", "motion": "in", "sfx": ["impact"]},
+  {"id": "s03", "text": "এই দ্বীপে থাকতেন মাত্র তিনজন মানুষ। বাতিঘরের তিন রক্ষী।", "set": "coast", "prop": "none", "actors": ["man", "old", "man"], "action": "stand", "light": "on", "weather": "none", "caption": "বাতিঘরের তিন রক্ষী", "hi": "তিন রক্ষী", "mood": "calm", "motion": "right", "sfx": ["water"]},
+  {"id": "s04", "text": "কিন্তু ঝড়ের কারণে এগারো দিন কেউ দ্বীপে পৌঁছাতে পারেনি।", "set": "sea", "prop": "none", "event": "lightning", "weather": "rain", "caption": "এগারো দিন", "hi": "এগারো দিন", "mood": "tense", "motion": "left", "sfx": ["thunder"]},
+  {"id": "s05", "text": "ছাব্বিশে ডিসেম্বর একটা নৌকা এসে ঘাটে ভিড়ল। ঘাটে কেউ নিতে এল না।", "set": "coast", "prop": "boat", "actors": [], "weather": "fog", "caption": "ঘাটে কেউ নেই", "hi": "কেউ নেই", "mood": "calm", "motion": "in", "sfx": ["water", "bell"]},
+  {"id": "s06", "text": "নতুন রক্ষী লণ্ঠন হাতে একা উঠে গেলেন ওপরে।", "set": "coast", "prop": "none", "actors": ["man"], "action": "lantern", "weather": "fog", "caption": "", "mood": "tense", "motion": "right", "sfx": ["steps"]},
+  {"id": "s07", "text": "গেট বন্ধ। দরজাও বন্ধ। ভেতর থেকে কোনো সাড়া নেই।", "set": "house", "variant": "cottage", "prop": "none", "actors": ["man"], "action": "lantern", "event": "door_opens", "light": "off", "weather": "rain", "caption": "কোনো সাড়া নেই", "hi": "সাড়া নেই", "mood": "tense", "motion": "in", "sfx": ["knock", "door"]},
+  {"id": "s08", "text": "ঘরের ভেতর সব চুপচাপ। দেয়ালের ঘড়িটা থেমে আছে।", "set": "room", "prop": "clock", "actors": ["man"], "action": "lantern", "light": "off", "weather": "rain", "caption": "ঘড়িটা থেমে আছে", "hi": "থেমে আছে", "mood": "tense", "motion": "left", "sfx": ["steps"]},
+  {"id": "s09", "text": "বিছানা এলোমেলো। আর দেয়ালে তখনও ঝুলছে একটা বর্ষাতি।", "set": "room", "prop": "coat", "actors": [], "light": "off", "event": "lightning", "weather": "rain", "caption": "একটা বর্ষাতি তখনও ঝুলছে", "hi": "তখনও ঝুলছে", "mood": "reveal", "motion": "in", "sfx": ["thunder"]},
+  {"id": "s10", "text": "তিনজন রক্ষীর একজনও কোথাও নেই।", "set": "coast", "prop": "none", "actors": ["man", "old", "man"], "action": "stand", "event": "vanish", "weather": "fog", "caption": "তিনজনই উধাও", "hi": "উধাও", "mood": "shock", "motion": "out", "sfx": []},
+  {"id": "s11", "text": "দ্বীপের প্রতিটা কোনা খোঁজা হল। কোনো চিহ্ন পাওয়া গেল না।", "set": "forest", "variant": "bare", "prop": "none", "actors": ["man", "officer"], "action": "lantern", "weather": "fog", "caption": "কোনো চিহ্ন নেই", "hi": "চিহ্ন নেই", "mood": "calm", "motion": "right", "sfx": ["steps", "wind"]},
+  {"id": "s12", "text": "তদন্তে দেখা গেল, পশ্চিমের ঘাটে ভয়ংকর ঝড়ের দাগ। লোহার রেলিং পর্যন্ত বেঁকে গেছে।", "set": "desk", "prop": "letter", "caption": "ভয়ংকর ঝড়ের দাগ", "hi": "ঝড়ের দাগ", "mood": "calm", "motion": "in", "sfx": ["paper"]},
+  {"id": "s13", "text": "ধারণা করা হয়, এক বিশাল ঢেউ তিনজনকেই সমুদ্রে টেনে নিয়ে গেছে।", "set": "sea", "prop": "none", "event": "lightning", "weather": "rain", "caption": "এক বিশাল ঢেউ?", "hi": "বিশাল ঢেউ?", "mood": "tense", "motion": "in", "sfx": ["thunder", "water"]},
+  {"id": "s14", "text": "কিন্তু একটা প্রশ্নের উত্তর মেলেনি। ঝড়ের মধ্যে একজন কেন বর্ষাতি ছাড়াই বাইরে গেলেন?", "set": "room", "prop": "coat", "actors": [], "event": "shadow_appears", "light": "off", "weather": "rain", "caption": "বর্ষাতি ছাড়াই কেন?", "hi": "কেন?", "mood": "reveal", "motion": "right", "sfx": ["heartbeat"]},
+  {"id": "s15", "text": "তাঁদের দেহ কোনোদিন পাওয়া যায়নি।", "set": "coast", "prop": "none", "actors": [], "event": "fog_rolls", "weather": "fog", "caption": "দেহ পাওয়া যায়নি", "hi": "পাওয়া যায়নি", "mood": "sad", "motion": "left", "sfx": ["wind"]},
+  {"id": "s16", "text": "একশো বছরেরও বেশি পেরিয়ে গেছে। ফ্ল্যানান দ্বীপের রহস্য আজও অমীমাংসিত।", "set": "sea", "prop": "none", "light": "on", "weather": "none", "caption": "আজও অমীমাংসিত", "hi": "অমীমাংসিত", "mood": "calm", "motion": "out", "sfx": ["bell"]}
+ ]
+}
