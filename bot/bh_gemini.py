@@ -1,0 +1,131 @@
+"""Gemini (free tier) for the story channel: fact research (Google Search), the Bangla script, and the narrator's voice.
+Uses the request helpers in gemini.py; raises gemini.QuotaExhausted when the free allowance is used up."""
+import json, re, base64
+import gemini as G
+
+NARRATOR_VOICES = ['Algenib', 'Charon', 'Orus', 'Fenrir']          # deep male voices, first that works is kept
+NARRATOR_STYLE = ('Speak in natural Bangladeshi Bengali. A deep, grave male horror narrator. Low, hushed, suspenseful tone. '
+                  'Measured, unhurried pace with a clear pause after every sentence. Pronounce every word clearly.')
+MOODS = ['calm', 'tense', 'shock', 'reveal', 'sad']; MOTIONS = ['in', 'out', 'left', 'right', 'up', 'down']
+WEATHER = ['none', 'rain', 'fog', 'dust']; FOCUS = ['left', 'center', 'right']
+SFX = ['knock', 'scrape', 'thud', 'impact', 'door', 'steps', 'heartbeat', 'whisper', 'clock', 'wind', 'thunder', 'bell', 'static', 'paper', 'water', 'growl', 'riser']
+
+def _text(js):
+    return ''.join(p.get('text', '') for p in js['candidates'][0]['content']['parts'])
+
+def research(topic):
+    """facts about one real case, found with Google Search. Returns plain text (English), or '' when search is not available."""
+    prompt = ("Research this real, documented case for a careful documentary script: " + topic + "\n"
+              "Use Google Search. Write a fact sheet in English, 250-400 words, as short bullet lines:\n"
+              "- exact place, country, year(s) and dates\n- what was reported, in order, with who witnessed it (police, journalists, investigators, neighbours)\n"
+              "- physical evidence, recordings, photos, official statements\n- the strangest single documented moment (good as an opening hook)\n"
+              "- what sceptics and investigators concluded, any confession or natural explanation\n- what is still unexplained\n"
+              "Mark anything that is only a claim or legend with the word CLAIM. Do not invent anything. If sources disagree, say so.\n"
+              "Last line: 'SOURCES:' then 3-5 source names (publication or site names only, no links).")
+    body = lambda m: {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}], 'tools': [{'google_search': {}}], 'generationConfig': {'temperature': 0.3}}
+    try:
+        m, js = G._try_models(G.TEXT_MODELS, body, dead=G._dead_search, patient=False)
+        return _text(js).strip()
+    except Exception as e:
+        print('research failed (the script will use only well-known facts):', str(e)[:200]); return ''
+
+RULES = """
+তুমি "ভয়ের মানচিত্র" নামের একটি বাংলা ইউটিউব চ্যানেলের স্ক্রিপ্ট লেখক। চ্যানেলটি পৃথিবীর নানা দেশের সত্যিকারের, নথিভুক্ত রহস্যময় ও ভৌতিক ঘটনা বাংলাদেশের দর্শকদের জন্য সহজ বাংলায়, গল্পের মতো করে বলে। একজন পুরুষ বর্ণনাকারী পুরো গল্পটা বলে (কোনো সংলাপ-অভিনয় নেই)।
+
+নিয়ম:
+- ভাষা: বাংলাদেশের প্রমিত, সহজ, মুখের ভাষার কাছাকাছি বাংলা। ছোট ছোট বাক্য। কঠিন শব্দ, ইংরেজি শব্দের বাড়াবাড়ি নয়। বিদেশি নাম ও জায়গা বাংলা হরফে।
+- তথ্য: শুধু নিচের "তথ্য" অংশে যা আছে আর যা তুমি নিশ্চিতভাবে জানো তা-ই বলবে। কিছু বানাবে না। যা শুধু দাবি বা লোককথা, সেখানে "বলা হয়", "দাবি করা হয়", "অনেকে বিশ্বাস করেন" ব্যবহার করবে। সাল, জায়গা, সংখ্যা নিয়ে সন্দেহ থাকলে বাদ দেবে।
+- গঠন: মোট ১৮ থেকে ২২টি দৃশ্য। প্রতিটি দৃশ্যে ১ থেকে ৩টি ছোট বাক্য (সর্বোচ্চ ২০০ অক্ষর)।
+  ১) প্রথম ২-৩টি দৃশ্য = হুক: ঘটনার সবচেয়ে অদ্ভুত, নথিভুক্ত মুহূর্তটা সরাসরি দেখাও (ভূমিকা, সালাম, "আজ আমরা জানব" — এসব একদম নয়)।
+  ২) তারপর একটি দৃশ্যে সাল আর জায়গা (এই দৃশ্যে card দেবে)।
+  ৩) তারপর ঘটনাগুলো পরপর, উত্তেজনা বাড়িয়ে। সাক্ষী, প্রমাণ, রেকর্ডিং।
+  ৪) একটি মোড়/চমক।
+  ৫) সন্দেহবাদীদের ব্যাখ্যা বা স্বীকারোক্তি সৎভাবে বলবে।
+  ৬) শেষ দৃশ্য: একটি খোলা প্রশ্ন, যাতে দর্শক ভাবতে থাকে।
+- নিষেধ: রক্তারক্তি বা বীভৎস বর্ণনা, শিশুদের ওপর নির্যাতনের বিবরণ, কোনো ধর্ম/জাতি/দেশকে অপমান, রাজনীতি, আত্মহত্যার পদ্ধতি, কাউকে অপরাধী বলে রায় দেওয়া — এসব নয়। জীবিত সাধারণ মানুষের পুরো নাম এড়িয়ে চলো ("এক মা", "এগারো বছরের মেয়ে")।
+- image = সেই দৃশ্যের ছবির বর্ণনা, ইংরেজিতে, ২৫-৫০ শব্দ: জায়গা, যুগ (দশক), দেশ অনুযায়ী ঘরবাড়ি/পোশাক, কোন জিনিস কোথায়, আলো (টর্চ, চাঁদ, মোমবাতি, জানালার আলো), আবহাওয়া। মানুষ থাকলে শুধু পেছন থেকে বা কালো ছায়ামূর্তি হিসেবে — কখনো মুখ দেখা যাবে না, আর কোনো বাস্তব মানুষের নাম image-এ লিখবে না। ছবিতে কোনো লেখা থাকবে না। রক্ত বা মৃতদেহ নয়। প্রতিটি দৃশ্যের ছবি আলাদা হবে (ভিন্ন কোণ/জায়গা/জিনিস)।
+- caption = পর্দায় বড় করে দেখানোর জন্য সেই দৃশ্যের মূল কথা, ২ থেকে ৫ শব্দ, বাংলায় (না লাগলে খালি "")। hi = caption-এর যে শব্দটা হলুদ হবে (caption-এর ভেতর থেকে হুবহু)।
+- card = শুধু সাল-জায়গার দৃশ্যে: {"big": "সাল বাংলা অঙ্কে, যেমন ১৯৭৭", "small": "শহর, দেশ"}। অন্য দৃশ্যে card দেবে না।
+- mood অবশ্যই এর একটি: calm (সাধারণ বর্ণনা), tense (উত্তেজনা বাড়ছে), shock (হঠাৎ চমক — পুরো ভিডিওতে সর্বোচ্চ ৪ বার), reveal (অন্ধকার থেকে কিছু প্রকাশ পাচ্ছে), sad
+- motion: in, out, left, right, up, down (ক্যামেরা নড়া; পরপর একই দেবে না)। focus: left, center, right (ছবির মূল জিনিস কোন দিকে)।
+- weather: none, rain, fog, dust (ঘরের ভেতর হলে none বা dust)।
+- sfx = সেই দৃশ্যের শব্দ, ০ থেকে ২টি, শুধু এই তালিকা থেকে: knock, scrape, thud, impact, door, steps, heartbeat, whisper, clock, wind, thunder, bell, static, paper, water, growl, riser
+- শিরোনাম: ৭০ অক্ষরের মধ্যে, কৌতূহল জাগানো, সত্যি (মিথ্যা বা অতিরঞ্জিত নয়)। thumb_text = থাম্বনেইলের ২ থেকে ৪ শব্দ; thumb_hi = তার যে অংশ লাল বাক্সে থাকবে; thumb_scene = যে দৃশ্যের ছবি থাম্বনেইল হবে (০ থেকে গোনা; সবচেয়ে চোখে পড়ার মতো একটি জিনিসওয়ালা দৃশ্য)।
+"""
+SCHEMA = """
+শুধু এই JSON দাও, আর কিছু নয়:
+{"title": "", "short_title": "শর্টসের শিরোনাম (৬০ অক্ষরের মধ্যে)", "thumb_text": "", "thumb_hi": "", "thumb_scene": 0,
+ "place": "শহর, দেশ", "year": "১৯৭৭",
+ "description": "ইউটিউব বিবরণ: ৩-৪ লাইনে ঘটনার সারাংশ (শেষটা না বলে), শেষে ৫টি হ্যাশট্যাগ",
+ "tags": ["১০-১২টি ট্যাগ, বাংলা ও ইংরেজি মিলিয়ে"],
+ "sources": ["তথ্যসূত্রের নাম (লিংক নয়)"],
+ "comment_q": "দর্শকদের জন্য একটি প্রশ্ন",
+ "scenes": [{"text": "বর্ণনা", "image": "English picture description", "caption": "", "hi": "", "mood": "calm", "motion": "in", "focus": "center", "weather": "none", "sfx": []}]}
+"""
+
+def write_script(topic, facts, recent_titles):
+    prompt = (RULES + f"\nবিষয়: {topic}\n\nতথ্য (যাচাই করা নোট):\n{facts or '(আলাদা নোট নেই — শুধু সুপরিচিত, নিশ্চিত তথ্য ব্যবহার করবে; সন্দেহ থাকলে বাদ দেবে)'}\n\n"
+              f"আগের ভিডিওগুলোর শিরোনাম (এগুলোর মতো হবে না): {', '.join(recent_titles[-15:]) or 'নেই'}\n" + SCHEMA)
+    body = lambda m: {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}], 'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.8}}
+    m, js = G._try_models(G.TEXT_MODELS, body)
+    txt = re.sub(r'^```(json)?|```$', '', _text(js).strip(), flags=re.M)
+    return json.loads(txt), m
+
+def validate(ep):
+    """clean a script (from Gemini or from seed/); raises AssertionError when it cannot be used"""
+    assert isinstance(ep, dict) and ep.get('title') and isinstance(ep.get('scenes'), list), 'missing title/scenes'
+    scenes = []
+    for sc in ep['scenes']:
+        if not isinstance(sc, dict): continue
+        text = str(sc.get('text', '')).strip()
+        if len(text) < 6: continue
+        n = len(scenes) + 1; sc['id'] = f's{n:02d}' if not re.fullmatch(r's\d\d', str(sc.get('id', ''))) else sc['id']; sc['text'] = text[:320]
+        sc['image'] = str(sc.get('image', '')).strip()[:700]
+        sc['caption'] = str(sc.get('caption') or '').strip()[:60]; sc['hi'] = str(sc.get('hi') or '').strip()[:40]
+        if sc.get('mood') not in MOODS: sc['mood'] = 'calm'
+        if sc.get('motion') not in MOTIONS: sc['motion'] = MOTIONS[n % 6]
+        if sc.get('focus') not in FOCUS: sc['focus'] = 'center'
+        if sc.get('weather') not in WEATHER: sc['weather'] = 'none'
+        sc['sfx'] = [x for x in (sc.get('sfx') or []) if x in SFX][:2]
+        c = sc.get('card')
+        if not (isinstance(c, dict) and str(c.get('big', '')).strip()): sc.pop('card', None)
+        else: sc['card'] = {'big': str(c['big']).strip()[:14], 'small': str(c.get('small', '')).strip()[:40]}
+        scenes.append(sc)
+    assert len(scenes) >= 8, 'too short'
+    ids = [s['id'] for s in scenes]; assert len(set(ids)) == len(ids), 'duplicate scene ids'
+    shocks = 0
+    for sc in scenes:
+        if sc['mood'] == 'shock':
+            shocks += 1
+            if shocks > 5: sc['mood'] = 'tense'
+        if sc.get('img') and sc['img'] not in ids: sc.pop('img')
+    ep['scenes'] = scenes; ep['title'] = str(ep['title']).strip()[:95]
+    ep.setdefault('short_title', ep['title']); ep.setdefault('description', ep['title']); ep.setdefault('comment_q', 'আপনার কী মনে হয়? কমেন্টে জানান।')
+    ep['tags'] = [str(t)[:40] for t in (ep.get('tags') or [])][:14]; ep['sources'] = [re.sub(r'https?://\S+', '', str(s)).strip()[:90] for s in (ep.get('sources') or [])][:6]
+    try: ep['thumb_scene'] = max(0, min(len(scenes) - 1, int(ep.get('thumb_scene', 0))))
+    except Exception: ep['thumb_scene'] = 0
+    return ep
+
+_voice_ok = {}
+def tts(lines):
+    """narrator reads the scenes one after another with long pauses between them. Returns (pcm s16le bytes, sample rate)."""
+    text = (NARRATOR_STYLE + ' Read the following paragraphs one after another, with a long silent pause of about two seconds between paragraphs. '
+            'Read only the Bengali text below.\n\n' + '\n\n'.join(l['text'] for l in lines))
+    last = None
+    for m in G.TTS_MODELS:
+        m = m.strip()
+        if not m or m in G._dead: continue
+        for v in ([_voice_ok[m]] if m in _voice_ok else NARRATOR_VOICES):
+            body = {'contents': [{'role': 'user', 'parts': [{'text': text}]}],
+                    'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': v}}}}}
+            try: js = G._post(m, body, timeout=300)
+            except (G.QuotaExhausted, LookupError) as e: last = e; break
+            except RuntimeError as e:
+                last = e
+                if 'voice' in str(e).lower(): continue
+                break
+            try: part = js['candidates'][0]['content']['parts'][0]['inlineData']
+            except (KeyError, IndexError): last = RuntimeError('no audio'); continue
+            mm = re.search(r'rate=(\d+)', part.get('mimeType', '')); _voice_ok[m] = v
+            return base64.b64decode(part['data']), int(mm.group(1)) if mm else 24000
+    raise G.QuotaExhausted(f'TTS unavailable: {last}')
