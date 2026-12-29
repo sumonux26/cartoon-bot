@@ -16,6 +16,13 @@ bh_engine.VOICE_PITCH = float(CFG.get('voice_pitch', bh_engine.VOICE_PITCH))
 
 def log(*a): print(time.strftime('%H:%M:%S'), *a, flush=True)
 def now(): return datetime.datetime.now(datetime.timezone.utc)
+def next_reset():
+    """when the free daily allowance starts again: midnight Pacific time (+10 minutes)"""
+    try:
+        from zoneinfo import ZoneInfo
+        p = datetime.datetime.now(ZoneInfo('America/Los_Angeles')); nxt = (p + datetime.timedelta(days=1)).replace(hour=0, minute=10, second=0, microsecond=0)
+        return nxt.astimezone(datetime.timezone.utc)
+    except Exception: return now() + datetime.timedelta(hours=2)
 def load():
     return json.load(open(STATE)) if os.path.exists(STATE) else {'current': None, 'episodes': {}, 'used_topics': [], 'used_seeds': [], 'last_published': None, 'shorts': []}
 def save(st):
@@ -48,10 +55,10 @@ def stage_script(st):
         nt = os.path.join(ROOT, 'next_topics.json')    # topics Sumon asks for come first
         wish = [t for t in (json.load(open(nt)) if os.path.exists(nt) else []) if isinstance(t, str) and t.strip() and t not in st['used_topics']]
         topic = wish[0] if wish else random.choice(left)
-        log('research:', topic); facts = bh_gemini.research(topic)
+        log('research:', topic); facts = bh_gemini.background(topic)
         log('writing script (facts: %d chars)' % len(facts))
         ep, model = bh_gemini.write_script(topic, facts, [m['title'] for m in st['episodes'].values()], int(CFG.get('min_letters', 5000)))
-        ep = bh_gemini.validate(ep, int(CFG.get('min_letters_hard', 3600))); ep['facts'] = facts[:9000]
+        ep = bh_gemini.validate(ep, int(CFG.get('min_letters_hard', 3600))); ep['facts'] = facts[:20000]
         os.makedirs(os.path.join(d, 'voice'), exist_ok=True); os.makedirs(os.path.join(d, 'img'), exist_ok=True); st['used_topics'].append(topic)
     json.dump(ep, open(os.path.join(d, 'script.json'), 'w'), ensure_ascii=False, indent=1)
     st['episodes'][eid] = {'title': ep['title'], 'topic': topic, 'stage': 'voice', 'created': now().isoformat(), 'model': model, 'forced': FORCE or DRY,
@@ -109,6 +116,10 @@ def stage_voice(st, eid):
         for f in os.listdir(vd):
             if f.endswith(('.wav', '.ogg')) and not os.path.isdir(os.path.join(SEED, meta.get('topic', '')[5:], 'voice')): os.remove(os.path.join(vd, f))
         meta['voice_rev'] = VOICE_REV; save(st)
+    for sc in ep['scenes']:                                              # "revoice": true in script.json = the text was corrected by hand, read it again
+        if sc.get('revoice'):
+            for e in ('.ogg', '.wav'):
+                if os.path.exists(os.path.join(vd, sc['id'] + e)): os.remove(os.path.join(vd, sc['id'] + e))
     todo = [sc for sc in ep['scenes'] if not _clip(vd, sc['id'])]
     if todo and 'voice_pitch' not in meta:                               # the narrator's own voice is light and quick; made deeper and a little slower at render
         meta['voice_pitch'] = float(CFG.get('api_voice_pitch', 0.88)); meta['voice_tempo'] = float(CFG.get('api_voice_tempo', 0.94)); save(st)
@@ -134,6 +145,7 @@ def stage_voice(st, eid):
         for sc in blk:                                                    # small files in the repo: 48 kbit/s Opus instead of wav
             _ff('-i', os.path.join(tmp, 'best_' + sc['id'] + '.wav'), '-c:a', 'libopus', '-b:a', '48k', '-ac', '1', os.path.join(tmp, sc['id'] + '.ogg'))
             os.replace(os.path.join(tmp, sc['id'] + '.ogg'), os.path.join(vd, sc['id'] + '.ogg'))
+        if any(sc.pop('revoice', None) for sc in blk): json.dump(ep, open(os.path.join(edir(eid), 'script.json'), 'w'), ensure_ascii=False, indent=1)
         save(st)
     meta['stage'] = 'images'; save(st)
 
@@ -217,11 +229,14 @@ def stage_short(st):
     save(st); log('short published', eid); return True
 
 def main():
-    st = load(); log('Bangla text shaping (raqm):', bh_engine.RAQM)
+    st = load(); log('Bangla text shaping (raqm):', bh_engine.RAQM); short = False
+    try: short = stage_short(st)                                       # a Short that is due never waits for the episode in progress
+    except Exception: traceback.print_exc(); log('the Short failed this time; it is tried again on a later run')
     try:
-        eid = st.get('current')
+        eid = st.get('current'); blocked = st.get('blocked_until', '') > now().isoformat() and not (FORCE or DRY)
         if eid and FORCE and st['episodes'][eid].get('hold'): st['episodes'][eid]['hold'] = False; log('approved: the waiting episode will be published'); save(st)
         if eid and DRY and st['episodes'][eid]['stage'] == 'render': st['episodes'][eid]['stage'] = 'voice'    # a test run checks everything again
+        if blocked: log('waiting for the free allowance until', st['blocked_until'][:16]); save(st); return 0
         if not eid and (FORCE or DRY or due(st)): eid = stage_script(st)
         if eid:
             stg = st['episodes'][eid]['stage']
@@ -230,15 +245,15 @@ def main():
             if stg == 'render':
                 m = st['episodes'][eid]
                 if m.get('hold') and not (FORCE or DRY):
-                    if m.get('test'): log('test episode is waiting for approval; run with force=true to publish it'); stage_short(st)   # the Short of the previous episode still goes out
+                    if m.get('test'): log('test episode is waiting for approval; run with force=true to publish it')
                     else: stage_publish(st, eid, DRY=True)                # first make the test files, then wait
                 else: stage_publish(st, eid)
             st.pop('blocked_until', None)
-        elif not stage_short(st): log('nothing to do right now')
+        elif not short: log('nothing to do right now')
         save(st); return 0
     except (gemini.QuotaExhausted, bh_images.ImagesUnavailable) as e:
-        log('free allowance used up or service missing; will continue on a later run:', str(e)[:300])
-        st['blocked_until'] = (now() + datetime.timedelta(hours=2)).isoformat(); save(st); return 0
+        log('free allowance used up or service missing; will continue on a later run:', str(e)[:600])
+        st['blocked_until'] = (next_reset() if 'PerDay' in str(e) else now() + datetime.timedelta(hours=2)).isoformat(); save(st); return 0
     except Exception:
         traceback.print_exc(); eid = st.get('current')
         if eid and eid in st['episodes']:

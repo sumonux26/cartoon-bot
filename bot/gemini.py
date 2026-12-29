@@ -30,10 +30,18 @@ def _post(model, body, timeout=180, dead=None, patient=True):
             return r.json()
         txt = r.text[:400]
         if r.status_code == 429:
-            # per-minute limit -> wait a bit; per-day limit -> model dead
-            if not patient or 'PerDay' in txt or 'per day' in txt.lower() or 'daily' in txt.lower() or attempt >= 2:
+            # per-minute limit -> wait as long as the service asks; per-day limit -> model dead until the daily reset
+            ids, wait = [], 35.0
+            try:
+                for d in r.json().get('error', {}).get('details', []):
+                    ids += [str(v.get('quotaId', '')) for v in d.get('violations', [])]
+                    if 'retryDelay' in d: wait = float(str(d['retryDelay']).rstrip('s'))
+            except Exception: pass
+            day = any('PerDay' in i for i in ids) or 'PerDay' in r.text or 'per day' in r.text.lower() or 'daily' in r.text.lower()
+            txt = re.sub(r'\s+', ' ', txt)[:230] + ' | quota: ' + (','.join(ids) or '?') + (' PerDay' if day else '') + ' | retry in %.0f s' % wait
+            if not patient or day or attempt >= 2 or wait > 90:
                 dead.add(model); raise QuotaExhausted(f'{model}: {txt}')
-            time.sleep(35); continue
+            time.sleep(min(wait + 3, 75)); continue
         if r.status_code in (404, 403) or (r.status_code == 400 and ('not found' in txt.lower() or 'not supported' in txt.lower())):
             dead.add(model); raise LookupError(f'{model}: {r.status_code} {txt}')
         if r.status_code >= 500:
@@ -43,15 +51,15 @@ def _post(model, body, timeout=180, dead=None, patient=True):
 
 def _try_models(models, body_fn, dead=None, patient=True, timeout=180):
     dead = _dead if dead is None else dead
-    last = None
+    errs = []
     for m in models:
         m = m.strip()
         if not m or m in dead: continue
         try:
             return m, _post(m, body_fn(m), timeout=timeout, dead=dead, patient=patient)
         except (QuotaExhausted, LookupError) as e:
-            last = e; continue
-    raise QuotaExhausted(f'all models exhausted: {last}')
+            errs.append(re.sub(r'\s+', ' ', str(e))[:170]); continue
+    raise QuotaExhausted('all models exhausted: ' + ' || '.join(errs)[:900])
 
 # ------------------------------------------------------------------ script
 CHAR_BIBLE = """

@@ -40,7 +40,35 @@ def research(topic):
         m, js = G._try_models(G.TEXT_MODELS, body, dead=G._dead_search, patient=False, timeout=300)
         return _text(js).strip()
     except Exception as e:
-        print('research failed (the script will use only well-known facts):', str(e)[:200]); return ''
+        print('search research not available:', str(e)[:900]); return ''
+
+WIKI = 'https://{lang}.wikipedia.org/w/api.php'
+def wiki(topic, limit=16000):
+    """background reading from Wikipedia (free, no key): the three best-matching articles as plain text, the first one longest. '' on any problem."""
+    import requests
+    m = re.match(r'[\x20-\x7e]+', topic.strip()); q = re.sub(r'[\s(\[,;:\-]+$', '', m.group(0)) if m else ''
+    lang = 'en' if len(q) >= 4 else 'bn'
+    if lang == 'bn': q = re.split(r'[—(,]', topic)[0].strip()
+    if len(q) < 3: return ''
+    H = {'User-Agent': 'BhoyerManchitroBot/1.0 (https://github.com/sumonux26/cartoon-bot)'}; out = []
+    try:
+        r = requests.get(WIKI.format(lang=lang), params={'action': 'query', 'list': 'search', 'srsearch': q, 'srlimit': 3, 'format': 'json'}, headers=H, timeout=30); r.raise_for_status()
+        for k, hit in enumerate(r.json()['query']['search'][:3]):
+            e = requests.get(WIKI.format(lang=lang), params={'action': 'query', 'prop': 'extracts', 'explaintext': 1, 'exsectionformat': 'plain', 'redirects': 1, 'pageids': hit['pageid'], 'format': 'json'}, headers=H, timeout=30); e.raise_for_status()
+            txt = next(iter(e.json()['query']['pages'].values())).get('extract', '')
+            txt = re.split(r'\n(?:See also|References|Notes|Citations|Bibliography|Further reading|External links|Sources|তথ্যসূত্র|আরও দেখুন|বহিঃসংযোগ)\s*\n', txt)[0]
+            txt = re.sub(r'\n{3,}', '\n\n', txt).strip()[:int(limit * (0.6 if k == 0 else 0.2))]
+            if len(txt) > 200: out.append('### Wikipedia article: ' + hit['title'] + '\n' + txt)
+    except Exception as e:
+        print('wikipedia failed:', str(e)[:200])
+    return '\n\n'.join(out)
+
+def background(topic):
+    """everything we can find about the case: a searched fact sheet (when Google Search is available to the free key) and Wikipedia"""
+    a = research(topic); b = wiki(topic)
+    print('background: search notes %d chars, wikipedia %d chars' % (len(a), len(b)))
+    if b: b = "WIKIPEDIA (three articles found by title search; some may be about something else - use only what is about this case; say 'Wikipedia' in sources):\n" + b
+    return '\n\n'.join(x for x in (a, b) if x)
 
 RULES = """
 তুমি "ভয়ের মানচিত্র" নামের একটি বাংলা ইউটিউব চ্যানেলের স্ক্রিপ্ট লেখক। চ্যানেলটি পৃথিবীর নানা দেশের সত্যিকারের, নথিভুক্ত রহস্যময় ও ভৌতিক ঘটনা বাংলাদেশের দর্শকদের জন্য সহজ বাংলায়, গল্পের মতো করে বলে। একজন পুরুষ বর্ণনাকারী পুরো গল্পটা বলে (কোনো সংলাপ-অভিনয় নেই)। প্রতিটি ভিডিও ৮ মিনিটের একটি ছোট তথ্যচিত্র।
