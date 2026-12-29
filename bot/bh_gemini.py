@@ -6,10 +6,14 @@ import gemini as G
 NARRATOR_VOICES = ['Algenib', 'Charon', 'Orus', 'Fenrir']          # deep male voices, first that works is kept
 # Measured on gemini-3.8-flash-tts: instructions sent with the text are read aloud, EXCEPT in this layout (the one AI Studio uses):
 # "## Style:\n<style>\n\n## Transcript:\n<text>"  -> only the transcript is spoken, in the asked style (deep, about 93 Hz).
-NARRATOR_STYLE = ('Speak in natural Bangladeshi Bengali. A seasoned storyteller telling a true ghost story late at night: a deep, grave male voice, low and hushed, suspenseful. '
-                  'Measured, unhurried pace with a clear pause after every sentence, and a slightly longer pause before a frightening detail. Pronounce every word clearly.')
+# The wording of the style matters: this exact text was measured to be followed without being read aloud (pitch ~93 Hz, 14 letters/s).
+# A longer, story-like style was spoken out loud by the narrator (4.7 letters/s), so the retries fall back to simpler ways of asking.
+NARRATOR_STYLE = 'Speak in natural Bangladeshi Bengali. A deep, grave male horror narrator. Low, hushed, suspenseful tone. Measured, unhurried pace with a clear pause after every sentence. Pronounce every word clearly.'
 def _ask(lines, variant=0):
-    return '## Style:\n' + NARRATOR_STYLE + '\n\n## Transcript:\n' + '\n\n'.join(l['text'] for l in lines)
+    text = '\n\n'.join(l['text'] for l in lines)
+    if variant == 0: return '## Style:\n' + NARRATOR_STYLE + '\n\n## Transcript:\n' + text
+    if variant == 1: return '## Transcript:\n' + text
+    return text
 MOODS = ['calm', 'tense', 'shock', 'reveal', 'sad']; MOTIONS = ['in', 'out', 'left', 'right', 'up', 'down']
 WEATHER = ['none', 'rain', 'fog', 'dust', 'snow']; FOCUS = ['left', 'center', 'right']
 import bh_kit as KIT

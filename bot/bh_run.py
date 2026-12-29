@@ -74,7 +74,7 @@ def stage_voice(st, eid):
         out = os.path.join(vd, sc['id'] + '.wav')
         if os.path.exists(out): continue
         for attempt in range(3):
-            pcm, rate = bh_gemini.tts([sc])                               # may raise QuotaExhausted -> resume on a later run
+            pcm, rate = bh_gemini.tts([sc], attempt)                      # may raise QuotaExhausted -> resume on a later run; each retry asks in a simpler way
             r = speech_rate(voice.pcm_to_float(pcm, rate), [sc]); ok = 7.0 <= r <= 17.0
             log('narrator', sc['id'], '%.1f letters/s' % r, 'ok' if ok else 'rejected')
             if ok or (attempt == 2 and 5.5 <= r <= 20): break
