@@ -50,6 +50,12 @@
   ],
   "voice_pitch": 1.0,
   "auto": true,
-  "hold_auto": true
+  "hold_auto": true,
+  "min_letters": 5000,
+  "min_letters_hard": 3600,
+  "tts_letters": 640,
+  "tts_scenes": 8,
+  "api_voice_pitch": 0.88,
+  "api_voice_tempo": 0.94
  }
 }
