@@ -1,5 +1,5 @@
 {
- "current": null,
+ "current": "20261229-1035",
  "episodes": {
   "20261228-1316": {
    "title": "বাতিঘরের তিন রক্ষী এক রাতে উধাও! ফ্ল্যানান দ্বীপের রহস্য",
@@ -19,9 +19,23 @@
    "extras": true,
    "done": "2026-12-29T08:50:29.766257+00:00",
    "errors": []
+  },
+  "20261229-1035": {
+   "title": "কথা বলা অদ্ভুত প্রাণী গেফ: আইল অব ম্যানের অমীমাংসিত রহস্য",
+   "topic": "Gef the Talking Mongoose (কথা বলা বেজি গেফ), আইল অব ম্যান, ১৯৩০-এর দশক",
+   "stage": "voice",
+   "created": "2026-12-29T10:37:36.266905+00:00",
+   "model": "gemini-3.8-flash",
+   "forced": true,
+   "hold": true,
+   "voice_rev": 4,
+   "voice_pitch": 0.88,
+   "voice_tempo": 0.94
   }
  },
- "used_topics": [],
+ "used_topics": [
+  "Gef the Talking Mongoose (কথা বলা বেজি গেফ), আইল অব ম্যান, ১৯৩০-এর দশক"
+ ],
  "used_seeds": [
   "enfield",
   "flannan"
@@ -33,5 +47,6 @@
    "after": "2026-12-29T11:50:29.766284+00:00"
   }
  ],
- "playlist": "PLbmgqCpfUhQk"
+ "playlist": "PLbmgqCpfUhQk",
+ "blocked_until": "2026-12-29T12:40:27.442120+00:00"
 }

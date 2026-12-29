@@ -1,0 +1,1506 @@
+{
+ "title": "কথা বলা অদ্ভুত প্রাণী গেফ: আইল অব ম্যানের অমীমাংসিত রহস্য",
+ "short_title": "কথা বলা রহস্যময় প্রাণী গেফের গল্প",
+ "thumb_text": "কথা বলা অদৃশ্য প্রাণী",
+ "thumb_hi": "অদৃশ্য প্রাণী",
+ "place": "ডালবি, আইল অব ম্যান",
+ "year": "১৯৩১",
+ "description": "১৯৩০-এর দশকে আইল অব ম্যানের এক নির্জন খামারবাড়িতে ঘটেছিল ইতিহাসের সবচেয়ে অদ্ভুত ঘটনা। একটি অদৃশ্য প্রাণী মানুষের ভাষায় কথা বলত এবং ঘরের নানা গোপন কথা ফাঁস করে দিত। গবেষক ও বিজ্ঞানীরা ছুটে এসেও এর কোনো কূলকিনারা করতে পারেননি। আজ জানব সেই কথা বলা অদ্ভুত প্রাণী গেফের বিস্ময়কর কাহিনী।\n\n#GefTheMongoose #IsleOfMan #Mystery #BanglaDocumentary #History",
+ "tags": [
+  "ভয়ের মানচিত্র",
+  "গেফ",
+  "কথা বলা বেজি",
+  "আইল অব ম্যান",
+  "রহস্য",
+  "ভৌতিক ঘটনা",
+  "Gef the Mongoose",
+  "Isle of Man",
+  "Mystery Bangla",
+  "Unexplained",
+  "Paranormal documentary"
+ ],
+ "sources": [
+  "Harry Price: The Haunting of Cashen's Gap",
+  "Nandor Fodor: Between Two Worlds",
+  "Fortean Times Archives"
+ ],
+ "comment_q": "আপনার কি মনে হয় গেফ সত্যিই কোনো অদ্ভুত প্রাণী ছিল, নাকি পুরোটাই ছিল চালাকি?",
+ "scenes": [
+  {
+   "text": "কাঠের সিলিংয়ের ভেতর থেকে ভেসে আসছে এক অচেনা তীক্ষ্ণ কণ্ঠস্বর। ঘরের সবাই হতবাক হয়ে শুনল সেই অদৃশ্য কণ্ঠের নিখুঁত কথা।",
+   "set": "room",
+   "variant": "",
+   "time": "night",
+   "prop": "clock",
+   "actors": [
+    "man",
+    "woman"
+   ],
+   "action": "stand",
+   "event": "none",
+   "light": "on",
+   "caption": "অদৃশ্য কণ্ঠস্বর",
+   "hi": "কণ্ঠস্বর",
+   "mood": "tense",
+   "motion": "in",
+   "weather": "none",
+   "sfx": [
+    "whisper"
+   ],
+   "chapter": "অদৃশ্য কণ্ঠস্বর",
+   "chap_no": 1,
+   "id": "s01",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "অদৃশ্য সেই সত্তাটি প্রতিবেশীদের নানা গোপন কথা ফাঁস করে দিল। এমন নির্ভুল তথ্য সে কীভাবে জানতে পারল, তা কেউ বুঝল না।",
+   "set": "window",
+   "variant": "",
+   "time": "night",
+   "prop": "none",
+   "actors": [
+    "man"
+   ],
+   "action": "stand",
+   "event": "none",
+   "light": "on",
+   "caption": "",
+   "hi": "",
+   "mood": "shock",
+   "motion": "out",
+   "weather": "none",
+   "sfx": [
+    "whisper"
+   ],
+   "id": "s02",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "ঘরের কর্তা লণ্ঠন উঁচিয়ে কাঠের সিঁড়ির ওপর দিকে এগিয়ে গেলেন। কোনো মানুষ বা প্রাণীর শরীর সেখানে তিনি দেখতে পেলেন না।",
+   "set": "stairs",
+   "variant": "",
+   "time": "night",
+   "prop": "none",
+   "actors": [
+    "man"
+   ],
+   "action": "lantern",
+   "event": "none",
+   "light": "on",
+   "caption": "কোনো চিহ্ন নেই",
+   "hi": "চিহ্ন",
+   "mood": "tense",
+   "motion": "up",
+   "weather": "none",
+   "sfx": [
+    "steps"
+   ],
+   "id": "s03",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "অন্ধকার করিডোরে অদ্ভুতভাবে কেঁপে উঠল এক অশরীরী ছায়া। সাথে সাথেই সেখান থেকে ভেসে এল ব্যঙ্গভরা শিশুর মতো হাসি।",
+   "set": "corridor",
+   "variant": "",
+   "time": "night",
+   "prop": "none",
+   "actors": [
+    "figure"
+   ],
+   "action": "stand",
+   "event": "shadow_appears",
+   "light": "off",
+   "caption": "",
+   "hi": "",
+   "mood": "tense",
+   "motion": "right",
+   "weather": "none",
+   "sfx": [
+    "growl"
+   ],
+   "id": "s04",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "পাহাড়ের বুকে দাঁড়িয়ে থাকা সেই পুরোনো খামারবাড়িটি কাঁপছিল ঝোড়ো বাতাসে। গোটা অঞ্চল জুড়ে নেমে এসেছিল এক থমথমে নিস্তব্ধতা।",
+   "set": "field",
+   "variant": "",
+   "time": "night",
+   "prop": "none",
+   "actors": [],
+   "action": "stand",
+   "event": "none",
+   "light": "off",
+   "caption": "নির্জন পাহাড়",
+   "hi": "নির্জন",
+   "mood": "calm",
+   "motion": "left",
+   "weather": "fog",
+   "sfx": [
+    "wind"
+   ],
+   "id": "s05",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "হঠাৎ করেই বাড়ির টিনের ছাদে বাইরে থেকে কয়েকটি ভারী পাথর আছড়ে পড়ল। যেন ছাদের ওপর থেকে কেউ ইচ্ছাকৃতভাবে সেগুলো ছুড়ছে।",
+   "set": "house",
+   "variant": "cottage",
+   "time": "night",
+   "prop": "none",
+   "actors": [],
+   "action": "stand",
+   "event": "none",
+   "light": "on",
+   "caption": "",
+   "hi": "",
+   "mood": "tense",
+   "motion": "up",
+   "weather": "none",
+   "sfx": [
+    "thud",
+    "impact"
+   ],
+   "id": "s06",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "টেবিলের ডায়েরিতে বাড়ির কর্তা একটার পর একটা অদ্ভুত ঘটনা লিখে চলেছেন। সেখানে লেখা হচ্ছিল অদৃশ্য প্রাণীর বলা প্রতিটি বাক্য।",
+   "set": "desk",
+   "variant": "",
+   "time": "night",
+   "prop": "book",
+   "actors": [],
+   "action": "stand",
+   "event": "none",
+   "light": "on",
+   "caption": "দৈনিক ডায়েরি",
+   "hi": "ডায়েরি",
+   "mood": "calm",
+   "motion": "in",
+   "weather": "none",
+   "sfx": [
+    "paper"
+   ],
+   "id": "s07",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "প্রাণীটি দাবি করল সে ভারত থেকে আসা এক বুদ্ধিমান বেজি। তার এই আজব পরিচয় শুনে পরিবারের সদস্যরা আরও বেশি চমকে গেল।",
+   "set": "room",
+   "variant": "",
+   "time": "night",
+   "prop": "chair",
+   "actors": [
+    "woman",
+    "child"
+   ],
+   "action": "sit",
+   "event": "none",
+   "light": "on",
+   "caption": "",
+   "hi": "",
+   "mood": "tense",
+   "motion": "out",
+   "weather": "none",
+   "sfx": [
+    "clock"
+   ],
+   "id": "s08",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "দেয়ালের ফাঁক থেকে রক্তমাংসের জীবের মতো স্পষ্ট কথা কীভাবে বলা সম্ভব? এই প্রশ্নের উত্তর খুঁজতে গিয়ে পরিবারটি দিশেহারা হয়ে পড়ল।",
+   "set": "window",
+   "variant": "",
+   "time": "night",
+   "prop": "none",
+   "actors": [
+    "man"
+   ],
+   "action": "stand",
+   "event": "none",
+   "light": "on",
+   "caption": "কীভাবে সম্ভব?",
+   "hi": "সম্ভব",
+   "mood": "shock",
+   "motion": "in",
+   "weather": "none",
+   "sfx": [
+    "riser"
+   ],
+   "id": "s09",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "আইল অব ম্যানের নির্জন উপকূলীয় পাহাড়ে ছিল ডোরলিশ ক্যাশেন খামার। ছবির মতো সুন্দর হলেও জায়গাটি লোকালয় থেকে বহু দূরে।",
+   "set": "map",
+   "variant": "",
+   "time": "dusk",
+   "prop": "none",
+   "actors": [],
+   "action": "stand",
+   "event": "none",
+   "light": "off",
+   "card": {
+    "big": "১৯৩১",
+    "small": "আইল অব ম্যান, যুক্তরাজ্য"
+   },
+   "caption": "",
+   "hi": "",
+   "mood": "calm",
+   "motion": "in",
+   "weather": "none",
+   "sfx": [],
+   "chapter": "পাহাড়ের নির্জন খামার",
+   "chap_no": 2,
+   "id": "s10",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "পাথুরে সমুদ্র উপকূলে আছড়ে পড়ত আইরিশ সাগরের ঠান্ডা নোনা জল। চারপাশে কেবল বুনো বাতাস আর নির্জন পাহাড়ের নিঃশব্দ প্রহর।",
+   "set": "coast",
+   "variant": "",
+   "time": "dusk",
+   "prop": "none",
+   "actors": [],
+   "action": "stand",
+   "event": "none",
+   "light": "off",
+   "caption": "পাথুরে উপকূল",
+   "hi": "উপকূল",
+   "mood": "calm",
+   "motion": "left",
+   "weather": "none",
+   "sfx": [
+    "water",
+    "wind"
+   ],
+   "id": "s11",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "গ্রামের মূল রাস্তা থেকে একটি খাড়া মেঠো পথ উঠে গেছে সেই খামারবাড়ির দিকে। সেখানে সহজে কোনো অচেনা মানুষ পা বাড়াত না।",
+   "set": "road",
+   "variant": "",
+   "time": "dusk",
+   "prop": "none",
+   "actors": [],
+   "action": "stand",
+   "event": "none",
+   "light": "off",
+   "caption": "",
+   "hi": "",
+   "mood": "calm",
+   "motion": "up",
+   "weather": "none",
+   "sfx": [],
+   "id": "s12",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "পাথর আর কাঠ দিয়ে তৈরি পুরোনো দোতলা বাড়িতে ছিল খামারের আস্তাবল। চারপাশের তীব্র হাওয়া ঠেকাতে ঘরের দেয়ালগুলো ছিল বেশ চওড়া।",
+   "set": "house",
+   "variant": "cottage",
+   "time": "dusk",
+   "prop": "none",
+   "actors": [],
+   "action": "stand",
+   "event": "none",
+   "light": "off",
+   "caption": "ডোরলিশ ক্যাশেন",
+   "hi": "ক্যাশেন",
+   "mood": "calm",
+   "motion": "out",
+   "weather": "none",
+   "sfx": [],
+   "id": "s13",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "খামারের খোলা জমিতে ভেড়া চড়িয়ে দিন কাটত পরিবারটির। পাহাড়ের রুক্ষ জমিতে ফসল ফলানো ছিল ভীষণ কঠিন এক লড়াই।",
+   "set": "field",
+   "variant": "",
+   "time": "dusk",
+   "prop": "none",
+   "actors": [
+    "old"
+   ],
+   "action": "walk",
+   "event": "none",
+   "light": "off",
+   "caption": "",
+   "hi": "",
+   "mood": "calm",
+   "motion": "right",
+   "weather": "none",
+   "sfx": [],
+   "id": "s14",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "জেমস আর্ভিং ছিলেন একজন শিক্ষিত মানুষ, সাথে ছিলেন স্ত্রী মার্গারেট। তাঁদের বারো বছরের শান্ত ও গম্ভীর মেয়েটির নাম ছিল ভয়রি।",
+   "set": "room",
+   "variant": "",
+   "time": "dusk",
+   "prop": "table",
+   "actors": [
+    "man",
+    "woman",
+    "child"
+   ],
+   "action": "sit",
+   "event": "none",
+   "light": "on",
+   "caption": "আর্ভিং পরিবার",
+   "hi": "আর্ভিং",
+   "mood": "calm",
+   "motion": "in",
+   "weather": "none",
+   "sfx": [],
+   "id": "s15",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "বাড়িতে বিদ্যুৎ কিংবা রেডিওর মতো আধুনিক কোনো সুযোগ-সুবিধা ছিল না। মোমের আলোয় বই পড়ে কিংবা গল্প করেই তাঁদের রাত কাটত।",
+   "set": "window",
+   "variant": "",
+   "time": "night",
+   "prop": "candle",
+   "actors": [
+    "child"
+   ],
+   "action": "sit",
+   "event": "none",
+   "light": "on",
+   "caption": "",
+   "hi": "",
+   "mood": "calm",
+   "motion": "down",
+   "weather": "none",
+   "sfx": [
+    "clock"
+   ],
+   "id": "s16",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "কাছের গ্রামের বাসিন্দারা বিশ্বাস করত পাহাড়ে অদৃশ্য পরী ও অপদেবতা বাস করে। লোকমুখে পুরোনো নানা অলৌকিক ঘটনার গল্প প্রচলিত ছিল।",
+   "set": "village",
+   "variant": "",
+   "time": "dusk",
+   "prop": "none",
+   "actors": [
+    "man",
+    "old"
+   ],
+   "action": "stand",
+   "event": "none",
+   "light": "off",
+   "caption": "গ্রামের লোককথা",
+   "hi": "লোককথা",
+   "mood": "calm",
+   "motion": "left",
+   "weather": "none",
+   "sfx": [],
+   "id": "s17",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "কিন্তু এই একঘেয়ে শান্ত পাহাড়ি জীবনে যে ঝড় উঠতে যাচ্ছে, তা কেউ ভাবেনি। শুরুটা হয়েছিল দেয়ালের ভেতর থেকে আসা এক অদ্ভুত শব্দে।",
+   "set": "corridor",
+   "variant": "",
+   "time": "night",
+   "prop": "none",
+   "actors": [
+    "man"
+   ],
+   "action": "stand",
+   "event": "none",
+   "light": "on",
+   "caption": "",
+   "hi": "",
+   "mood": "tense",
+   "motion": "in",
+   "weather": "none",
+   "sfx": [
+    "scrape"
+   ],
+   "id": "s18",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "১৯৩১ সালের সেপ্টেম্বর মাসে শোবার ঘরের কাঠের প্যানেলে আচমকা আঁচড়ের শব্দ শোনা গেল। মনে হচ্ছিল কোনো বুনো ইঁদুর সেখানে আটকা পড়েছে।",
+   "set": "room",
+   "variant": "",
+   "time": "night",
+   "prop": "bed",
+   "actors": [
+    "man"
+   ],
+   "action": "stand",
+   "event": "none",
+   "light": "on",
+   "caption": "দেয়ালে আঁচড়",
+   "hi": "আঁচড়",
+   "mood": "tense",
+   "motion": "in",
+   "weather": "none",
+   "sfx": [
+    "scrape"
+   ],
+   "chapter": "প্রথম উপদ্রব",
+   "chap_no": 3,
+   "id": "s19",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "সিঁড়ির তলা থেকে হঠাৎ জোরে কাঠের ওপর দমাদম আঘাতের শব্দ হতে লাগল। জেমস আর্ভিং লাঠি হাতে এগিয়ে গেলেও কিছুই দেখতে পেলেন না।",
+   "set": "stairs",
+   "variant": "",
+   "time": "night",
+   "prop": "none",
+   "actors": [
+    "man"
+   ],
+   "action": "walk",
+   "event": "none",
+   "light": "on",
+   "caption": "",
+   "hi": "",
+   "mood": "shock",
+   "motion": "down",
+   "weather": "none",
+   "sfx": [
+    "knock",
+    "thud"
+   ],
+   "id": "s20",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "পোকামাকড় বা ইঁদুর ধরতে জেমস ঘরের কোণে বিষ ও ফাঁদ পেতে রাখলেন। কিন্তু ফাঁদের খাবার গায়েব হলেও কোনো প্রাণী তাতে ধরা পড়ল না।",
+   "set": "desk",
+   "variant": "",
+   "time": "night",
+   "prop": "candle",
+   "actors": [],
+   "action": "stand",
+   "event": "none",
+   "light": "on",
+   "caption": "খালি ফাঁদ",
+   "hi": "ফাঁদ",
+   "mood": "calm",
+   "motion": "out",
+   "weather": "none",
+   "sfx": [],
+   "id": "s21",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "একদিন কৌতূহলবশত জেমস দেয়ালের সামনে দাঁড়িয়ে বিভিন্ন পশুপাখির ডাক অনুকরণ করলেন। তিনি দেখতে চাইলেন ভেতর থেকে কোনো সাড়া আসে কি না।",
+   "set": "corridor",
+   "variant": "",
+   "time": "night",
+   "prop": "none",
+   "actors": [
+    "man"
+   ],
+   "action": "stand",
+   "event": "none",
+   "light": "on",
+   "caption": "",
+   "hi": "",
+   "mood": "tense",
+   "motion": "right",
+   "weather": "none",
+   "sfx": [],
+   "id": "s22",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "তাঁকে চরম অবাক করে দিয়ে দেয়ালের ভেতর থেকে হুবহু সেই পশুর ডাক ফিরে এল। কুকুর, বিড়াল এমনকি মোরগের ডাকও প্রাণীটি নকল করতে পারল।",
+   "set": "room",
+   "variant": "",
+   "time": "night",
+   "prop": "cupboard",
+   "actors": [
+    "man",
+    "woman"
+   ],
+   "action": "stand",
+   "event": "none",
+   "light": "on",
+   "caption": "শব্দ নকল",
+   "hi": "নকল",
+   "mood": "tense",
+   "motion": "in",
+   "weather": "none",
+   "sfx": [
+    "growl"
+   ],
+   "id": "s23",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "গভীর রাতে জানালার বাইরে থেকে মানুষের কান্নার মতো সুর ভেসে আসতে শুরু করল। ছোট মেয়েটি ভয়ে বিছানায় চাদর মুড়ি দিয়ে বসে রইল।",
+   "set": "window",
+   "variant": "",
+   "time": "night",
+   "prop": "none",
+   "actors": [
+    "child"
+   ],
+   "action": "sit",
+   "event": "none",
+   "light": "on",
+   "caption": "",
+   "hi": "",
+   "mood": "tense",
+   "motion": "out",
+   "weather": "fog",
+   "sfx": [
+    "whisper",
+    "wind"
+   ],
+   "id": "s24",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "কয়েক সপ্তাহ পর ঘরের বাইরে একটি অদ্ভুত ছোট ছায়া দ্রুত ছুটে যেতে দেখা গেল। পরক্ষণেই সেখান থেকে স্পষ্টভাবে মানুষের ভাষায় কয়েকটি শব্দ শোনা গেল।",
+   "set": "house",
+   "variant": "cottage",
+   "time": "night",
+   "prop": "none",
+   "actors": [
+    "figure"
+   ],
+   "action": "run",
+   "event": "shadow_appears",
+   "light": "off",
+   "caption": "প্রথম কথা",
+   "hi": "কথা",
+   "mood": "reveal",
+   "motion": "left",
+   "weather": "none",
+   "sfx": [
+    "whisper"
+   ],
+   "id": "s25",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "সেই অদৃশ্য সত্তাটি নিজেকে গেফ নামে পরিচয় দিল এবং বলল সে মানুষকে ভালোবাসে। সে জানাল সে কোনো ভূত নয়, বরং কথা বলা এক ভারতীয় বেজি।",
+   "set": "field",
+   "variant": "",
+   "time": "night",
+   "prop": "none",
+   "actors": [
+    "man"
+   ],
+   "action": "stand",
+   "event": "none",
+   "light": "off",
+   "caption": "",
+   "hi": "",
+   "mood": "calm",
+   "motion": "in",
+   "weather": "none",
+   "sfx": [],
+   "id": "s26",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "পরিবারটি প্রাণীটিকে বন্ধু ভাবলেও তাদের শান্তি উবে গেল চিরতরে। কারণ এর পর থেকে শুরু হলো আরও ভয়ংকর ও অবিশ্বাস্য সব ঘটনা।",
+   "set": "stairs",
+   "variant": "",
+   "time": "night",
+   "prop": "none",
+   "actors": [
+    "woman"
+   ],
+   "action": "walk",
+   "event": "none",
+   "light": "on",
+   "caption": "অশান্তির শুরু",
+   "hi": "অশান্তি",
+   "mood": "tense",
+   "motion": "up",
+   "weather": "none",
+   "sfx": [
+    "steps"
+   ],
+   "id": "s27",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "গেফ নিয়মিত পরিবারের সাথে কথা বলতে লাগল এবং তাদের দেওয়া বিস্কুট খেতে শুরু করল। ঘরের কাঠের সিলিংয়ের ওপর প্রায়ই খাবার রেখে দেওয়া হতো।",
+   "set": "room",
+   "variant": "",
+   "time": "night",
+   "prop": "table",
+   "actors": [
+    "man",
+    "woman"
+   ],
+   "action": "stand",
+   "event": "none",
+   "light": "on",
+   "caption": "নিয়মিত আলাপ",
+   "hi": "আলাপ",
+   "mood": "tense",
+   "motion": "in",
+   "weather": "none",
+   "sfx": [
+    "scrape"
+   ],
+   "chapter": "চরম উপদ্রব",
+   "chap_no": 4,
+   "id": "s28",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "কখনো কখনো সে জানালার কাছে এসে মাইলখানেক দূরের শহরের খবরাখবর জানিয়ে দিত। পরদিন খোঁজ নিয়ে দেখা যেত তার বলা প্রতিটি কথা অক্ষরে অক্ষরে সত্য।",
+   "set": "window",
+   "variant": "",
+   "time": "night",
+   "prop": "none",
+   "actors": [
+    "man"
+   ],
+   "action": "stand",
+   "event": "none",
+   "light": "on",
+   "caption": "",
+   "hi": "",
+   "mood": "shock",
+   "motion": "out",
+   "weather": "none",
+   "sfx": [
+    "whisper"
+   ],
+   "id": "s29",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "ধীরে ধীরে এই অদ্ভুত প্রাণীর গল্প ছড়িয়ে পড়লে প্রতিবেশীরা কৌতুহলী হয়ে উঠতে লাগল। নির্জন পাহাড়ি রাস্তায় অচেনা মানুষের আনাগোনা বাড়তে শুরু করল।",
+   "set": "road",
+   "variant": "",
+   "time": "dusk",
+   "prop": "none",
+   "actors": [
+    "man",
+    "old"
+   ],
+   "action": "walk",
+   "event": "none",
+   "light": "off",
+   "caption": "কৌতূহলী প্রতিবেশী",
+   "hi": "প্রতিবেশী",
+   "mood": "calm",
+   "motion": "right",
+   "weather": "none",
+   "sfx": [
+    "steps"
+   ],
+   "id": "s30",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "যারা গেফকে অবিশ্বাস করতে আসত, তাদের ওপর খামারবাড়ি থেকে পাথর ছুড়ে মারা হতো। গেফ চিৎকার করে বলত তার গোপন রূপ কাউকে দেখতে দেওয়া হবে না।",
+   "set": "house",
+   "variant": "cottage",
+   "time": "night",
+   "prop": "none",
+   "actors": [
+    "man"
+   ],
+   "action": "run",
+   "event": "none",
+   "light": "off",
+   "caption": "",
+   "hi": "",
+   "mood": "tense",
+   "motion": "left",
+   "weather": "none",
+   "sfx": [
+    "impact",
+    "thud"
+   ],
+   "id": "s31",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "আর্ভিং পরিবারের ছোট মেয়ে ভয়রি যেখানে যেত, গেফের কণ্ঠও যেন তার পিছু পিছু আসত। করিডোরের অন্ধকার কোণে দাঁড়িয়ে সে মেয়েটির সাথে কথা বলত।",
+   "set": "corridor",
+   "variant": "",
+   "time": "night",
+   "prop": "none",
+   "actors": [
+    "child"
+   ],
+   "action": "stand",
+   "event": "none",
+   "light": "on",
+   "caption": "অদৃশ্য ছায়াসঙ্গী",
+   "hi": "ছায়াসঙ্গী",
+   "mood": "reveal",
+   "motion": "in",
+   "weather": "none",
+   "sfx": [
+    "whisper"
+   ],
+   "id": "s32",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "গেফ দাবি করত সে খামারের পরিবারের জন্য রাতে পাহাড় থেকে খরগোশ শিকার করে আনে। সকালে দরজার সামনে সত্যি মরা খরগোশ পড়ে থাকতে দেখা যেত।",
+   "set": "field",
+   "variant": "",
+   "time": "dawn",
+   "prop": "none",
+   "actors": [
+    "man"
+   ],
+   "action": "walk",
+   "event": "none",
+   "light": "off",
+   "caption": "",
+   "hi": "",
+   "mood": "tense",
+   "motion": "down",
+   "weather": "fog",
+   "sfx": [],
+   "id": "s33",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "একদিন সে চিত্কার করে বলে উঠল, 'আমি পৃথিবীর অষ্টম আশ্চর্য, আমি আগুনের মতো ছড়িয়ে পড়ব।' তার এই গম্ভীর হুংকার শুনে পুরো বাড়ি কেঁপে উঠল।",
+   "set": "room",
+   "variant": "",
+   "time": "night",
+   "prop": "clock",
+   "actors": [
+    "man",
+    "woman",
+    "child"
+   ],
+   "action": "stand",
+   "event": "light_flicker",
+   "light": "on",
+   "caption": "পৃথিবীর অষ্টম আশ্চর্য",
+   "hi": "আশ্চর্য",
+   "mood": "shock",
+   "motion": "in",
+   "weather": "none",
+   "sfx": [
+    "riser",
+    "growl"
+   ],
+   "id": "s34",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "ভয় এবং বিস্ময়ে পরিবারটির সাধারণ জীবনযাত্রা পুরোপুরি ভেঙে তছনছ হয়ে গেল। তারা বুঝতে পারছিল না এই অলৌকিক শক্তিকে কীভাবে তারা সামলাবে।",
+   "set": "stairs",
+   "variant": "",
+   "time": "night",
+   "prop": "candle",
+   "actors": [
+    "woman"
+   ],
+   "action": "stand",
+   "event": "none",
+   "light": "on",
+   "caption": "",
+   "hi": "",
+   "mood": "tense",
+   "motion": "up",
+   "weather": "none",
+   "sfx": [
+    "heartbeat"
+   ],
+   "id": "s35",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "এই খবর অবশেষে লন্ডন শহরের বড় বড় বিজ্ঞানী ও সাংবাদিকদের দপ্তরে পৌঁছে গেল। তারা সিদ্ধান্ত নিলেন এই রহস্যের শেষ দেখে তবেই তারা ফিরবেন।",
+   "set": "desk",
+   "variant": "",
+   "time": "overcast",
+   "prop": "newspaper",
+   "actors": [],
+   "action": "stand",
+   "event": "none",
+   "light": "off",
+   "caption": "লন্ডনে আলোড়ন",
+   "hi": "আলোড়ন",
+   "mood": "calm",
+   "motion": "out",
+   "weather": "none",
+   "sfx": [
+    "paper"
+   ],
+   "id": "s36",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "লন্ডনের প্যারাসাইকোলজি গবেষক হ্যারি প্রাইস এই ঘটনার বিস্তারিত নথি সংগ্রহ করলেন। তিনি ঠিক করলেন নিজেই সেই দুর্গম দ্বীপে গিয়ে পরীক্ষা চালাবেন।",
+   "set": "office",
+   "variant": "",
+   "time": "overcast",
+   "prop": "photo",
+   "actors": [
+    "officer"
+   ],
+   "action": "sit",
+   "event": "none",
+   "light": "on",
+   "caption": "তদন্তের প্রস্তুতি",
+   "hi": "তদন্ত",
+   "mood": "calm",
+   "motion": "in",
+   "weather": "none",
+   "sfx": [
+    "paper"
+   ],
+   "chapter": "তদন্তের দিনগুলো",
+   "chap_no": 5,
+   "id": "s37",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "হ্যারি প্রাইস ও সাংবাদিক রিচার্ড ল্যাম্বার্ট জাহাজে চড়ে আইল অব ম্যানের উপকূলে এসে পৌঁছালেন। দ্বীপের মানুষ তাঁদের দেখে নানা ধরনের সাবধানবাণী দিল।",
+   "set": "coast",
+   "variant": "",
+   "time": "overcast",
+   "prop": "boat",
+   "actors": [
+    "man",
+    "officer"
+   ],
+   "action": "stand",
+   "event": "none",
+   "light": "off",
+   "caption": "",
+   "hi": "",
+   "mood": "calm",
+   "motion": "right",
+   "weather": "rain",
+   "sfx": [
+    "water"
+   ],
+   "id": "s38",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "কাদামাখা পাহাড়ি পথ বেয়ে তদন্তকারী দলটি উঠে এল ডোরলিশ ক্যাশেন খামারবাড়ির উঠোনে। চারপাশ ছিল কুয়াশায় ঢাকা এবং ভারী নিঃশব্দ।",
+   "set": "road",
+   "variant": "",
+   "time": "overcast",
+   "prop": "car",
+   "actors": [
+    "officer",
+    "man"
+   ],
+   "action": "walk",
+   "event": "none",
+   "light": "off",
+   "caption": "পাহাড়ি পথ",
+   "hi": "পাহাড়ি",
+   "mood": "tense",
+   "motion": "up",
+   "weather": "fog",
+   "sfx": [
+    "steps"
+   ],
+   "id": "s39",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "হ্যারি প্রাইস ঘরের প্রতিটি দেয়াল, সিলিং এবং কাঠের প্যানেল হাতুড়ি দিয়ে পরীক্ষা করলেন। কিন্তু কোনো গোপন সুড়ঙ্গ কিংবা লুকানো স্পিকার পাওয়া গেল না।",
+   "set": "room",
+   "variant": "",
+   "time": "overcast",
+   "prop": "cupboard",
+   "actors": [
+    "officer",
+    "man"
+   ],
+   "action": "stand",
+   "event": "none",
+   "light": "on",
+   "caption": "ঘরের তল্লাশি",
+   "hi": "তল্লাশি",
+   "mood": "calm",
+   "motion": "in",
+   "weather": "none",
+   "sfx": [
+    "knock"
+   ],
+   "id": "s40",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "জেমস আর্ভিং তদন্তকারীদের দেখালেন সিলিংয়ে পাওয়া কিছু অদ্ভুত লোম আর পায়ের ছাপ। গবেষণার জন্য সেই লোমের নমুনা সতর্কতার সাথে সংগ্রহ করা হলো।",
+   "set": "desk",
+   "variant": "",
+   "time": "overcast",
+   "prop": "letter",
+   "actors": [],
+   "action": "stand",
+   "event": "none",
+   "light": "on",
+   "caption": "",
+   "hi": "",
+   "mood": "reveal",
+   "motion": "in",
+   "weather": "none",
+   "sfx": [],
+   "id": "s41",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "ছোট মেয়ে ভয়রি দাবি করল সে ক্যামেরায় দূর থেকে গেফের একটি অস্পষ্ট ছবি তুলেছে। বনের ধারে ঝোপের আড়ালে সেই প্রাণীর আকৃতি ক্যামেরাবন্দি হয়েছিল।",
+   "set": "field",
+   "variant": "",
+   "time": "overcast",
+   "prop": "camera",
+   "actors": [
+    "child"
+   ],
+   "action": "stand",
+   "event": "shadow_appears",
+   "light": "off",
+   "caption": "অস্পষ্ট ছবি",
+   "hi": "ছবি",
+   "mood": "calm",
+   "motion": "left",
+   "weather": "none",
+   "sfx": [],
+   "id": "s42",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "কিন্তু গবেষকরা যতদিন সেই বাড়িতে রইলেন, গেফ তাদের সামনে কোনো কথা বলল না। সে যেন দূর থেকে নিঃশব্দে তদন্তকারীদের প্রতিটি চাল লক্ষ্য করছিল।",
+   "set": "window",
+   "variant": "",
+   "time": "night",
+   "prop": "none",
+   "actors": [
+    "officer"
+   ],
+   "action": "stand",
+   "event": "none",
+   "light": "on",
+   "caption": "",
+   "hi": "",
+   "mood": "tense",
+   "motion": "out",
+   "weather": "none",
+   "sfx": [
+    "wind"
+   ],
+   "id": "s43",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "পরে মনস্তত্ত্ববিদ ন্যান্ডর ফোডোর এসে পরিবারের মনস্তাত্ত্বিক অবস্থা পর্যবেক্ষণ করলেন। তিনি লক্ষ্য করলেন ঘটনাটি মোটেও কোনো সাজানো নাটকের মতো নয়।",
+   "set": "corridor",
+   "variant": "",
+   "time": "overcast",
+   "prop": "none",
+   "actors": [
+    "man",
+    "officer"
+   ],
+   "action": "walk",
+   "event": "none",
+   "light": "on",
+   "caption": "গভীর নিরীক্ষা",
+   "hi": "নিরীক্ষা",
+   "mood": "calm",
+   "motion": "right",
+   "weather": "none",
+   "sfx": [
+    "steps"
+   ],
+   "id": "s44",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "কোনো প্রত্যক্ষ প্রমাণ না মেলায় তদন্তকারীরা ফিরে গেলেন একরাশ বিভ্রান্তি নিয়ে। এবার সামনে এল বিজ্ঞানীদের নানা বিশ্লেষণ আর পাল্টা অভিযোগ।",
+   "set": "house",
+   "variant": "cottage",
+   "time": "dusk",
+   "prop": "none",
+   "actors": [
+    "officer"
+   ],
+   "action": "walk",
+   "event": "none",
+   "light": "off",
+   "caption": "",
+   "hi": "",
+   "mood": "tense",
+   "motion": "down",
+   "weather": "fog",
+   "sfx": [],
+   "id": "s45",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "লন্ডনের প্রকৃতি ইতিহাস জাদুঘরে গেফের লোমের নমুনা পরীক্ষা করা হলো। বিজ্ঞানীরা নিশ্চিত করলেন এটি একটি সাধারণ ভেড়া পাহারা দেওয়া কুকুরের লোম।",
+   "set": "desk",
+   "variant": "",
+   "time": "overcast",
+   "prop": "photo",
+   "actors": [],
+   "action": "stand",
+   "event": "none",
+   "light": "off",
+   "caption": "বিজ্ঞানীদের রিপোর্ট",
+   "hi": "রিপোর্ট",
+   "mood": "calm",
+   "motion": "in",
+   "weather": "none",
+   "sfx": [
+    "paper"
+   ],
+   "chapter": "যুক্তি ও বিতর্ক",
+   "chap_no": 6,
+   "id": "s46",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "সন্দেহবাদীরা দাবি করলেন পরিবারের মেয়ে ভয়রি কথা না বলে মুখ বন্ধ রেখে আওয়াজ করতে পারত। এই ভেন্ট্রিলোকুইজমের মাধ্যমেই নাকি সে চালাকি করত।",
+   "set": "room",
+   "variant": "",
+   "time": "overcast",
+   "prop": "chair",
+   "actors": [
+    "child"
+   ],
+   "action": "sit",
+   "event": "none",
+   "light": "on",
+   "caption": "মুখের কারসাজি?",
+   "hi": "কারসাজি",
+   "mood": "tense",
+   "motion": "out",
+   "weather": "none",
+   "sfx": [
+    "whisper"
+   ],
+   "id": "s47",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "পুরোনো বাড়ির ফাঁপা কাঠের দেয়াল শব্দকে অনেক দূর পর্যন্ত প্রতিধ্বনিত করতে পারত। নিচতলার একটি ফুসফুসে শব্দ ওপরের তলায় স্পষ্ট শোনা যেত।",
+   "set": "stairs",
+   "variant": "",
+   "time": "overcast",
+   "prop": "none",
+   "actors": [
+    "man"
+   ],
+   "action": "stand",
+   "event": "none",
+   "light": "off",
+   "caption": "",
+   "hi": "",
+   "mood": "calm",
+   "motion": "down",
+   "weather": "none",
+   "sfx": [
+    "knock"
+   ],
+   "id": "s48",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "কিন্তু পিতা জেমস আর্ভিং কেন নিজের মেয়ের এমন মিথ্যা খেলায় সায় দেবেন? তিনি ছিলেন একজন অত্যন্ত রাশভারী এবং সম্মানিত স্থানীয় ব্যক্তি।",
+   "set": "window",
+   "variant": "",
+   "time": "overcast",
+   "prop": "book",
+   "actors": [
+    "old"
+   ],
+   "action": "stand",
+   "event": "none",
+   "light": "on",
+   "caption": "বাবার নীরবতা",
+   "hi": "নীরবতা",
+   "mood": "tense",
+   "motion": "in",
+   "weather": "none",
+   "sfx": [],
+   "id": "s49",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "অনেক প্রতিবেশীও শপথ করে বলেছিলেন তাঁরা নিজের কানে পাহাড়ের ওপর অদ্ভুত কণ্ঠ শুনেছেন। গ্রামের সাধারণ মানুষ কোনো প্রতারণার প্রমাণ পায়নি।",
+   "set": "field",
+   "variant": "",
+   "time": "overcast",
+   "prop": "none",
+   "actors": [
+    "man",
+    "old"
+   ],
+   "action": "stand",
+   "event": "none",
+   "light": "off",
+   "caption": "",
+   "hi": "",
+   "mood": "calm",
+   "motion": "left",
+   "weather": "none",
+   "sfx": [],
+   "id": "s50",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "হ্যারি প্রাইস তাঁর বইয়ে ঘটনাটিকে সম্পূর্ণ ভুয়াও বলতে পারেননি, আবার সত্যি বলেও মানেননি। তিনি রহস্যটিকে অমীমাংসিত হিসেবেই রেখে দিলেন।",
+   "set": "office",
+   "variant": "",
+   "time": "overcast",
+   "prop": "book",
+   "actors": [
+    "officer"
+   ],
+   "action": "sit",
+   "event": "none",
+   "light": "on",
+   "caption": "অমীমাংসিত রায়",
+   "hi": "অমীমাংসিত",
+   "mood": "calm",
+   "motion": "right",
+   "weather": "none",
+   "sfx": [
+    "paper"
+   ],
+   "id": "s51",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "মনোবিজ্ঞানীদের মতে, নির্জন পাহাড়ের নিঃসঙ্গ জীবন কাটাতে মেয়েটি হয়তো এই চরিত্রের জন্ম দিয়েছিল। অবচেতন মনেই সে এক কাল্পনিক জগৎ গড়ে তোলে।",
+   "set": "house",
+   "variant": "cottage",
+   "time": "dusk",
+   "prop": "none",
+   "actors": [
+    "child"
+   ],
+   "action": "walk",
+   "event": "none",
+   "light": "off",
+   "caption": "",
+   "hi": "",
+   "mood": "tense",
+   "motion": "out",
+   "weather": "fog",
+   "sfx": [],
+   "id": "s52",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "২০০৫ সালে মৃত্যুর আগে পর্যন্ত ভয়রি আর্ভিং কোনো প্রতারণার কথা দৃঢ়ভাবে অস্বীকার করে গেছেন। তিনি বারবার বলতেন গেফ সত্যি ছিল।",
+   "set": "desk",
+   "variant": "",
+   "time": "dusk",
+   "prop": "photo",
+   "actors": [],
+   "action": "stand",
+   "event": "none",
+   "light": "on",
+   "caption": "আমৃত্যু অস্বীকার",
+   "hi": "অস্বীকার",
+   "mood": "reveal",
+   "motion": "in",
+   "weather": "none",
+   "sfx": [],
+   "id": "s53",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "তাহলে খামারবাড়ির সেই ভয়াবহ পাথর ছুড়ে মারা আর অদ্ভুত ভবিষ্যদ্বাণীর কারণ কী ছিল? সময় পেরিয়ে গেলেও উত্তরের বদলে বাড়ল শুধুই কুয়াশা।",
+   "set": "road",
+   "variant": "",
+   "time": "night",
+   "prop": "none",
+   "actors": [],
+   "action": "stand",
+   "event": "none",
+   "light": "off",
+   "caption": "",
+   "hi": "",
+   "mood": "calm",
+   "motion": "up",
+   "weather": "fog",
+   "sfx": [
+    "wind"
+   ],
+   "id": "s54",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "১৯৩৭ সালে জেমস আর্ভিং মারা যাওয়ার পর পরিবারটি সস্তায় খামারবাড়িটি বিক্রি করে দ্বীপ ছেড়ে চলে যায়। সাথে সাথেই থেমে যায় কথা বলা কণ্ঠ।",
+   "set": "house",
+   "variant": "cottage",
+   "time": "overcast",
+   "prop": "none",
+   "actors": [
+    "woman",
+    "child"
+   ],
+   "action": "walk",
+   "event": "none",
+   "light": "off",
+   "caption": "দ্বীপ ত্যাগ",
+   "hi": "ত্যাগ",
+   "mood": "sad",
+   "motion": "out",
+   "weather": "rain",
+   "sfx": [
+    "door"
+   ],
+   "chapter": "আজকের দিনে",
+   "chap_no": 7,
+   "id": "s55",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "পরবর্তী মালিক লেসলি গ্রাহাম বহু বছর ওই বাড়িতে কাটিয়েছিলেন নির্বিঘ্নে। তিনি কোনোদিন সেখানে কোনো কথা বলা প্রাণীর অস্তিত্ব অনুভব করেননি।",
+   "set": "field",
+   "variant": "",
+   "time": "overcast",
+   "prop": "none",
+   "actors": [
+    "man"
+   ],
+   "action": "walk",
+   "event": "none",
+   "light": "off",
+   "caption": "",
+   "hi": "",
+   "mood": "calm",
+   "motion": "right",
+   "weather": "none",
+   "sfx": [],
+   "id": "s56",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "১৯৪৬ সালে ওই খামারের কাছেই এক অদ্ভুত অচেনা জন্তুকে গুলি করে হত্যা করা হয়। প্রাণীটির শরীর ছিল সাধারণ বেজির চেয়ে সম্পূর্ণ আলাদা ধরনের।",
+   "set": "road",
+   "variant": "",
+   "time": "dusk",
+   "prop": "none",
+   "actors": [
+    "man"
+   ],
+   "action": "stand",
+   "event": "shadow_appears",
+   "light": "off",
+   "caption": "অচেনা জন্তু",
+   "hi": "জন্তু",
+   "mood": "tense",
+   "motion": "in",
+   "weather": "none",
+   "sfx": [
+    "thud"
+   ],
+   "id": "s57",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "অনেকে দাবি করলেন মারা যাওয়া সেই প্রাণীটিই হয়তো ছিল বহু আলোচিত গেফ। কিন্তু কোনো বৈজ্ঞানিক পরীক্ষার আগেই তার দেহ মাটিচাপা দেওয়া হয়।",
+   "set": "desk",
+   "variant": "",
+   "time": "overcast",
+   "prop": "letter",
+   "actors": [],
+   "action": "stand",
+   "event": "none",
+   "light": "off",
+   "caption": "",
+   "hi": "",
+   "mood": "reveal",
+   "motion": "out",
+   "weather": "none",
+   "sfx": [],
+   "id": "s58",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "কালের নিয়মে পুরোনো ডোরলিশ ক্যাশেন খামারবাড়িটি একসময় ভেঙে পুরোপুরি গুঁড়িয়ে দেওয়া হয়। এখন সেখানে কেবল পাথরের ভাঙা ধ্বংসাবশেষ পড়ে আছে।",
+   "set": "castle",
+   "variant": "ruin",
+   "time": "overcast",
+   "prop": "none",
+   "actors": [],
+   "action": "stand",
+   "event": "none",
+   "light": "off",
+   "caption": "বিলুপ্ত খামার",
+   "hi": "বিলুপ্ত",
+   "mood": "calm",
+   "motion": "left",
+   "weather": "fog",
+   "sfx": [
+    "wind"
+   ],
+   "id": "s59",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "আইল অব ম্যানের নির্জন পাহাড়ি প্রান্তরে আজ কেবল সমুদ্রের বুনো বাতাস বয়ে যায়। মানচিত্রে চিহ্নিত সেই ডোরলিশ ক্যাশেন আজ কেবলই ইতিহাস।",
+   "set": "map",
+   "variant": "",
+   "time": "overcast",
+   "prop": "none",
+   "actors": [],
+   "action": "stand",
+   "event": "none",
+   "light": "off",
+   "caption": "",
+   "hi": "",
+   "mood": "calm",
+   "motion": "in",
+   "weather": "none",
+   "sfx": [],
+   "id": "s60",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "লন্ডনের বিভিন্ন মহাফেজখানায় এখনো সেই হলুদ হয়ে যাওয়া পুরোনো নথিপত্র সংরক্ষিত রয়েছে। কিন্তু কোনো গবেষকই এর অকাট্য সমাধান দিতে পারেননি।",
+   "set": "window",
+   "variant": "",
+   "time": "dusk",
+   "prop": "book",
+   "actors": [
+    "man"
+   ],
+   "action": "stand",
+   "event": "none",
+   "light": "on",
+   "caption": "মহাফেজখানার নথি",
+   "hi": "নথি",
+   "mood": "sad",
+   "motion": "down",
+   "weather": "none",
+   "sfx": [
+    "paper"
+   ],
+   "id": "s61",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "কেউ একে বলেন একটি নিঃসঙ্গ কিশোরীর মনের বিভ্রান্তি, কেউ বা অলৌকিক কোনো অশরীরী উপদ্রব। আজও গবেষকদের কাছে রহস্যের এক গোলকধাঁধা এই গেফ।",
+   "set": "room",
+   "variant": "",
+   "time": "night",
+   "prop": "mirror",
+   "actors": [],
+   "action": "stand",
+   "event": "none",
+   "light": "off",
+   "caption": "",
+   "hi": "",
+   "mood": "tense",
+   "motion": "in",
+   "weather": "none",
+   "sfx": [],
+   "id": "s62",
+   "image": "",
+   "focus": "center"
+  },
+  {
+   "text": "গেফ কি সত্যিই কোনো অজানা প্রাণী ছিল, নাকি শুধুই মানুষের কল্পনা? সেই নির্জন পাহাড়ের অদৃশ্য কণ্ঠের সত্যতা হয়তো আর কখনোই জানা যাবে না।",
+   "set": "sky",
+   "variant": "",
+   "time": "night",
+   "prop": "none",
+   "actors": [],
+   "action": "stand",
+   "event": "none",
+   "light": "off",
+   "caption": "চিরন্তন জিজ্ঞাসা",
+   "hi": "জিজ্ঞাসা",
+   "mood": "calm",
+   "motion": "up",
+   "weather": "none",
+   "sfx": [
+    "wind"
+   ],
+   "id": "s63",
+   "image": "",
+   "focus": "center"
+  }
+ ],
+ "thumb_scene": 33,
+ "facts": ""
+}
