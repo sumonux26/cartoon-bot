@@ -64,22 +64,49 @@ def speech_rate(x, lines):
     return sum(len(l['text'].replace(' ', '')) for l in lines) / sec
 
 VOICE_REV = 3
+CALL_GAP = 16                                                            # seconds between narrator calls (the free narrator allows about 3 calls a minute and 15 a day)
+def _take(lines, tries):
+    """one narrator take of these lines that passes the speed check, or (None, None).
+    A style text is read aloud by the narrator, so we only send the words: '## Transcript:' first, then the bare text."""
+    for attempt in range(tries):
+        pcm, rate = bh_gemini.tts(lines, 1 + min(attempt, 1))             # may raise QuotaExhausted -> resume on a later run
+        r = speech_rate(voice.pcm_to_float(pcm, rate), lines); ok = 7.0 <= r <= 17.0 or (attempt == tries - 1 and 5.5 <= r <= 20)
+        log('narrator', '+'.join(l['id'] for l in lines), '%.1f letters/s' % r, 'ok' if ok else 'rejected'); time.sleep(CALL_GAP)
+        if ok: return pcm, rate
+    return None, None
+def _clip_ok(path, sc):
+    """a saved scene clip must hold about the right amount of speech for its text"""
+    try:
+        import wave, numpy as np
+        w = wave.open(path); x = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(np.float32) / 32768; w.close()
+        return 6.0 <= speech_rate(x, [sc]) <= 19.0
+    except Exception: return False
+
 def stage_voice(st, eid):
     ep = script(eid); vd = os.path.join(edir(eid), 'voice'); os.makedirs(vd, exist_ok=True); meta = st['episodes'][eid]
     if meta.get('voice_rev') != VOICE_REV:                               # takes made by an older, faulty way of asking are read again
         for f in os.listdir(vd):
             if f.endswith('.wav') and not os.path.isdir(os.path.join(SEED, meta.get('topic', '')[5:], 'voice')): os.remove(os.path.join(vd, f))
         meta['voice_rev'] = VOICE_REV; save(st)
-    for sc in ep['scenes']:
-        out = os.path.join(vd, sc['id'] + '.wav')
-        if os.path.exists(out): continue
-        for attempt in range(3):
-            pcm, rate = bh_gemini.tts([sc], attempt)                      # may raise QuotaExhausted -> resume on a later run; each retry asks in a simpler way
-            r = speech_rate(voice.pcm_to_float(pcm, rate), [sc]); ok = 7.0 <= r <= 17.0
-            log('narrator', sc['id'], '%.1f letters/s' % r, 'ok' if ok else 'rejected')
-            if ok or (attempt == 2 and 5.5 <= r <= 20): break
-        else: raise RuntimeError('narrator keeps returning unusable takes for ' + sc['id'])
-        voice.split_take('narrator', pcm, rate, [sc], vd)
+    path = lambda sc: os.path.join(vd, sc['id'] + '.wav'); letters = lambda sc: len(sc['text'].replace(' ', ''))
+    todo = [sc for sc in ep['scenes'] if not os.path.exists(path(sc))]
+    if todo and 'voice_pitch' not in meta: meta['voice_pitch'] = float(CFG.get('api_voice_pitch', 0.88)); save(st)   # the narrator's own voice is light; made deeper at render
+    i = 0
+    while i < len(todo):                                                   # two scenes per call: an episode fits in the free daily allowance
+        pair = todo[i:i + 2] if i + 1 < len(todo) and letters(todo[i]) + letters(todo[i + 1]) <= 340 else todo[i:i + 1]; done = False
+        if len(pair) == 2:
+            pcm, rate = _take(pair, 1)
+            if pcm is not None and voice.split_take('narrator', pcm, rate, pair, vd) and all(_clip_ok(path(sc), sc) for sc in pair): done = True
+            else:
+                log('could not split', pair[0]['id'], '+', pair[1]['id'], '- reading them one by one')
+                for sc in pair:
+                    if os.path.exists(path(sc)): os.remove(path(sc))
+        if not done:
+            for sc in pair:
+                pcm, rate = _take([sc], 3)
+                if pcm is None: raise RuntimeError('narrator keeps returning unusable takes for ' + sc['id'])
+                voice.split_take('narrator', pcm, rate, [sc], vd)
+        i += len(pair)
     meta['stage'] = 'images'; save(st)
 
 def stage_images(st, eid):
@@ -103,6 +130,7 @@ def tags(ep): return list(dict.fromkeys((ep.get('tags') or []) + CFG.get('extra_
 def stage_publish(st, eid, DRY=DRY):
     ep = script(eid); meta = st['episodes'][eid]; d = edir(eid); vd, idir = os.path.join(d, 'voice'), os.path.join(d, 'img')
     os.makedirs(OUT, exist_ok=True); wide, thumb = os.path.join(OUT, eid + '_episode.mp4'), os.path.join(OUT, eid + '_thumb.jpg')
+    bh_engine.VOICE_PITCH = float(meta.get('voice_pitch', CFG.get('voice_pitch', 1.0)))
     if not os.path.exists(wide): log('render episode'); meta['dur'] = round(bh_engine.render(ep, vd, idir, wide), 1); log('rendered', meta['dur'], 's')
     if not os.path.exists(thumb): bh_engine.thumbnail(ep, idir, thumb)
     if DRY:
@@ -137,6 +165,7 @@ def stage_short(st):
     q = st.get('shorts') or []
     if not q or q[0]['after'] > now().isoformat() or not upload.yt_enabled(): return False
     it = q[0]; eid = it['eid']; d = edir(eid); ep = script(eid); os.makedirs(OUT, exist_ok=True); out = os.path.join(OUT, eid + '_short.mp4')
+    bh_engine.VOICE_PITCH = float(st['episodes'].get(eid, {}).get('voice_pitch', CFG.get('voice_pitch', 1.0)))
     if not os.path.exists(out): log('render short'); bh_engine.render(ep, os.path.join(d, 'voice'), os.path.join(d, 'img'), out, fmt='short')
     full = (st['episodes'].get(eid, {}).get('uploads') or {}).get('youtube'); up = it.setdefault('uploads', {})
     try:
