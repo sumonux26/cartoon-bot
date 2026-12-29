@@ -41,12 +41,17 @@
   "flannan"
  ],
  "last_published": "2026-12-29T08:50:29.766277+00:00",
- "shorts": [
+ "shorts": [],
+ "playlist": "PLbmgqCpfUhQk",
+ "blocked_until": "2026-12-29T12:40:27.442120+00:00",
+ "shorts_done": [
   {
    "eid": "20261228-1316",
-   "after": "2026-12-29T11:50:29.766284+00:00"
+   "after": "2026-12-29T11:50:29.766284+00:00",
+   "uploads": {
+    "youtube": "T4hmoeHUNCY",
+    "facebook": "1361632686088847"
+   }
   }
- ],
- "playlist": "PLbmgqCpfUhQk",
- "blocked_until": "2026-12-29T12:40:27.442120+00:00"
+ ]
 }
