@@ -1,16 +1,24 @@
 {
- "current": "20261228-1316",
+ "current": null,
  "episodes": {
   "20261228-1316": {
    "title": "বাতিঘরের তিন রক্ষী এক রাতে উধাও! ফ্ল্যানান দ্বীপের রহস্য",
    "topic": "seed:flannan",
-   "stage": "voice",
+   "stage": "done",
    "created": "2026-12-28T13:16:07.509754+00:00",
    "model": "seed",
    "forced": true,
    "hold": false,
    "voice_rev": 3,
-   "fails": 3
+   "fails": 3,
+   "dur": 107.2,
+   "uploads": {
+    "youtube": "7F-GrNpzbWs",
+    "facebook": "1801837187989706"
+   },
+   "extras": true,
+   "done": "2026-12-29T08:50:29.766257+00:00",
+   "errors": []
   }
  },
  "used_topics": [],
@@ -18,7 +26,12 @@
   "enfield",
   "flannan"
  ],
- "last_published": null,
- "shorts": [],
- "blocked_until": "2026-12-29T10:37:22.524154+00:00"
+ "last_published": "2026-12-29T08:50:29.766277+00:00",
+ "shorts": [
+  {
+   "eid": "20261228-1316",
+   "after": "2026-12-29T11:50:29.766284+00:00"
+  }
+ ],
+ "playlist": "PLbmgqCpfUhQk"
 }
