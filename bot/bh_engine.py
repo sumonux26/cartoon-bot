@@ -14,6 +14,8 @@ PW, PH = 2112, 1188
 YEL, RED, WHT, PALE = (255, 214, 64), (238, 62, 52), (255, 255, 255), (232, 226, 210)
 CHANNEL = 'ভয়ের মানচিত্র'
 VOICE_PITCH = 0.88          # narrator pitch (1.0 = as recorded; lower = deeper), speed stays the same
+MARKS = []                  # (seconds, chapter name) of the last rendered episode, for the video description
+VOICE_TEMPO = 1.0           # narrator speed (1.0 = as recorded; lower = slower), pitch stays the same
 MOODS = ('calm', 'tense', 'shock', 'reveal', 'sad'); MOTIONS = ('in', 'out', 'left', 'right', 'up', 'down')
 WEATHER = ('none', 'rain', 'fog', 'dust'); FOCUS = {'left': 0.32, 'center': 0.5, 'right': 0.68}
 
@@ -142,6 +144,7 @@ def band(fr, a, top):
     if a <= 0.004: return
     FH, FW = fr.shape[:2]; g = np.linspace(1.0, 0.28, FH - top).astype(np.float32)
     roi = fr[top:]; dk = (roi.astype(np.float32) * g[:, None, None]).astype(np.uint8); fr[top:] = cv2.addWeighted(roi, 1 - a, dk, a, 0)
+def bn(n): return ''.join('০১২৩৪৫৬৭৮৯'[int(ch)] for ch in str(int(n)))
 def hi_parts(text, hi, col=YEL, base=WHT):
     text = (text or '').strip(); hi = (hi or '').strip()
     if hi and hi in text and hi != text:
@@ -207,6 +210,12 @@ def overlays_wide(fr, sc, t, dur, mark=True):
         if a > 0:
             parts = hi_parts(capt, sc.get('hi'), RED if sc.get('mood') in ('shock', 'reveal') else YEL); size = fit(parts, 70, W - 260)
             band(fr, a * 0.85, 700); blit(fr, tsurf(parts, size), W / 2, 952 + 18 * (1 - eout(ramp(t, t0, t0 + 0.28))), a)
+    if sc.get('chapter') and sc.get('chap_no', 0) > 1:                 # a new chapter starts: its number and name, top left
+        end = min(4.6, dur - 0.2); a = min(ramp(t, 0.35, 0.7), 1 - ramp(t, end - 0.4, end)); k = eout(ramp(t, 0.35, 0.9))
+        if a > 0:
+            blit(fr, tsurf([('অধ্যায় ' + bn(sc['chap_no']), WHT)], 40, HS, box=(214, 32, 32), sh=0), 84 - 40 * (1 - k), 112, a, anchor='l')
+            nm = [(sc['chapter'], WHT)]; blit(fr, tsurf(nm, fit(nm, 84, 1100), sh=14), 78 - 60 * (1 - k), 204, a, anchor='l')
+            ov = fr.copy(); cv2.line(ov, (90, 268), (90 + int(360 * k), 268), (64, 214, 255), 4, cv2.LINE_AA); fr[:] = cv2.addWeighted(fr, 1 - a, ov, a, 0)
     if mark: blit(fr, tsurf(CHANNEL, 34, GAL, sh=6), W - 46, 52, 0.42, anchor='r')
     return fr
 
@@ -239,10 +248,10 @@ def timeline(ep, voice_dir, fmt='wide', limit=None):
     items, t = [], 0.0
     for k, sc in enumerate(ep['scenes']):
         wav = os.path.join(voice_dir, sc['id'] + '.wav'); vd = A.wav_dur(wav)
-        lead = 0.7 if k == 0 else 0.3; tail = 0.5 + (0.25 if sc.get('mood') in ('shock', 'reveal') else 0.0)
+        chap = bool(k and sc.get('chapter')); lead = 0.7 if k == 0 else 1.2 if chap else 0.3; tail = 0.5 + (0.25 if sc.get('mood') in ('shock', 'reveal') else 0.0)
         d = round((lead + vd + tail) * FPS) / FPS
         if limit and t + d > limit and items: break
-        items.append({'k': k, 'sc': sc, 'start': t, 'dur': d, 'voice': wav, 'lead': lead, 'sfx': sc.get('sfx') or [], 'mood': sc.get('mood', 'calm'), 'weather': sc.get('weather', 'none')}); t += d
+        items.append({'k': k, 'sc': sc, 'start': t, 'dur': d, 'voice': wav, 'lead': lead, 'sfx': sc.get('sfx') or [], 'mood': sc.get('mood', 'calm'), 'weather': sc.get('weather', 'none'), 'chapter': chap}); t += d
     if fmt == 'short' and items: items[-1]['dur'] += 2.2; items[-1]['tail'] = 2.2; t += 2.2
     return items, t
 
@@ -286,14 +295,15 @@ def kit_plate(sc, k=0, t=None):
 def render(ep, voice_dir, img_dir, out, fmt='wide', work=None):
     """returns duration in seconds"""
     work = work or (out + '_parts'); os.makedirs(work, exist_ok=True)
-    if abs(VOICE_PITCH - 1) > 0.005:          # deeper narrator: lower the pitch, keep the speed
+    if abs(VOICE_PITCH - 1) > 0.005 or abs(VOICE_TEMPO - 1) > 0.005:          # deeper, calmer narrator
         vfx = os.path.join(work, 'voice'); os.makedirs(vfx, exist_ok=True)
         for sc in ep['scenes']:
             src, dst = os.path.join(voice_dir, sc['id'] + '.wav'), os.path.join(vfx, sc['id'] + '.wav')
             if not os.path.exists(dst):
-                subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', src, '-af', 'asetrate=48000*%.4f,aresample=48000,atempo=%.4f' % (VOICE_PITCH, 1 / VOICE_PITCH), '-ar', '48000', '-ac', '1', dst], check=True)
+                subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', src, '-af', 'asetrate=48000*%.4f,aresample=48000,atempo=%.4f' % (VOICE_PITCH, VOICE_TEMPO / VOICE_PITCH), '-ar', '48000', '-ac', '1', dst], check=True)
         voice_dir = vfx
     items, total = timeline(ep, voice_dir, fmt, limit=55.0 if fmt == 'short' else None)
+    if fmt == 'wide': MARKS[:] = [(0.0, items[0]['sc'].get('chapter') or 'শুরু')] + [(it['start'], it['sc']['chapter']) for it in items[1:] if it['sc'].get('chapter')]
     title = wrap(ep.get('short_title') or ep['title'], 66, 980)
     jobs = [(it, img_path(img_dir, it['sc'].get('img') or it['sc']['id'], must=not it['sc'].get('set')), os.path.join(work, '%s_%s.mp4' % (fmt, it['sc']['id'])), fmt, title, i == 0) for i, it in enumerate(items)]
     todo = [j for j in jobs if not os.path.exists(j[2])]

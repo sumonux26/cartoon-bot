@@ -9,19 +9,25 @@ def er(t, a, b): return ease(ramp(t, a, b))
 def rgb(h): h = h.lstrip('#'); return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
 def mix(a, b, k): return tuple(lerp(a[i], b[i], k) for i in range(3))
 
-SETS = ['sea', 'coast', 'house', 'street', 'village', 'forest', 'room', 'corridor', 'graveyard', 'mountain', 'road', 'castle', 'desk', 'sky', 'map']
-PROPS = ['none', 'chair', 'table', 'bed', 'clock', 'cupboard', 'mirror', 'cradle', 'doll', 'radio', 'phone', 'candle', 'book', 'letter', 'photo', 'recorder',
+SETS = ['sea', 'coast', 'house', 'street', 'village', 'forest', 'room', 'corridor', 'graveyard', 'mountain', 'road', 'castle', 'desk', 'sky', 'map',
+        'office', 'hall', 'stairs', 'window', 'field', 'river', 'rail', 'cave', 'deck']
+TIMES = ['night', 'dusk', 'dawn', 'overcast']
+PROPS = ['none', 'chair', 'table', 'bed', 'clock', 'cupboard', 'mirror', 'cradle', 'doll', 'radio', 'phone', 'candle', 'book', 'letter', 'photo', 'recorder', 'newspaper', 'camera',
          'car', 'carriage', 'boat', 'ship', 'well', 'tent', 'lighthouse', 'tree', 'coat']
 ACTORS = ['man', 'woman', 'child', 'old', 'officer', 'figure']
 ACTIONS = ['stand', 'walk', 'run', 'lantern', 'sit']
 EVENTS = ['none', 'lightning', 'door_opens', 'light_flicker', 'object_moves', 'shadow_appears', 'lights_in_sky', 'vanish', 'fog_rolls']
 WHITE, WARM = (0.9, 0.93, 0.97), (1.0, 0.74, 0.34)
+TIME = 'night'      # time of day of the scene being drawn (set by frame)
+SMALL = ('doll', 'radio', 'phone', 'candle', 'book', 'letter', 'photo', 'recorder', 'newspaper')
 PAL = {  # sky top, sky bottom, haze, far, mid, near, ink
     'night': ('#0a1525', '#3b5a78', '#3a5876', '#27405c', '#152538', '#0a121d', '#04070c'),
     'forest': ('#07171a', '#2f5a58', '#2f5552', '#1f403f', '#11292a', '#08171a', '#030a0b'),
     'storm': ('#0b1018', '#394b5e', '#38495b', '#263444', '#161f2b', '#0b1017', '#04060a'),
     'snow': ('#101a2c', '#5d7896', '#7f97b0', '#5a7390', '#33475f', '#1a2738', '#070c14'),
     'dusk': ('#141026', '#8a4a52', '#5a3d5c', '#3c2c4c', '#231b33', '#120e1c', '#06050b'),
+    'dawn': ('#1b2740', '#b48d8c', '#8d8398', '#655f7c', '#3c3a53', '#1d1d2d', '#090a12'),
+    'overcast': ('#36424f', '#8d9aa6', '#808d9a', '#62707f', '#414c59', '#232b35', '#0b0f14'),
     'indoor': ('#232a33', '#39424f', '#39424f', '#2b333f', '#1c2129', '#141920', '#05070a')}
 
 class Cv:
@@ -71,6 +77,7 @@ def halo(x, y, r, col, a):
 
 # ------------------------------------------------------------------ nature
 def sky(t, P, moon=(1500, 250), clouds=0.5, flash=0.0, stars=True, seed=5):
+    if TIME in ('dawn', 'overcast'): stars = False; moon = None; clouds = max(clouds, 0.6 if TIME == 'overcast' else clouds)
     K.layer(0.04); vgrad(-200, 800, mix(P['top'], WHITE, flash * 0.5), mix(P['bot'], WHITE, flash * 0.6))
     r = random.Random(seed)
     if stars:
@@ -332,6 +339,16 @@ def prop(name, x, y, s, t, P, wood=None, lit=1.0):
         c.save(); c.translate(x, y - 14 * s); c.rotate(-0.08); rect(-130 * s, -84 * s, 260 * s, 168 * s, (0.78, 0.74, 0.62))
         for i in range(7): line(-104 * s, -58 * s + i * 20 * s, (104 - (i * 37) % 60) * s, -58 * s + i * 20 * s, 3 * s, (0.3, 0.28, 0.24), 0.8, cap=False)
         c.restore()
+    elif name == 'newspaper':
+        c.save(); c.translate(x, y - 16 * s); c.rotate(-0.06); rect(-150 * s, -100 * s, 300 * s, 200 * s, (0.74, 0.71, 0.6)); rect(-132 * s, -84 * s, 264 * s, 20 * s, (0.2, 0.19, 0.17)); rect(-132 * s, -54 * s, 170 * s, 9 * s, (0.3, 0.28, 0.24))
+        rect(-132 * s, -34 * s, 104 * s, 86 * s, (0.42, 0.41, 0.38)); circ(-80 * s, 0, 17 * s, (0.2, 0.2, 0.2)); poly([(-112 * s, 52 * s), (-102 * s, 22 * s), (-58 * s, 22 * s), (-48 * s, 52 * s)], (0.2, 0.2, 0.2))
+        for i in range(8): line(-14 * s, -30 * s + i * 12 * s, (128 - (i * 29) % 40) * s, -30 * s + i * 12 * s, 2.4 * s, (0.3, 0.28, 0.24), 0.8, cap=False)
+        for i in range(3): line(-132 * s, 64 * s + i * 11 * s, (120 - i * 30) * s, 64 * s + i * 11 * s, 2.4 * s, (0.3, 0.28, 0.24), 0.8, cap=False)
+        c.restore()
+    elif name == 'camera':                                 # an old box camera on its tripod
+        for dx in (-70, 8, 76): line(x, y - 210 * s, x + dx * s, y, 8 * s, ink)
+        rect(x - 62 * s, y - 290 * s, 124 * s, 84 * s, ink); rect(x + 62 * s, y - 268 * s, 44 * s, 40 * s, ink); circ(x + 112 * s, y - 248 * s, 24 * s, ink); circ(x + 116 * s, y - 248 * s, 12 * s, (0.3, 0.38, 0.48), 0.9)
+        rect(x - 40 * s, y - 304 * s, 30 * s, 16 * s, ink); poly([(x - 62 * s, y - 286 * s), (x - 120 * s, y - 300 * s), (x - 120 * s, y - 196 * s), (x - 62 * s, y - 210 * s)], ink, 0.9)
     elif name == 'photo':
         c.save(); c.translate(x, y - 130 * s); c.rotate(0.05); rect(-100 * s, -124 * s, 200 * s, 248 * s, wood); rect(-82 * s, -106 * s, 164 * s, 212 * s, (0.62, 0.6, 0.52))
         circ(0, -20 * s, 34 * s, (0.2, 0.2, 0.2)); poly([(-56 * s, 100 * s), (-40 * s, 28 * s), (40 * s, 28 * s), (56 * s, 100 * s)], (0.2, 0.2, 0.2)); c.restore()
@@ -456,7 +473,7 @@ def set_room(sc, t, u, P, R, ev):
     if lamp > 0.02: circ(880, 216, 13, (1.0, 0.86, 0.5), lamp); K.glow(880, 220, 330, (1.0, 0.72, 0.32), 0.5 * lamp); K.glow(880, 220, 60, (1.0, 0.9, 0.6), 0.9 * lamp)
     K.layer(1.0)
     return {'ground': 812, 'slots': [470, 1330, 610], 'prop': (880, 808, 1.0), 'shadow': (245, 800, 0.95), 'front': None, 'amb': 0.34 + 0.5 * fl,
-            'lights': [(880, 520, 620, 0.95 * lamp), (1175, 560, 520, 0.30 + 0.28 * (1 - lamp))], 'table': pr in ('doll', 'radio', 'phone', 'candle', 'book', 'letter', 'photo', 'recorder')}
+            'lights': [(880, 520, 620, 0.95 * lamp), (1175, 560, 520, 0.30 + 0.28 * (1 - lamp))], 'table': pr in SMALL}
 
 def set_corridor(sc, t, u, P, R, ev):
     K.layer(0.9); wood = rgb('#141920'); back = (760, 330, 1160, 750)
@@ -523,14 +540,12 @@ def set_desk(sc, t, u, P, R, ev):
     lamp = ev['lit']; line(330, 660, 330, 330, 12, P['ink']); line(330, 330, 520, 250, 12, P['ink']); poly([(470, 300), (500, 210), (600, 230), (640, 330)], P['ink']); ell(330, 662, 70, 14, P['ink'])
     if lamp > 0.02:
         p = cairo.LinearGradient(0, 300, 0, 900); p.add_color_stop_rgba(0, 1, 0.8, 0.45, 0.20 * lamp); p.add_color_stop_rgba(1, 1, 0.8, 0.45, 0.0); c.set_source(p); c.move_to(486, 318); c.line_to(630, 330); c.line_to(1500, 1000); c.line_to(300, 1000); c.close_path(); c.fill(); K.glow(556, 320, 220, (1.0, 0.75, 0.35), 0.7 * lamp)
-    K.layer(1.0); pr = sc.get('prop') if sc.get('prop') in ('letter', 'photo', 'book', 'recorder', 'radio', 'phone', 'doll', 'candle') else 'letter'
+    K.layer(1.0); pr = sc.get('prop') if sc.get('prop') in SMALL else 'letter'
     if pr != 'candle': prop('candle', 1480, 760, 1.1, t, P, P['ink'], lit=0.7)
-    return {'ground': None, 'prop': (960, 790 if pr in ('letter', 'book') else 800, 1.8), 'force_prop': pr, 'shadow': (1560, 1000, 1.9), 'front': None, 'amb': 0.40, 'lights': [(900, 760, 660, 0.9 * lamp), (1480, 640, 320, 0.45)], 'wall_shadow': True}
+    return {'ground': None, 'prop': (960, 790 if pr in ('letter', 'book', 'newspaper') else 800, 1.8 if pr != 'newspaper' else 1.6), 'force_prop': pr, 'shadow': (1560, 1000, 1.9), 'front': None, 'amb': 0.40, 'lights': [(900, 760, 660, 0.9 * lamp), (1480, 640, 320, 0.45)], 'wall_shadow': True}
 
-def set_sky(sc, t, u, P, R, ev):
-    sky(t, P, moon=(360, 260), clouds=0.15, flash=ev['flash'])
-    K.layer(0.4); ridge(860, 50, 3, P['far']); _trunks(14, 866, 0.9, P['far'], 'pine', 81, t)
-    K.layer(1.0); ridge(930, 26, 5, P['ink']); house(1500, 925, 0.7, P['ink'], 'cottage', lit=1.0, seed=2)
+def orbs(sc, t, u, ev):
+    """strange lights in the sky"""
     if ev['orbs'] > 0.02:
         K.layer(0.3)
         if sc.get('mood') == 'shock':                                                                          # one bright streak across the sky
@@ -538,6 +553,12 @@ def set_sky(sc, t, u, P, R, ev):
             for j in range(14): K.glow(x - j * 46, y - j * 17, 60 - j * 3, (1.0, 0.8, 0.5), ev['orbs'] * (1 - j / 14))
         else:
             for i in range(3): x = 760 + i * 220 + 60 * math.sin(t * 0.5 + i * 2); y = 330 + 50 * math.sin(t * 0.7 + i); a = ev['orbs'] * (0.75 + 0.25 * flick(t * 0.4, i)); K.glow(x, y, 190, (0.7, 0.9, 1.0), 0.6 * a); K.glow(x, y, 46, (1, 1, 1), a)
+
+def set_sky(sc, t, u, P, R, ev):
+    sky(t, P, moon=(360, 260), clouds=0.15, flash=ev['flash'])
+    K.layer(0.4); ridge(860, 50, 3, P['far']); _trunks(14, 866, 0.9, P['far'], 'pine', 81, t)
+    K.layer(1.0); ridge(930, 26, 5, P['ink']); house(1500, 925, 0.7, P['ink'], 'cottage', lit=1.0, seed=2)
+    orbs(sc, t, u, ev)
     return {'ground': 930, 'slots': [640, 760, 880], 'scale': 0.72, 'prop': None, 'front': None}
 
 def set_map(sc, t, u, P, R, ev):
@@ -558,8 +579,214 @@ def set_map(sc, t, u, P, R, ev):
     for j in range(8): a = j * math.pi / 4 + 0.1 * math.sin(t * 0.5); ln = 120 if j % 2 == 0 else 60; poly([(1660 + ln * math.cos(a), 220 + ln * math.sin(a)), (1660 + 14 * math.cos(a + 1.57), 220 + 14 * math.sin(a + 1.57)), (1660 + 14 * math.cos(a - 1.57), 220 + 14 * math.sin(a - 1.57))], (0.7, 0.62, 0.45), 0.75)
     return {'ground': None, 'front': None, 'flat': True}
 
+# ------------------------------------------------------------------ more places (added for the 7-8 minute episodes)
+def set_office(sc, t, u, P, R, ev):
+    K.layer(0.9); wall, floor, wood = rgb('#343c46'), rgb('#20262e'), rgb('#141920'); lamp = ev['lit']
+    vgrad(-300, 800, rgb('#272e38'), wall); rect(-400, 800, W + 800, 600, floor); rect(-400, 786, W + 800, 16, wood)
+    for i in range(16): line(-300 + i * 190, 800, -400 + i * 220, 1300, 2, wood, 0.6)
+    bx, by, bw, bh = 1000, 210, 660, 410; rect(bx - 14, by - 14, bw + 28, bh + 28, wood); rect(bx, by, bw, bh, rgb('#5d4832'))      # the evidence board
+    r = random.Random(R.randint(0, 999)); pins = []
+    for i in range(9):
+        px, py = bx + 110 + (i % 3) * 220 + r.uniform(-34, 34), by + 76 + (i // 3) * 128 + r.uniform(-18, 18); w2, h2 = r.uniform(84, 124), r.uniform(62, 88)
+        c.save(); c.translate(px, py); c.rotate(r.uniform(-0.12, 0.12)); rect(-w2 / 2, -h2 / 2, w2, h2, (0.72, 0.69, 0.58) if i % 3 else (0.58, 0.6, 0.62))
+        if i % 3 == 0: circ(0, -6, 13, (0.18, 0.18, 0.2)); poly([(-24, h2 / 2), (-16, 10), (16, 10), (24, h2 / 2)], (0.18, 0.18, 0.2))
+        else:
+            for k in range(4): line(-w2 / 2 + 10, -h2 / 2 + 14 + k * 14, w2 / 2 - 10 - (k * 23) % 30, -h2 / 2 + 14 + k * 14, 2.2, (0.3, 0.28, 0.24), 0.8, cap=False)
+        c.restore(); pins.append((px, py - h2 / 2 + 7))
+    for a, b in ((0, 4), (4, 2), (4, 6), (1, 5), (5, 8), (3, 7)): line(pins[a][0], pins[a][1], pins[b][0], pins[b][1], 2.4, (0.86, 0.2, 0.17), 0.85)
+    for px, py in pins: circ(px, py, 6, (0.9, 0.22, 0.18))
+    rect(1730, 420, 230, 380, wood)                                                                           # filing cabinet
+    for i in range(3): rect(1746, 436 + i * 122, 200, 106, rgb('#1e242c')); rect(1822, 478 + i * 122, 48, 8, (0.46, 0.47, 0.5))
+    rect(150, 250, 300, 320, rgb('#0b1420'))                                                                  # window with blinds
+    for i in range(12): line(150, 262 + i * 26, 450, 262 + i * 26, 9, rgb('#2a323c'), cap=False)
+    c.set_line_width(12); c.set_source_rgb(*wood); c.rectangle(150, 250, 300, 320); c.stroke()
+    line(820, -200, 820, 150, 3, wood); poly([(770, 196), (796, 150), (844, 150), (870, 196)], wood)
+    if lamp > 0.02: circ(820, 202, 13, (1.0, 0.86, 0.5), lamp); K.glow(820, 206, 330, (1.0, 0.72, 0.32), 0.5 * lamp); K.glow(820, 206, 60, (1.0, 0.9, 0.6), 0.9 * lamp)
+    K.layer(1.0); pr = sc.get('prop') or 'none'
+    return {'ground': 812, 'slots': [690, 540, 400], 'prop': (1330, 808, 1.0), 'shadow': (300, 800, 0.95), 'front': None, 'amb': 0.36,
+            'lights': [(820, 520, 640, 0.9 * lamp), (1330, 420, 520, 0.42 + 0.25 * (1 - lamp))], 'table': pr in SMALL}
+
+def set_hall(sc, t, u, P, R, ev):
+    K.layer(0.8); wall, floor, stone = rgb('#2a313b'), rgb('#1b2028'), rgb('#12161c'); fl = ev['flash']; lamp = ev['lit']
+    vgrad(-300, 760, rgb('#1a2029'), wall); rect(-400, 760, W + 800, 700, floor)
+    for i in range(-6, 17): line(960 + (i - 5) * 150, 760, 960 + (i - 5) * 520, 1400, 2, stone, 0.7)
+    for j in range(6): y = 760 + (j + 1) ** 1.7 * 16; line(-400, y, W + 400, y, 2, stone, 0.5, cap=False)
+    for i in range(3):                                                                                        # tall arched windows, moonlight on the floor
+        x = 560 + i * 400; c.move_to(x - 80, 700); c.line_to(x - 80, 330); c.arc(x, 330, 80, math.pi, 0); c.line_to(x + 80, 700); c.close_path(); c.set_source_rgb(*mix(rgb('#27405e'), WHITE, fl * 0.7)); c.fill()
+        line(x, 250, x, 700, 6, stone, cap=False)
+        for yy in (400, 520, 620): line(x - 80, yy, x + 80, yy, 5, stone, cap=False)
+        K.glow(x, 470, 300, (0.45, 0.6, 0.85), 0.32 + 0.5 * fl)
+        g = cairo.LinearGradient(0, 760, 0, 1120); g.add_color_stop_rgba(0, 0.5, 0.65, 0.9, 0.17 + 0.2 * fl); g.add_color_stop_rgba(1, 0.5, 0.65, 0.9, 0.0)
+        c.set_source(g); c.move_to(x - 80, 760); c.line_to(x + 80, 760); c.line_to(x + 330, 1130); c.line_to(x + 60, 1130); c.close_path(); c.fill()
+    for x in (360, 760, 1160, 1560):                                                                          # pillars between the windows
+        rect(x - 26, 120, 52, 640, stone); rect(x - 40, 120, 80, 22, stone); rect(x - 40, 738, 80, 22, stone)
+    rect(-400, -300, W + 800, 430, rgb('#141920'))
+    if lamp > 0.02:
+        line(960, -300, 960, 150, 4, stone); line(840, 190, 1080, 190, 7, stone)
+        for k in range(5): x = 840 + k * 60; line(x, 190, x, 168, 5, (0.78, 0.74, 0.62)); K.glow(x, 160, 120, (1.0, 0.7, 0.3), 0.5 * lamp * (0.8 + 0.2 * flick(t * 0.7, k))); K.glow(x, 160, 22, (1.0, 0.92, 0.65), lamp)
+    K.layer(1.0)
+    def front():
+        K.layer(1.3)
+        for x in (-170, 2090): rect(x - 130, -500, 260, 2100, (0.012, 0.015, 0.022)); rect(x - 160, 930, 320, 700, (0.012, 0.015, 0.022))
+    return {'ground': 905, 'slots': [700, 860, 540], 'scale': 1.12, 'prop': (1290, 905, 1.05), 'shadow': (960, 760, 0.62), 'front': front, 'amb': 0.36 + 0.5 * fl,
+            'lights': [(560, 800, 430, 0.5), (960, 800, 430, 0.55), (1360, 800, 430, 0.5), (960, 330, 560, 0.5 * lamp)]}
+
+def set_stairs(sc, t, u, P, R, ev):
+    K.layer(0.9); wall, floor, wood, panel = rgb('#414b59'), rgb('#262d37'), rgb('#141920'), rgb('#2f3743'); lamp = ev['lit']; fl = ev['flash']
+    vgrad(-300, 900, rgb('#2b333f'), wall); rect(-400, 900, W + 800, 500, floor); rect(-400, 886, W + 800, 16, wood)
+    rect(1640, 120, 170, 230, mix(rgb('#0b1420'), WHITE, fl)); line(1725, 120, 1725, 350, 7, wood, cap=False); line(1640, 235, 1810, 235, 7, wood, cap=False)      # landing window
+    c.set_line_width(12); c.set_source_rgb(*wood); c.rectangle(1640, 120, 170, 230); c.stroke(); K.glow(1725, 235, 300, (0.5, 0.65, 0.9), 0.3 + 0.5 * fl)
+    for i, (fx, fy) in enumerate(((250, 330), (420, 250), (600, 360))):                                       # picture frames along the wall
+        rect(fx, fy, 110, 140, wood); rect(fx + 12, fy + 12, 86, 116, (0.3, 0.33, 0.38)); circ(fx + 55, fy + 60, 17, wood); poly([(fx + 26, fy + 128), (fx + 36, fy + 84), (fx + 74, fy + 84), (fx + 84, fy + 128)], wood)
+    n, x0, y0, sw, sh = 10, 760, 900, 78, 50; pts = [(x0, y0)]
+    for i in range(n): pts += [(x0 + i * sw, y0 - (i + 1) * sh), (x0 + (i + 1) * sw, y0 - (i + 1) * sh)]
+    tx, ty = x0 + n * sw, y0 - n * sh; poly(pts + [(W + 400, ty), (W + 400, y0)], panel)                    # the side of the staircase and the landing
+    for i in range(n): line(x0 + i * sw, y0 - (i + 1) * sh, x0 + (i + 1) * sw + 6, y0 - (i + 1) * sh, 7, wood, cap=False)
+    line(tx, ty, W + 400, ty, 9, wood, cap=False)
+    for i in range(4): line(900 + i * 260, y0 - 20, 900 + i * 260, max(ty + 30, y0 - (((900 + i * 260) - x0) // sw + 1) * sh + 30), 3, wood, 0.6, cap=False)
+    for i in range(n + 1):                                                                                     # banister
+        bx, by = x0 + i * sw + 20, y0 - min(n, i + 1) * sh; line(bx, by, bx, by - 112, 6, wood, cap=False)
+    line(x0 + 20, y0 - sh - 112, tx + 20, ty - 112, 10, wood); line(tx + 20, ty - 112, W + 400, ty - 112, 10, wood)
+    for i in range(1, 9): bx = tx + 20 + i * 78; line(bx, ty, bx, ty - 112, 6, wood, cap=False)
+    rect(x0 - 2, y0 - sh - 150, 18, 150 + sh, wood); circ(x0 + 7, y0 - sh - 156, 15, wood)
+    line(470, -200, 470, 120, 3, wood); poly([(424, 166), (448, 120), (492, 120), (516, 166)], wood)
+    if lamp > 0.02: circ(470, 172, 13, (1.0, 0.86, 0.5), lamp); K.glow(470, 176, 330, (1.0, 0.72, 0.32), 0.5 * lamp); K.glow(470, 176, 60, (1.0, 0.9, 0.6), 0.9 * lamp)
+    K.layer(1.0); pr = sc.get('prop') or 'none'
+    return {'ground': 912, 'slots': [520, 370, 660], 'prop': (1260, 906, 0.9), 'shadow': (tx + 130, ty, 0.78), 'front': None, 'amb': 0.44 + 0.5 * fl,
+            'lights': [(470, 520, 700, 0.95 * lamp), (1725, 330, 560, 0.5 + 0.3 * (1 - lamp)), (1150, 700, 520, 0.25)], 'table': pr in SMALL}
+
+def set_window(sc, t, u, P, R, ev):
+    N = dict(zip(('top', 'bot', 'haze', 'far', 'mid', 'near', 'ink'), map(rgb, PAL[TIME if TIME != 'night' else ('storm' if sc.get('weather') == 'rain' else 'night')])))
+    fl = ev['flash']; x0, y0, x1, y1 = 400, 110, 1520, 850; wall, wood = rgb('#1b2028'), rgb('#0e1217')
+    K.layer(0.12); vgrad(-300, 900, mix(N['top'], WHITE, fl * 0.5), mix(N['bot'], WHITE, fl * 0.6))
+    if TIME in ('night', 'dusk'): halo(1190, 300, 420, (0.45, 0.6, 0.8), 0.4); circ(1190, 300, 50, (0.9, 0.93, 0.97), 0.9)
+    K.layer(0.3); ridge(650, 50, 31, N['haze']); K.layer(0.45); ridge(710, 30, 32, N['far']); _trunks(8, 716, 0.85, N['far'], R.choice(['bare', 'pine', 'round']), 33, t, x0=300, x1=1650)
+    K.layer(0.6); ridge(790, 16, 34, N['mid']); house(720, 792, 0.5, N['mid'], 'cottage', lit=1.0, seed=3); tree(1340, 800, 1.6, 'bare', N['near'], t, seed=5)
+    if sc.get('weather') == 'rain':
+        r = random.Random(2)
+        for i in range(90): x = x0 + r.uniform(0, x1 - x0); ph = (t * r.uniform(0.7, 1.3) + r.random()) % 1.0; line(x, y0 + ph * (y1 - y0), x - 6, y0 + 34 + ph * (y1 - y0), 2, (0.6, 0.7, 0.8), 0.4)
+    if sc.get('weather') == 'fog' or ev['fog'] > 0.02: rect(x0, y0, x1 - x0, y1 - y0, N['haze'], 0.25 + 0.4 * ev['fog'])
+    K.layer(1.0); rect(-500, -400, x0 + 500, 1900, wall); rect(x1, -400, 900, 1900, wall); rect(x0 - 2, -400, x1 - x0 + 4, y0 + 400, wall); rect(x0 - 2, y1, x1 - x0 + 4, 900, wall)
+    c.set_line_width(26); c.set_source_rgb(*wood); c.rectangle(x0, y0, x1 - x0, y1 - y0); c.stroke()
+    for k in (1, 2): xx = x0 + k * (x1 - x0) / 3; line(xx, y0, xx, y1, 14, wood, cap=False)
+    line(x0, 390, x1, 390, 14, wood, cap=False); rect(x0 - 50, y1 + 8, x1 - x0 + 100, 30, wood)
+    for sd in (-1, 1):                                                                                         # curtains
+        xe = x0 - 20 if sd < 0 else x1 + 20; pts = [(xe - sd * 190, y0 - 60)]
+        for j in range(13): yy = y0 - 60 + j * 78; pts.append((xe + sd * (60 + 26 * math.sin(j * 1.1 + t * 0.9 + sd) + j * 3), yy))
+        poly(pts + [(xe - sd * 190, y0 - 60 + 12 * 78)], rgb('#2a2230')); 
+    rect(-500, y0 - 96, W + 1000, 30, wood); rect(-500, 1030, W + 1000, 500, rgb('#11151a'))
+    pr = sc.get('prop') or 'none'
+    return {'ground': 1050, 'slots': [690, 1200, 940], 'scale': 1.95, 'prop': (1330, y1 + 8, 0.8) if pr in SMALL else None, 'shadow': (960, y1 - 6, 1.0), 'front': None, 'amb': 0.30 + 0.5 * fl,
+            'lights': [(960, 470, 800, 0.85)]}
+
+def set_field(sc, t, u, P, R, ev):
+    sky(t, P, moon=(1480, 230), clouds=0.35, flash=ev['flash'])
+    K.layer(0.2); ridge(730, 50, 41, P['haze']); K.layer(0.4); ridge(790, 22, 42, P['far']); _trunks(6, 796, 0.8, P['far'], 'round', 43, t, x0=-200, x1=700)
+    house(1500, 794, 0.55, P['far'], 'cottage', lit=ev['lit'], seed=4); rect(1640, 700, 70, 94, P['far']); poly([(1632, 702), (1675, 660), (1718, 702)], P['far'])
+    K.layer(0.7); ridge(846, 10, 44, P['mid'])
+    for i in range(9): x = 120 + i * 230 + (i * 67) % 90; c.move_to(x - 60, 850); c.curve_to(x - 56, 770, x + 56, 770, x + 60, 850); c.close_path(); c.set_source_rgb(*P['mid']); c.fill()      # haystacks
+    K.layer(1.0); ridge(884, 8, 45, P['near']); rect(-400, 900, W + 800, 500, P['ink'])
+    for i in range(22): line(-300 + i * 120, 884, -500 + i * 150, 1300, 3, P['ink'], 0.8)
+    if (sc.get('prop') or 'none') == 'none':                                                                   # a scarecrow
+        x, y = 1300, 886; line(x, y, x, y - 250, 9, P['ink']); line(x - 110, y - 190, x + 110, y - 190, 8, P['ink']); circ(x, y - 262, 26, P['ink']); poly([(x - 44, y - 284), (x, y - 330), (x + 44, y - 284)], P['ink'])
+        poly([(x - 100, y - 200), (x + 100, y - 200), (x + 60, y - 90 + 6 * math.sin(t * 1.4)), (x - 60, y - 90 + 6 * math.sin(t * 1.4 + 1))], P['ink'])
+    def front(): K.layer(1.3); grass(1040, P['ink'], 11, 170, 110, t)
+    return {'ground': 890, 'slots': [640, 790, 490], 'prop': (1300, 888, 1.0), 'shadow': (1640, 884, 1.05), 'front': front}
+
+def set_river(sc, t, u, P, R, ev):
+    sky(t, P, moon=(520, 230), clouds=0.4, flash=ev['flash'])
+    K.layer(0.2); ridge(650, 60, 51, P['haze']); K.layer(0.35); ridge(700, 26, 52, P['far']); _trunks(10, 706, 0.8, P['far'], R.choice(['round', 'bare', 'pine']), 53, t)
+    K.layer(0.5); by = 640; rect(-400, by, W + 800, 44, P['mid']); rect(-400, by - 26, W + 800, 10, P['mid'])       # a stone bridge
+    for x in range(-360, W + 400, 60): line(x, by - 22, x, by, 5, P['mid'], cap=False)
+    for i in range(5):
+        x = -80 + i * 480; rect(x - 36, by + 40, 72, 300, P['mid']); c.move_to(x + 36, by + 44); c.line_to(x + 444, by + 44); c.line_to(x + 444, by + 150); c.curve_to(x + 444, by + 60, x + 36, by + 60, x + 36, by + 150); c.close_path(); c.set_source_rgb(*P['mid']); c.fill()
+    K.layer(0.6); waves(t, 760, 3, 9, (P['far'], P['mid']), speed=0.7, shine=0.3, seed=7)
+    if sc.get('prop') == 'boat': K.layer(0.8); boat(lerp(1100, 1400, u), 860, 0.9, t, P['ink'], crew=2)
+    K.layer(1.0); poly([(-400, 1300), (-400, 850), (300, 862), (760, 886), (1050, 940), (1250, 1010), (1400, 1300)], P['ink'])
+    r = random.Random(5)
+    for i in range(46): x = r.uniform(900, 1420); yb = 900 + (x - 900) * 0.23 + r.uniform(0, 30); h = r.uniform(70, 150); b = 10 * math.sin(t * 1.2 + i); line(x, yb + 40, x + b, yb - h, 4, P['ink']); ell(x + b, yb - h - 12, 5, 18, P['ink'])
+    def front(): K.layer(1.3); grass(1050, P['ink'], 13, 60, 80, t)
+    return {'ground': 872, 'slots': [520, 370, 670], 'prop': (190, 866, 0.95) if sc.get('prop') != 'boat' else None, 'shadow': (1330, by - 2, 0.5), 'front': front}
+
+def set_rail(sc, t, u, P, R, ev):
+    sky(t, P, moon=(420, 230), clouds=0.4, flash=ev['flash'])
+    K.layer(0.2); ridge(720, 60, 61, P['haze']); K.layer(0.4); ridge(790, 26, 62, P['far']); _trunks(8, 796, 0.9, P['far'], R.choice(['bare', 'pine']), 63, t, x0=-200, x1=1000)
+    K.layer(0.7)
+    for i in range(5): x = -260 + i * 520; line(x, 880, x, 610, 9, P['mid']); line(x - 50, 640, x + 50, 640, 7, P['mid']); line(x - 40, 668, x + 40, 668, 6, P['mid'])
+    for k in (640, 668): c.set_line_width(2); c.set_source_rgb(*P['mid']); [(c.move_to(-260 + i * 520, k), c.curve_to(-90 + i * 520, k + 50, 90 + i * 520, k + 50, 260 + i * 520, k)) for i in range(5)]; c.stroke()
+    K.layer(1.0); rect(-400, 896, W + 800, 500, P['near']); rect(-400, 930, W + 800, 500, P['ink'])
+    for i in range(40): rect(-380 + i * 62, 900, 26, 12, P['ink'])                                              # sleepers and rails
+    rect(-400, 886, W + 800, 7, mix(P['mid'], WHITE, 0.25)); rect(-400, 912, W + 800, 8, mix(P['mid'], WHITE, 0.15))
+    sx, sy = 300, 890; line(sx, sy, sx, sy - 330, 10, P['ink']); rect(sx - 26, sy - 400, 52, 84, P['ink']); on = 0.6 + 0.4 * flick(t * 0.4)      # the signal
+    circ(sx, sy - 372, 13, (0.93, 0.2, 0.16), on); K.glow(sx, sy - 372, 150, (1.0, 0.25, 0.2), 0.6 * on); circ(sx, sy - 340, 13, (0.05, 0.08, 0.06))
+    rect(1010, 850, W, 60, P['ink']); rect(1010, 846, W, 8, mix(P['mid'], WHITE, 0.1))                          # the platform and the station house
+    hx = 1690; rect(hx - 190, 610, 420, 240, P['near']); poly([(hx - 250, 616), (hx - 190, 540), (hx + 260, 540), (hx + 260, 616)], P['ink']); rect(hx - 250, 610, 520, 12, P['ink'])
+    window(hx - 130, 680, 80, 100, P['ink'], lit=ev['lit']); rect(hx + 10, 690, 80, 160, (0.0, 0.004, 0.008)); rect(hx - 150, 560, 160, 34, mix(P['mid'], WHITE, 0.2)); line(hx - 120, 577, hx - 20, 577, 5, P['ink'], cap=False)
+    lamp_post(1180, 850, 1.0, P['ink'], on=ev['lit'])
+    def front(): K.layer(1.3); grass(1050, P['ink'], 15, 90, 60, t)
+    return {'ground': 852, 'slots': [1330, 1450, 1120], 'prop': (1560, 852, 0.85), 'shadow': (640, 896, 1.05), 'front': front}
+
+def set_cave(sc, t, u, P, R, ev):
+    rock = (0.016, 0.02, 0.028); fl = ev['flash']
+    if sc.get('variant') == 'mine':                                                                            # a mine tunnel: timber frames, rails, hanging lamps
+        K.layer(0.9); rect(-400, -300, W + 800, 1700, rgb('#161a20')); cx, cy = 960, 560; lights = []
+        poly([(cx - 90, cy - 90), (cx + 90, cy - 90), (cx + 90, cy + 110), (cx - 90, cy + 110)], (0.0, 0.003, 0.006))
+        for k in (0.0, 0.3, 0.55, 0.75, 0.9):
+            s = lerp(0.12, 1.25, k ** 1.4); w2, h2 = 760 * s, 640 * s; xa, xb, yt, yb = cx - w2, cx + w2, cy - h2 * 0.75, cy + h2; th = 60 * s; col = mix(rgb('#0b0e12'), rgb('#3a2c20'), 0.35 + 0.5 * k)
+            rect(xa - th, yt, th, yb - yt, col); rect(xb, yt, th, yb - yt, col); rect(xa - th * 1.4, yt - th, (xb - xa) + th * 2.8, th, col)
+            if k in (0.3, 0.75):
+                on = ev['lit'] * (0.6 + 0.4 * flick(t * 0.5, k * 9)); lx, ly = cx + (xb - cx) * 0.55, yt + th * 1.6; line(lx, yt, lx, ly, 3 * s + 1, rock)
+                if on > 0.02: circ(lx, ly, 12 * s + 3, (1.0, 0.86, 0.5), on); K.glow(lx, ly, 380 * s + 60, (1.0, 0.7, 0.3), 0.5 * on); lights.append((lx, ly + 120 * s, 520 * s + 120, 0.75 * on))
+        for sd in (-1, 1): poly([(cx + sd * 26, cy + 110), (cx + sd * 34, cy + 110), (cx + sd * 420, 1400), (cx + sd * 340, 1400)], rgb('#2b313a'))
+        for i in range(9): k = (i / 9) ** 1.8; y = lerp(cy + 120, 1300, k); w2 = lerp(46, 470, k); rect(cx - w2, y, 2 * w2, lerp(4, 30, k), rgb('#1d1712'))
+        K.layer(1.0)
+        return {'ground': 1000, 'slots': [560, 400], 'scale': 1.3, 'prop': (1400, 990, 1.0), 'shadow': (960, cy + 112, 0.42), 'front': None, 'amb': 0.26, 'lights': lights}
+    N = dict(zip(('top', 'bot', 'haze', 'far', 'mid', 'near', 'ink'), map(rgb, PAL[TIME if TIME != 'night' else 'night'])))
+    K.layer(0.12); vgrad(-300, 900, mix(N['top'], WHITE, fl * 0.5), mix(N['bot'], WHITE, fl * 0.6))
+    if TIME in ('night', 'dusk'): halo(1120, 330, 420, (0.45, 0.6, 0.8), 0.4); circ(1120, 330, 46, (0.9, 0.93, 0.97), 0.9)
+    K.layer(0.3); ridge(700, 60, 71, N['haze']); K.layer(0.5); ridge(770, 30, 72, N['far']); _trunks(7, 776, 0.9, N['far'], 'pine', 73, t, x0=300, x1=1650)
+    K.layer(0.75); ridge(850, 16, 74, N['mid'])
+    K.layer(1.0); r = random.Random(R.randint(0, 99)); hole = []
+    for j in range(40):                                                                                        # the mouth of the cave, seen from inside
+        a = j / 40 * 6.2832; q = 1 + 0.10 * math.sin(a * 3 + 1) + 0.07 * math.sin(a * 7 + 2) + 0.05 * r.uniform(-1, 1); hole.append((960 + 640 * q * math.cos(a), 520 + (380 if math.sin(a) < 0 else 360) * q * math.sin(a)))
+    c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD); c.rectangle(-600, -500, W + 1200, 2200); c.move_to(*hole[0]); [c.line_to(*h) for h in hole[1:]]; c.close_path(); c.set_source_rgb(*rock); c.fill(); c.set_fill_rule(cairo.FILL_RULE_WINDING)
+    for i in range(9): x = 420 + i * 135 + r.uniform(-30, 30); h = r.uniform(60, 190); poly([(x - 26, 150), (x + 26, 150), (x + r.uniform(-8, 8), 150 + h)], rock)      # stalactites
+    rect(-400, 872, W + 800, 600, rock); ridge(884, 14, 75, rock)
+    def front(): K.layer(1.3); poly([(-400, 1300), (-400, 700), (-80, 820), (120, 1010), (200, 1300)], (0.006, 0.008, 0.012)); poly([(W + 400, 1300), (W + 400, 640), (W + 60, 800), (W - 150, 1020), (W - 220, 1300)], (0.006, 0.008, 0.012))
+    return {'ground': 880, 'slots': [800, 950, 650], 'scale': 1.1, 'prop': (1230, 878, 0.9), 'shadow': (1300, 876, 1.0), 'front': front, 'amb': 0.3 + 0.5 * fl, 'lights': [(960, 520, 820, 0.85)]}
+
+def set_deck(sc, t, u, P, R, ev):
+    bob = 12 * math.sin(t * 0.7); sky(t, P, moon=(520, 240), clouds=0.5, flash=ev['flash'])
+    K.layer(0.2); c.save(); c.translate(0, bob); waves(t, 600, 4, 12, (P['haze'], P['mid']), speed=0.9, seed=3); c.restore()
+    K.layer(1.0); wood, ink = P['near'], P['ink']; old = sc.get('variant') == 'old'
+    poly([(-400, 1400), (-400, 800), (W + 400, 770), (W + 400, 1400)], wood)                                    # deck planks
+    for i in range(12): y = 800 + i * i * 2.6 + i * 14; line(-400, y, W + 400, y - 30, 2.5, ink, 0.7, cap=False)
+    for x in range(-340, W + 400, 110): yy = 800 - (x + 400) * 0.0129; line(x, yy, x, yy - 150, 9, ink, cap=False)                # the rail
+    for dy in (150, 96, 44): line(-400, 800 - dy, W + 400, 770 - dy, 8 if dy == 150 else 4, ink, cap=False)
+    mx = 1290; rect(mx - 26, -400, 52, 1190, ink); rect(mx - 60, 760, 120, 30, ink)                              # the mast and its ropes
+    for dx in (-520, -330, 330, 520): line(mx, 60, mx + dx, 800 - (mx + dx + 400) * 0.0129 - 150, 3, ink, 0.9)
+    for k in range(5): yy = 140 + k * 110; line(mx - 520 * (yy - 60) / 600, yy, mx + 520 * (yy - 60) / 600, yy, 2, ink, 0.7, cap=False)
+    if old:
+        sw = 10 * math.sin(t * 0.8)
+        c.move_to(mx - 430, 20); c.line_to(mx + 430, 20); c.curve_to(mx + 400 + sw, 150, mx + 380 + sw, 260, mx + 410, 330); c.line_to(mx - 410, 330); c.curve_to(mx - 380 + sw, 260, mx - 400 + sw, 150, mx - 430, 20); c.set_source_rgba(*mix(ink, (0.5, 0.56, 0.62), 0.4), 0.92); c.fill()
+        line(mx - 450, 20, mx + 450, 20, 10, ink)
+    else:
+        rect(250, 520, 230, 280, ink); rect(230, 506, 270, 20, ink); window(290, 580, 60, 70, ink, lit=ev['lit']); window(380, 580, 60, 70, ink, lit=ev['lit'])            # the wheelhouse
+    lit = ev['lit']; line(mx - 26, 430, mx - 90, 430, 5, ink); lx, ly = mx - 90, 468 + 5 * math.sin(t * 1.3); line(mx - 90, 430, lx, ly - 16, 2, ink); rect(lx - 11, ly - 16, 22, 30, (1.0, 0.82, 0.45) if lit > 0.02 else ink)
+    if lit > 0.02: K.glow(lx, ly, 240, (1.0, 0.72, 0.32), 0.55 * lit); K.glow(lx, ly, 40, (1.0, 0.9, 0.6), 0.9 * lit)
+    wx, wy = 1640, 690; line(wx, 790, wx, wy, 14, ink); circ(wx, wy, 74, ink); circ(wx, wy, 58, wood)                                                              # the ship's wheel
+    for i in range(8): a = i * math.pi / 4 + 0.3 * math.sin(t * 0.6); line(wx, wy, wx + 92 * math.cos(a), wy + 92 * math.sin(a), 7, ink)
+    circ(wx, wy, 16, ink)
+    def front():                                                                                              # rope ladder close to the camera
+        K.layer(1.3); line(-200, -100, 500, 1300, 9, ink); line(-420, -100, 240, 1300, 9, ink)
+        for k in range(8): y = 20 + k * 150; line(-420 + 660 * (y + 100) / 1400, y, -200 + 700 * (y + 100) / 1400, y, 6, ink)
+    return {'ground': 846, 'slots': [640, 780, 910], 'scale': 1.05, 'prop': (1060, 842, 0.85), 'shadow': (820, 800, 0.85), 'front': front}
+
+
 SETFN = {n: globals()['set_' + n] for n in SETS}
-TONE = {'forest': 'forest', 'mountain': 'snow', 'sea': 'storm', 'coast': 'storm', 'room': 'indoor', 'corridor': 'indoor', 'desk': 'indoor', 'village': 'dusk'}
+TONE = {'forest': 'forest', 'mountain': 'snow', 'sea': 'storm', 'coast': 'storm', 'deck': 'storm', 'room': 'indoor', 'corridor': 'indoor', 'desk': 'indoor', 'village': 'dusk',
+        'office': 'indoor', 'hall': 'indoor', 'stairs': 'indoor', 'window': 'indoor', 'cave': 'indoor'}
+INDOOR = ('room', 'corridor', 'desk', 'office', 'hall', 'stairs', 'map')
 
 def lightning(t, times):
     return max([0.0] + [pulse(t, t0, 0.03, 0.10) * (0.55 + 0.45 * flick(t * 3, t0)) + 0.6 * pulse(t, t0 + 0.22, 0.03, 0.16) for t0 in times])
@@ -567,8 +794,12 @@ def lightning(t, times):
 def frame(sc, t, dur, k):
     """one 1920x1080 BGR picture of the scene at time t (no captions)"""
     init(); u = clamp(t / max(dur, 0.1)); e = ease(u); mood = sc.get('mood', 'calm'); evn = sc.get('event', 'none'); wx = sc.get('weather', 'none')
-    name = sc.get('set') if sc.get('set') in SETFN else 'house'; P = dict(zip(('top', 'bot', 'haze', 'far', 'mid', 'near', 'ink'), map(rgb, PAL[TONE.get(name, 'storm' if wx == 'rain' else 'night')])))
-    R = random.Random(sum(map(ord, sc.get('id', 's'))) * 31 + len(sc.get('text', '')))
+    global TIME
+    name = sc.get('set') if sc.get('set') in SETFN else 'house'; TIME = sc.get('time') if sc.get('time') in TIMES and name not in INDOOR else 'night'
+    tone = TONE.get(name, 'storm' if wx == 'rain' else 'night')
+    if TIME != 'night' and tone != 'indoor': tone = TIME                 # dusk, dawn or an overcast day instead of the usual night
+    P = dict(zip(('top', 'bot', 'haze', 'far', 'mid', 'near', 'ink'), map(rgb, PAL[tone])))
+    seed = sum(map(ord, sc.get('id', 's'))) * 31 + len(sc.get('text', '')); R = random.Random(seed); flip = name != 'map' and random.Random(seed * 7 + 3).random() < 0.5
     mo = sc.get('motion', 'in'); px = py = 0.0; z = 1.05
     if mo == 'in': z = lerp(1.0, 1.15, e)
     elif mo == 'out': z = lerp(1.15, 1.0, e)
@@ -603,11 +834,13 @@ def frame(sc, t, dur, k):
                 sp = 2.2 if act == 'run' else 1.0; k2 = eout(ramp(u, 0.0, 0.75 / sp)); x0 = x - face * (520 if act == 'run' else 300); x = lerp(x0, x, k2); walk = (t * (11 if act == 'run' else 6.5) + i) if k2 < 0.985 else 0.0
             lp = person(x, g, sca, kind, walk=walk, face=face, lantern=(act == 'lantern' and i == 0), arm=0.25 + 0.5 * er(u, 0.6, 0.8), col=P['ink'] if not info.get('amb') else (0.03, 0.035, 0.045), a=a, sit=(act == 'sit'))
             if lp: lights.append(K.sx(*lp) + (430 * sca, 0.6))
+    if ev['orbs'] > 0.02 and name not in ('sky',) and info.get('amb') is None and not info.get('flat'): orbs(sc, t, u, ev)
     if info.get('front'): info['front']()
     fr = K.img()
     if info.get('amb') is not None: fr = lightmask(fr, info['amb'], [(K.sx(x, y)[0], K.sx(x, y)[1], r, kk) if i < len(info.get('lights') or []) else (x, y, r, kk) for i, (x, y, r, kk) in enumerate(lights)])
     elif lights: fr = lightmask(fr, 0.8, lights)
     if info.get('flat'): return fr
+    if flip: fr = cv2.flip(fr, 1)                                        # half of the scenes are mirrored, so a place does not look the same every time
     indoor = info.get('amb') is not None
     if wx == 'rain' and not indoor: fr = E.rain(fr, t + k * 3.7, 0.30)
     if wx == 'snow' or (name == 'mountain' and wx in ('none', 'fog')): fr = snow(fr, t + k)

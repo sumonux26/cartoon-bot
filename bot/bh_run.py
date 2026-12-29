@@ -1,7 +1,7 @@
 """ভয়ের মানচিত্র — one pipeline step-run; safe to call every hour, it resumes where the last run stopped.
 script (seed/ first, then Gemini) -> narrator voice -> scene pictures -> render -> YouTube/Facebook -> later a Short.
   --force : start a new episode now        --dry : render and store test files on the 'media' release, post nothing"""
-import os, sys, json, time, datetime, random, shutil, traceback
+import os, sys, json, time, datetime, random, shutil, traceback, subprocess, re
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import gemini, voice, upload, bh_gemini, bh_images, bh_engine
 
@@ -50,30 +50,28 @@ def stage_script(st):
         topic = wish[0] if wish else random.choice(left)
         log('research:', topic); facts = bh_gemini.research(topic)
         log('writing script (facts: %d chars)' % len(facts))
-        ep, model = bh_gemini.write_script(topic, facts, [m['title'] for m in st['episodes'].values()])
-        ep = bh_gemini.validate(ep); ep['facts'] = facts[:6000]
+        ep, model = bh_gemini.write_script(topic, facts, [m['title'] for m in st['episodes'].values()], int(CFG.get('min_letters', 5000)))
+        ep = bh_gemini.validate(ep, int(CFG.get('min_letters_hard', 3600))); ep['facts'] = facts[:9000]
         os.makedirs(os.path.join(d, 'voice'), exist_ok=True); os.makedirs(os.path.join(d, 'img'), exist_ok=True); st['used_topics'].append(topic)
     json.dump(ep, open(os.path.join(d, 'script.json'), 'w'), ensure_ascii=False, indent=1)
     st['episodes'][eid] = {'title': ep['title'], 'topic': topic, 'stage': 'voice', 'created': now().isoformat(), 'model': model, 'forced': FORCE or DRY,
                            'hold': DRY or (model != 'seed' and not FORCE and CFG.get('hold_auto', False))}   # hold = make test files, wait for approval (a force run)
-    st['current'] = eid; save(st); log('script ok:', ep['title'], len(ep['scenes']), 'scenes'); return eid
+    st['current'] = eid; save(st); log('script ok:', ep['title'], len(ep['scenes']), 'scenes,', bh_gemini.letters(ep), 'letters'); return eid
 
 def speech_rate(x, lines):
     """Bangla letters per second of actual speech; the narrator normally does 8-14"""
     sec = sum(b - a for a, b in voice.segments(x)) or 1e-6
     return sum(len(l['text'].replace(' ', '')) for l in lines) / sec
 
-VOICE_REV = 3
+VOICE_REV = 4
 CALL_GAP = 16                                                            # seconds between narrator calls (the free narrator allows about 3 calls a minute and 15 a day)
-def _take(lines, tries):
-    """one narrator take of these lines that passes the speed check, or (None, None).
+def _take(lines, attempt, last):
+    """one narrator take of these lines -> (samples at 48 kHz, letters per second) or (None, rate) when the speed is wrong.
     A style text is read aloud by the narrator, so we only send the words: '## Transcript:' first, then the bare text."""
-    for attempt in range(tries):
-        pcm, rate = bh_gemini.tts(lines, 1 + min(attempt, 1))             # may raise QuotaExhausted -> resume on a later run
-        r = speech_rate(voice.pcm_to_float(pcm, rate), lines); ok = 7.0 <= r <= 17.0 or (attempt == tries - 1 and 5.5 <= r <= 20)
-        log('narrator', '+'.join(l['id'] for l in lines), '%.1f letters/s' % r, 'ok' if ok else 'rejected'); time.sleep(CALL_GAP)
-        if ok: return pcm, rate
-    return None, None
+    pcm, rate = bh_gemini.tts(lines, 1 + min(attempt, 1))                 # may raise QuotaExhausted -> resume on a later run
+    x = voice.pcm_to_float(pcm, rate); r = speech_rate(x, lines); ok = 7.0 <= r <= 17.0 or (last and 5.5 <= r <= 20)
+    log('narrator', lines[0]['id'] + ('-' + lines[-1]['id'] if len(lines) > 1 else ''), '%.1f s, %.1f letters/s' % (len(x) / voice.SR, r), 'ok' if ok else 'rejected'); time.sleep(CALL_GAP)
+    return (x if ok else None), r
 def _clip_ok(path, sc):
     """a saved scene clip must hold about the right amount of speech for its text"""
     try:
@@ -81,32 +79,62 @@ def _clip_ok(path, sc):
         w = wave.open(path); x = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(np.float32) / 32768; w.close()
         return 6.0 <= speech_rate(x, [sc]) <= 19.0
     except Exception: return False
+def _ff(*a): subprocess.run(['ffmpeg', '-y', '-v', 'error'] + list(a), check=True)
+def _clip(vd, sid):
+    for e in ('.ogg', '.wav'):
+        if os.path.exists(os.path.join(vd, sid + e)): return os.path.join(vd, sid + e)
+    return None
+def voice_ready(eid, ep):
+    """folder with one .wav per scene for the renderer; the clips are kept in the repo as small .ogg files"""
+    vd = os.path.join(edir(eid), 'voice'); wd = os.path.join(OUT, eid + '_voice'); os.makedirs(wd, exist_ok=True)
+    for sc in ep['scenes']:
+        dst = os.path.join(wd, sc['id'] + '.wav'); src = _clip(vd, sc['id'])
+        if os.path.exists(dst): continue
+        if not src: raise RuntimeError('missing voice for scene ' + sc['id'])
+        if src.endswith('.wav'): shutil.copy(src, dst)
+        else: _ff('-i', src, '-ar', '48000', '-ac', '1', '-c:a', 'pcm_s16le', dst + '.tmp.wav'); os.replace(dst + '.tmp.wav', dst)
+    return wd
+def blocks(todo, order, max_letters, max_scenes):
+    """neighbouring scenes are read in one narrator call: a 7-8 minute episode then needs about ten calls"""
+    out = []
+    for sc in todo:
+        n = len(sc['text'].replace(' ', ''))
+        if out and order[sc['id']] == order[out[-1][-1]['id']] + 1 and len(out[-1]) < max_scenes and sum(len(s['text'].replace(' ', '')) for s in out[-1]) + n <= max_letters: out[-1].append(sc)
+        else: out.append([sc])
+    return out
 
 def stage_voice(st, eid):
     ep = script(eid); vd = os.path.join(edir(eid), 'voice'); os.makedirs(vd, exist_ok=True); meta = st['episodes'][eid]
     if meta.get('voice_rev') != VOICE_REV:                               # takes made by an older, faulty way of asking are read again
         for f in os.listdir(vd):
-            if f.endswith('.wav') and not os.path.isdir(os.path.join(SEED, meta.get('topic', '')[5:], 'voice')): os.remove(os.path.join(vd, f))
+            if f.endswith(('.wav', '.ogg')) and not os.path.isdir(os.path.join(SEED, meta.get('topic', '')[5:], 'voice')): os.remove(os.path.join(vd, f))
         meta['voice_rev'] = VOICE_REV; save(st)
-    path = lambda sc: os.path.join(vd, sc['id'] + '.wav'); letters = lambda sc: len(sc['text'].replace(' ', ''))
-    todo = [sc for sc in ep['scenes'] if not os.path.exists(path(sc))]
-    if todo and 'voice_pitch' not in meta: meta['voice_pitch'] = float(CFG.get('api_voice_pitch', 0.88)); save(st)   # the narrator's own voice is light; made deeper at render
-    i = 0
-    while i < len(todo):                                                   # two scenes per call: an episode fits in the free daily allowance
-        pair = todo[i:i + 2] if i + 1 < len(todo) and letters(todo[i]) + letters(todo[i + 1]) <= 340 else todo[i:i + 1]; done = False
-        if len(pair) == 2:
-            pcm, rate = _take(pair, 1)
-            if pcm is not None and voice.split_take('narrator', pcm, rate, pair, vd) and all(_clip_ok(path(sc), sc) for sc in pair): done = True
-            else:
-                log('could not split', pair[0]['id'], '+', pair[1]['id'], '- reading them one by one')
-                for sc in pair:
-                    if os.path.exists(path(sc)): os.remove(path(sc))
-        if not done:
-            for sc in pair:
-                pcm, rate = _take([sc], 3)
-                if pcm is None: raise RuntimeError('narrator keeps returning unusable takes for ' + sc['id'])
-                voice.split_take('narrator', pcm, rate, [sc], vd)
-        i += len(pair)
+    todo = [sc for sc in ep['scenes'] if not _clip(vd, sc['id'])]
+    if todo and 'voice_pitch' not in meta:                               # the narrator's own voice is light and quick; made deeper and a little slower at render
+        meta['voice_pitch'] = float(CFG.get('api_voice_pitch', 0.88)); meta['voice_tempo'] = float(CFG.get('api_voice_tempo', 0.94)); save(st)
+    tmp = os.path.join(OUT, eid + '_takes'); os.makedirs(tmp, exist_ok=True); order = {sc['id']: k for k, sc in enumerate(ep['scenes'])}
+    bl = blocks(todo, order, int(CFG.get('tts_letters', 640)), int(CFG.get('tts_scenes', 8)))
+    if bl: log('voice: %d scenes to read in %d narrator calls' % (len(todo), len(bl)))
+    for blk in bl:
+        best = None; texts = [sc['text'] for sc in blk]
+        for attempt in range(2):
+            x, r = _take(blk, attempt, attempt == 1)
+            if x is None: continue
+            cuts, q = voice.split_points(x, texts) if len(blk) > 1 else ([(0.0, len(x) / voice.SR)], 'good')
+            voice.save_parts('narrator', x, cuts, blk, tmp)
+            bad = [sc['id'] for sc in blk if not _clip_ok(os.path.join(tmp, sc['id'] + '.wav'), sc)]
+            rank = ({'good': 0, 'loose': 1, 'rough': 2}[q], len(bad))
+            log('  split:', q, 'pauses at', ' '.join('%.1f' % b for a, b in cuts[:-1]), ('| odd clips: ' + ','.join(bad)) if bad else '')
+            if best is None or rank < best[0]:
+                best = (rank, q, bad)
+                for sc in blk: os.replace(os.path.join(tmp, sc['id'] + '.wav'), os.path.join(tmp, 'best_' + sc['id'] + '.wav'))
+            if rank == (0, 0): break
+        if best is None: raise RuntimeError('narrator keeps returning unusable takes for ' + blk[0]['id'] + '-' + blk[-1]['id'])
+        if best[0] != (0, 0): log('  kept the best take anyway (%s, %d odd clips): the words are all there, a picture may change a sentence early or late' % (best[1], len(best[2])))
+        for sc in blk:                                                    # small files in the repo: 48 kbit/s Opus instead of wav
+            _ff('-i', os.path.join(tmp, 'best_' + sc['id'] + '.wav'), '-c:a', 'libopus', '-b:a', '48k', '-ac', '1', os.path.join(tmp, sc['id'] + '.ogg'))
+            os.replace(os.path.join(tmp, sc['id'] + '.ogg'), os.path.join(vd, sc['id'] + '.ogg'))
+        save(st)
     meta['stage'] = 'images'; save(st)
 
 def stage_images(st, eid):
@@ -119,9 +147,11 @@ def stage_images(st, eid):
         log('picture', sc['id'], m)
     st['episodes'][eid]['stage'] = 'render'; save(st)
 
-def description(ep, yt=None):
+def description(ep, yt=None, marks=None):
     ch = CFG.get('channel_name', 'ভয়ের মানচিত্র'); d = ep.get('description', '')
     if yt: d += f"\n\n▶ পুরো ঘটনা: https://youtu.be/{yt}"
+    if marks and len(marks) >= 3:                                         # chapter list (YouTube turns it into chapters)
+        d += '\n\nঅধ্যায়:\n' + '\n'.join('%d:%02d %s' % (int(t) // 60, int(t) % 60, re.sub(r'[<>]', '', n)) for t, n in marks)
     if ep.get('sources'): d += '\n\nতথ্যসূত্র: ' + '; '.join(ep['sources'])
     return d + f"\n\n{ch} — পৃথিবীর সত্যিকারের রহস্য আর ভৌতিক ঘটনা, বাংলায়।\nছবিগুলো শিল্পীর কল্পনায় আঁকা চিত্রায়ণ (এআই দিয়ে তৈরি), আসল ছবি নয়। এই ভিডিও ছোট শিশুদের জন্য নয়।"
 
@@ -130,8 +160,9 @@ def tags(ep): return list(dict.fromkeys((ep.get('tags') or []) + CFG.get('extra_
 def stage_publish(st, eid, DRY=DRY):
     ep = script(eid); meta = st['episodes'][eid]; d = edir(eid); vd, idir = os.path.join(d, 'voice'), os.path.join(d, 'img')
     os.makedirs(OUT, exist_ok=True); wide, thumb = os.path.join(OUT, eid + '_episode.mp4'), os.path.join(OUT, eid + '_thumb.jpg')
-    bh_engine.VOICE_PITCH = float(meta.get('voice_pitch', CFG.get('voice_pitch', 1.0)))
-    if not os.path.exists(wide): log('render episode'); meta['dur'] = round(bh_engine.render(ep, vd, idir, wide), 1); log('rendered', meta['dur'], 's')
+    bh_engine.VOICE_PITCH = float(meta.get('voice_pitch', CFG.get('voice_pitch', 1.0))); bh_engine.VOICE_TEMPO = float(meta.get('voice_tempo', 1.0)); vd = voice_ready(eid, ep)
+    if not os.path.exists(wide):
+        log('render episode'); meta['dur'] = round(bh_engine.render(ep, vd, idir, wide), 1); meta['marks'] = [[round(t), n] for t, n in bh_engine.MARKS]; save(st); log('rendered', meta['dur'], 's')
     if not os.path.exists(thumb): bh_engine.thumbnail(ep, idir, thumb)
     if DRY:
         short = os.path.join(OUT, eid + '_short.mp4')
@@ -142,7 +173,7 @@ def stage_publish(st, eid, DRY=DRY):
     if not upload.yt_enabled(): log('YouTube is not connected; episode kept ready'); return
     up = meta.setdefault('uploads', {}); errors = []
     if not up.get('youtube'):
-        up['youtube'] = upload.yt_upload(wide, ep['title'], description(ep), tags(ep), thumb, CFG.get('privacy', 'public')); save(st); log('YouTube', up['youtube'])
+        up['youtube'] = upload.yt_upload(wide, ep['title'], description(ep, marks=meta.get('marks')), tags(ep), thumb, CFG.get('privacy', 'public')); save(st); log('YouTube', up['youtube'])
     def extra(name, fn):
         try: fn(); log('ok:', name)
         except Exception as e: log('failed (ignored):', name, str(e)[:200])
@@ -165,8 +196,8 @@ def stage_short(st):
     q = st.get('shorts') or []
     if not q or q[0]['after'] > now().isoformat() or not upload.yt_enabled(): return False
     it = q[0]; eid = it['eid']; d = edir(eid); ep = script(eid); os.makedirs(OUT, exist_ok=True); out = os.path.join(OUT, eid + '_short.mp4')
-    bh_engine.VOICE_PITCH = float(st['episodes'].get(eid, {}).get('voice_pitch', CFG.get('voice_pitch', 1.0)))
-    if not os.path.exists(out): log('render short'); bh_engine.render(ep, os.path.join(d, 'voice'), os.path.join(d, 'img'), out, fmt='short')
+    bh_engine.VOICE_PITCH = float(st['episodes'].get(eid, {}).get('voice_pitch', CFG.get('voice_pitch', 1.0))); bh_engine.VOICE_TEMPO = float(st['episodes'].get(eid, {}).get('voice_tempo', 1.0))
+    if not os.path.exists(out): log('render short'); bh_engine.render(ep, voice_ready(eid, ep), os.path.join(d, 'img'), out, fmt='short')
     full = (st['episodes'].get(eid, {}).get('uploads') or {}).get('youtube'); up = it.setdefault('uploads', {})
     try:
         if not up.get('youtube'):
@@ -199,7 +230,7 @@ def main():
             if stg == 'render':
                 m = st['episodes'][eid]
                 if m.get('hold') and not (FORCE or DRY):
-                    if m.get('test'): log('test episode is waiting for approval; run with force=true to publish it')
+                    if m.get('test'): log('test episode is waiting for approval; run with force=true to publish it'); stage_short(st)   # the Short of the previous episode still goes out
                     else: stage_publish(st, eid, DRY=True)                # first make the test files, then wait
                 else: stage_publish(st, eid)
             st.pop('blocked_until', None)

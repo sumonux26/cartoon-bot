@@ -41,14 +41,14 @@ def _post(model, body, timeout=180, dead=None, patient=True):
         raise RuntimeError(f'{model}: {r.status_code} {txt}')
     raise RuntimeError(f'{model}: repeated failures')
 
-def _try_models(models, body_fn, dead=None, patient=True):
+def _try_models(models, body_fn, dead=None, patient=True, timeout=180):
     dead = _dead if dead is None else dead
     last = None
     for m in models:
         m = m.strip()
         if not m or m in dead: continue
         try:
-            return m, _post(m, body_fn(m), dead=dead, patient=patient)
+            return m, _post(m, body_fn(m), timeout=timeout, dead=dead, patient=patient)
         except (QuotaExhausted, LookupError) as e:
             last = e; continue
     raise QuotaExhausted(f'all models exhausted: {last}')

@@ -30,35 +30,74 @@ def segments(x, thr=0.03, merge=0.25):
         else: m.append([a, b])
     return m
 
-def align(x, texts):
-    """DP: group speech segments into len(texts) lines using expected lengths + preference for long gaps"""
-    segs = segments(x)
-    N, S = len(texts), len(segs)
+def _dp(segs, lens, bonus):
+    """group the speech segments into len(lens) units, each about as long as its text (lens = letters), preferring long pauses
+    at the unit ends (bonus[n] = how much a pause after unit n counts) -> [(start, end)] or None"""
+    N, S = len(lens), len(segs)
     if S < N: return None
-    ch = np.array([max(4, len(t.replace(' ', ''))) for t in texts], float)
-    c = sum(b - a for a, b in segs) / ch.sum()
+    ch = np.array([max(4, v) for v in lens], float); c = sum(b - a for a, b in segs) / ch.sum()
     gap = [segs[k + 1][0] - segs[k][1] for k in range(S - 1)]
     INF = 1e18; dp = np.full((N + 1, S + 1), INF); bk = np.zeros((N + 1, S + 1), int); dp[0][0] = 0
     for n in range(1, N + 1):
-        for s in range(n, S + 1):
+        ex = c * ch[n - 1]
+        for s in range(n, S - (N - n) + 1):
             for p in range(n - 1, s):
                 if dp[n - 1][p] >= INF: continue
-                d = segs[s - 1][1] - segs[p][0]; ex = c * ch[n - 1]
-                cost = 4 * np.log((d + 0.3) / (ex + 0.3)) ** 2
-                if s < S: cost -= gap[s - 1] * 1.5
+                d = segs[s - 1][1] - segs[p][0]; cost = 4 * np.log((d + 0.3) / (ex + 0.3)) ** 2
+                if s < S: cost -= min(gap[s - 1], 1.6) * bonus[n - 1]
                 v = dp[n - 1][p] + cost
                 if v < dp[n][s]: dp[n][s] = v; bk[n][s] = p
+    if dp[N][S] >= INF: return None
     out = []; s = S
     for n in range(N, 0, -1):
         p = bk[n][s]; out.append((segs[p][0], segs[s - 1][1])); s = p
-    out = out[::-1]
-    # sanity: each line duration plausible, and separating gaps exist
-    for (a, b), t in zip(out, texts):
+    return out[::-1]
+
+def _checks(out, texts, c, min_gap=0.45):
+    for (a, b), t in zip(out, texts):                    # each line about as long as its text, and a real pause between lines
         ex = c * max(4, len(t.replace(' ', '')))
-        if not (0.35 < (b - a + 0.2) / (ex + 0.2) < 2.8): return None
-    for k in range(len(out) - 1):
-        if out[k + 1][0] - out[k][1] < 0.45: return None
-    return out
+        if not (0.35 < (b - a + 0.2) / (ex + 0.2) < 2.8): return False
+    return all(out[k + 1][0] - out[k][1] >= min_gap for k in range(len(out) - 1))
+
+def align(x, texts):
+    segs = segments(x); out = _dp(segs, [len(t.replace(' ', '')) for t in texts], [1.5] * len(texts))
+    if not out: return None
+    c = sum(b - a for a, b in segs) / sum(max(4, len(t.replace(' ', ''))) for t in texts)
+    return out if _checks(out, texts, c) else None
+
+def _sentences(texts):
+    """[(scene index, letters)] for every sentence of every scene"""
+    import re
+    u = []
+    for k, t in enumerate(texts):
+        parts = [s for s in re.split(r'(?<=[\u0964?!])\s+', t.strip()) if len(s.replace(' ', '')) >= 3] or [t]
+        u += [(k, len(s.replace(' ', ''))) for s in parts]
+    return u
+
+def split_points(x, texts):
+    """where one long take is cut into len(texts) parts, always at a pause -> ([(start, end)], 'good' | 'loose' | 'rough').
+    The take is matched sentence by sentence (every sentence about as long as its text, pauses between them), which finds the
+    scene ends much more surely than pause length alone. good = passes the checks; loose = best guess; rough = cut by length."""
+    N = len(texts); u = _sentences(texts); loose = None
+    tot = sum(max(4, len(t.replace(' ', ''))) for t in texts)
+    for merge in (0.16, 0.25, 0.10):
+        segs = segments(x, merge=merge)
+        if not segs: continue
+        c = sum(b - a for a, b in segs) / tot
+        sp = _dp(segs, [n for k, n in u], [1.5 if (i + 1 == len(u) or u[i + 1][0] != k) else 0.7 for i, (k, n) in enumerate(u)]) if len(u) > N else None
+        if sp: out = [(min(a for (a, b), (k, n) in zip(sp, u) if k == i), max(b for (a, b), (k, n) in zip(sp, u) if k == i)) for i in range(N)]
+        else: out = _dp(segs, [len(t.replace(' ', '')) for t in texts], [1.5] * N)
+        if out and _checks(out, texts, c, 0.3): return out, 'good'
+        if out and loose is None: loose = out
+    if loose: return loose, 'loose'
+    segs = segments(x, merge=0.10); a0, b0 = (segs[0][0], segs[-1][1]) if segs else (0.0, len(x) / SR)
+    ch = np.cumsum([max(4, len(t.replace(' ', ''))) for t in texts]); f = 480
+    e = np.array([np.sqrt(np.mean(x[i:i + f] ** 2)) for i in range(0, max(1, len(x) - f), f)]); cuts = [a0]
+    for k in ch[:-1]:
+        tm = a0 + (b0 - a0) * k / ch[-1]; i0, i1 = max(0, int((tm - 0.7) * SR / f)), min(len(e), int((tm + 0.7) * SR / f) + 1)
+        cuts.append((i0 + int(np.argmin(e[i0:i1]))) * f / SR if i1 > i0 else tm)
+    cuts.append(b0); cuts = [max(cuts[i], cuts[i - 1] + 0.2) if i else cuts[0] for i in range(len(cuts))]
+    return [(cuts[i], cuts[i + 1]) for i in range(len(texts))], 'rough'
 
 def tidy(y):
     f = 480
@@ -99,3 +138,8 @@ def split_take(who, pcm, rate, lines, out_dir):
         seg = x[max(0, int((a - 0.05) * SR)):int((b + 0.12) * SR)]
         colour_and_save(who, seg, os.path.join(out_dir, l['id'] + '.wav'))
     return True
+
+def save_parts(who, x, cuts, lines, out_dir):
+    """write the parts of a long take (see split_points) as one clip per line"""
+    for (a, b), l in zip(cuts, lines):
+        colour_and_save(who, x[max(0, int((a - 0.05) * SR)):int((b + 0.12) * SR)], os.path.join(out_dir, l['id'] + '.wav'))

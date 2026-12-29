@@ -22,6 +22,9 @@ _IR = lp(noise(1.1) * np.exp(-tt(1.1) / 0.28), 5000) * 0.05
 def rev(x, wet=0.5, tail=1.0):
     y = np.concatenate([x, np.zeros(int(tail * SR))]); return y + wet * fftconvolve(y, _IR)[:len(y)]
 def norm(x, pk=0.9): return x / (np.max(np.abs(x)) + 1e-9) * pk
+def mavg(x, k):
+    """moving average over k samples, same length (fast for long tracks)"""
+    c = np.cumsum(np.concatenate([np.zeros(k // 2 + 1), x.astype(np.float64), np.zeros(k - k // 2)])); return ((c[k:k + len(x)] - c[:len(x)]) / k).astype(np.float32)
 
 # ------------------------------------------------------------------ sound effects
 def s_tick(): return norm(hp(noise(0.03), 2500) * env(0.03, 0.0005, 0.006) + 0.5 * np.sin(2 * np.pi * 2800 * tt(0.03)) * env(0.03, 0.001, 0.008)) * 0.5
@@ -106,21 +109,31 @@ def put(buf, x, t, g=1.0, pan=0.0):
     p = int(max(0, t) * SR)
     if p >= len(buf): return
     n = min(len(x), len(buf) - p); buf[p:p + n, 0] += x[:n] * g * (1 - max(0, pan)); buf[p:p + n, 1] += x[:n] * g * (1 + min(0, pan))
-def score(d, seed=0):
-    """slow minor drone, heartbeat pulse, sparse high notes (original)."""
+def score(d, seed=0, marks=()):
+    """slow minor drone, heartbeat pulse, sparse high notes (original). marks = times where a new chapter starts:
+    each chapter gets its own chords, key and density, so a long video does not loop the same 16 seconds."""
     b = np.zeros((int(d * SR), 2), np.float32); bar = 4.0; r = np.random.default_rng(seed)
     progs = [[(38, [62, 65, 69]), (34, [62, 65, 70]), (31, [62, 67, 70]), (33, [61, 64, 69])],
              [(40, [64, 67, 71]), (36, [64, 67, 72]), (33, [64, 69, 72]), (35, [63, 66, 71])],
-             [(36, [60, 63, 67]), (32, [60, 63, 68]), (29, [60, 65, 68]), (31, [59, 62, 67])]]
-    prog = progs[seed % len(progs)]
-    for i in range(int(d / bar) + 1):
-        root, ch = prog[i % 4]; t0 = i * bar
-        put(b, pad(midi(root), bar + 1.5), t0, 0.5); put(b, pad(midi(root + 12), bar + 1.5), t0, 0.16)
-        for j, n in enumerate(ch): put(b, pad(midi(n), bar + 1.5), t0, 0.07, pan=(j - 1) * 0.5)
-        for k in (0, 0.42): put(b, lp(kick(), 160), t0 + k, 0.5); put(b, lp(kick(), 160), t0 + 2 + k, 0.4)
-        if i % 2 == 1:
-            notes = [ch[2] + 12, ch[1] + 12, ch[0] + 12]; r.shuffle(notes)
-            for j, n in enumerate(notes): put(b, rev(pluck(midi(n), 2.0, 0.6), 0.7, 1.0), t0 + 1 + j * 1.0, 0.10, pan=0.4 - j * 0.4)
+             [(36, [60, 63, 67]), (32, [60, 63, 68]), (29, [60, 65, 68]), (31, [59, 62, 67])],
+             [(38, [62, 65, 69]), (38, [62, 65, 70]), (36, [60, 64, 69]), (33, [60, 64, 69])],
+             [(35, [62, 66, 71]), (31, [62, 67, 71]), (28, [59, 64, 67]), (30, [61, 66, 70])]]
+    starts = [0.0] + sorted(m for m in marks if 6.0 < m < d - 6.0)
+    for si, s0 in enumerate(starts):
+        s1 = starts[si + 1] if si + 1 < len(starts) else d
+        prog = progs[(seed + si * 2) % len(progs)] if si else progs[seed % 3]; style = (0, 1, 2, 0, 3, 1, 2)[si % 7]; tr = (0, -2, 0, 1, -1, 0, -3)[si % 7] if si else 0
+        nb = int((s1 - s0) / bar) + 1                       # style 0 = full, 1 = pads only + notes, 2 = pulse, no notes, 3 = low and bare
+        for i in range(nb):
+            root, ch = prog[i % 4]; root += tr; ch = [n + tr for n in ch]; t0 = s0 + i * bar; ln = min(bar + 1.5, max(1.0, s1 - t0 + 1.5))
+            if t0 >= s1 - 0.5: break
+            put(b, pad(midi(root), ln), t0, 0.5); put(b, pad(midi(root + 12), ln), t0, 0.16 if style != 3 else 0.06)
+            if style != 3:
+                for j, n in enumerate(ch): put(b, pad(midi(n), ln), t0, 0.07, pan=(j - 1) * 0.5)
+            if style in (0, 2) and i > 0:
+                for k in (0, 0.42): put(b, lp(kick(), 160), t0 + k, 0.5); put(b, lp(kick(), 160), t0 + 2 + k, 0.4)
+            if (style == 0 and i % 2 == 1) or (style == 1 and i % 3 == 2) or (style == 3 and i % 4 == 3):
+                notes = [ch[2] + 12, ch[1] + 12, ch[0] + 12]; r.shuffle(notes)
+                for j, n in enumerate(notes[:3 if style != 3 else 1]): put(b, rev(pluck(midi(n), 2.0, 0.6), 0.7, 1.0), t0 + 1 + j * 1.0, 0.10, pan=0.4 - j * 0.4)
     return b
 
 # ------------------------------------------------------------------ mix
@@ -153,6 +166,7 @@ def mix(timeline, total, out, seed=0):
         elif mood == 'reveal': at(s_riser(min(1.8, d * 0.4)), t0, 0.6); at(s_boom(), t0 + min(1.8, d * 0.4), 1.0)
         elif mood == 'sad': at(s_drone(d + 0.5), t0, 0.5)
         if k and mood != 'shock': at(s_whoosh(0.5), t0 - 0.2, 0.35)
+        if it.get('chapter'): at(s_boom(), t0 + 0.1, 0.9); at(s_bell(196), t0 + 0.25, 0.5, 0.2)        # a new chapter
         for name in it.get('sfx') or []:
             if name not in SFX: continue
             gen, g, off = SFX[name]
@@ -164,10 +178,10 @@ def mix(timeline, total, out, seed=0):
             elif name == 'growl': at(s_growl(min(d, 5.0)), t0 + off * d, g, -0.4)
             elif name == 'riser': at(s_riser(min(2.0, d * 0.5)), t0 + d - min(2.0, d * 0.5), g)
             else: at(gen(), t0 + off * d, g, pan)
-    M = score(total, seed); e = np.ones(N, np.float32); k1 = min(N, SR); e[:k1] = np.linspace(0, 1, k1); k2 = min(N, int(2.6 * SR)); e[-k2:] = np.linspace(1, 0, k2)
+    M = score(total, seed, [it['start'] for it in timeline if it.get('chapter')]); e = np.ones(N, np.float32); k1 = min(N, SR); e[:k1] = np.linspace(0, 1, k1); k2 = min(N, int(2.6 * SR)); e[-k2:] = np.linspace(1, 0, k2)
     M = M[:N] * e[:, None]; M /= (np.max(np.abs(M)) + 1e-9)
-    a = np.abs(V); k = int(0.05 * SR); rms = np.sqrt(np.convolve(a ** 2, np.ones(k) / k, 'same')); act = (rms > 0.02).astype(np.float32)
-    k2 = int(0.5 * SR); act = np.clip(np.convolve(act, np.ones(k2) / k2, 'same') * 2.2, 0, 1)
+    rms = np.sqrt(np.maximum(mavg(V ** 2, int(0.05 * SR)), 0)); act = (rms > 0.02).astype(np.float32)
+    act = np.clip(mavg(act, int(0.5 * SR)) * 2.2, 0, 1)
     M *= (0.30 - 0.19 * act)[:, None]; F *= (1.0 - 0.38 * act)[:, None]
     F[-int(1.2 * SR):] *= np.linspace(1, 0, int(1.2 * SR))[:, None]
     m = np.tanh((F * 0.55 + M + V[:, None]) * 1.1) / 1.1
