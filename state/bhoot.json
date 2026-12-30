@@ -23,14 +23,50 @@
   "20261229-1035": {
    "title": "কথা বলা অদ্ভুত প্রাণী গেফ: আইল অব ম্যানের অমীমাংসিত রহস্য",
    "topic": "Gef the Talking Mongoose (কথা বলা বেজি গেফ), আইল অব ম্যান, ১৯৩০-এর দশক",
-   "stage": "voice",
+   "stage": "render",
    "created": "2026-12-29T10:37:36.266905+00:00",
    "model": "gemini-3.8-flash",
    "forced": true,
    "hold": true,
    "voice_rev": 4,
    "voice_pitch": 0.88,
-   "voice_tempo": 0.94
+   "voice_tempo": 0.94,
+   "dur": 698.7,
+   "marks": [
+    [
+     0,
+     "অদৃশ্য কণ্ঠস্বর"
+    ],
+    [
+     88,
+     "পাহাড়ের নির্জন খামার"
+    ],
+    [
+     185,
+     "প্রথম উপদ্রব"
+    ],
+    [
+     284,
+     "চরম উপদ্রব"
+    ],
+    [
+     382,
+     "তদন্তের দিনগুলো"
+    ],
+    [
+     485,
+     "যুক্তি ও বিতর্ক"
+    ],
+    [
+     589,
+     "আজকের দিনে"
+    ]
+   ],
+   "test": {
+    "video": "https://github.com/sumonux26/cartoon-bot/releases/download/media/test_20261229-1035_0922.mp4",
+    "short": "https://github.com/sumonux26/cartoon-bot/releases/download/media/test_20261229-1035_0922_short.mp4",
+    "thumb": "https://github.com/sumonux26/cartoon-bot/releases/download/media/test_20261229-1035_0922_thumb.jpg"
+   }
   }
  },
  "used_topics": [
@@ -43,7 +79,6 @@
  "last_published": "2026-12-29T08:50:29.766277+00:00",
  "shorts": [],
  "playlist": "PLbmgqCpfUhQk",
- "blocked_until": "2026-12-30T08:10:00+00:00",
  "shorts_done": [
   {
    "eid": "20261228-1316",
